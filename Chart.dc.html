@@ -927,11 +927,11 @@ class Component extends DCLogic {
   realFetch(cfg, res, count, endMs) {
     var C = window.TT_DATA || {};
     if (cfg.src === 'oanda') {
-      var g = res === 60 ? 'H1' : res === 5 ? 'M5' : 'M1';
+      var g = res === 1440 ? 'D' : res === 60 ? 'H1' : res === 5 ? 'M5' : 'M1';
       return this.realGet(C.oanda.replace(/\/$/, '') + '/candles?instrument=' + cfg.id + '&granularity=' + g + '&count=' + Math.min(5000, count) + (endMs ? '&to=' + Math.floor(endMs / 1000) : ''))
         .then(function (j) { return (j.c || []).map(function (x) { return [x[0] * 1000, +x[1], +x[2], +x[3], +x[4], +x[5]]; }); });
     }
-    var hosts = C.binance ? [C.binance] : ['https://data-api.binance.vision', 'https://api.binance.com'], iv = res === 60 ? '1h' : res === 5 ? '5m' : '1m', me = this;
+    var hosts = C.binance ? [C.binance] : ['https://data-api.binance.vision', 'https://api.binance.com'], iv = res === 1440 ? '1d' : res === 60 ? '1h' : res === 5 ? '5m' : '1m', me = this;
     var one = function (end, need) {
       var lim = Math.min(1000, need), q = '/api/v3/klines?symbol=' + cfg.id + '&interval=' + iv + '&limit=' + lim + (end ? '&endTime=' + end : '');
       var tryH = function (h) { return me.realGet(hosts[h] + q).catch(function (e) { if (h + 1 < hosts.length) return tryH(h + 1); throw e; }); };
@@ -948,8 +948,8 @@ class Component extends DCLogic {
     if (!cfg || this._real[sym]) return;
     var R = this._real[sym] = { ready: false, cfg: cfg };
     var big = cfg.src === 'oanda' ? 5000 : 8000;
-    Promise.all([this.realFetch(cfg, 60, big), this.realFetch(cfg, 5, cfg.src === 'oanda' ? 5000 : 5000), this.realFetch(cfg, 1, cfg.src === 'oanda' ? 5000 : 5000)]).then(function (L) {
-      me.realBuild(sym, R, L[0], L[1], L[2]);
+    Promise.all([this.realFetch(cfg, 60, big), this.realFetch(cfg, 5, cfg.src === 'oanda' ? 5000 : 5000), this.realFetch(cfg, 1, cfg.src === 'oanda' ? 5000 : 5000), this.realFetch(cfg, 1440, 1000).catch(function () { return []; })]).then(function (L) {
+      me.realBuild(sym, R, L[0], L[1], L[2], L[3]);
       if (!R.bars.length) throw new Error('no data');
       R.ready = true; me._full = {}; me._rs = null; if (me._base) delete me._base[sym];
       if (me.state.sym === sym) { me.setState({ cursor: R.bars.length - 1, sub: 0, off: 0 }); me.flash('Live data · ' + cfg.label + ' · ' + sym, 0); }
@@ -959,8 +959,9 @@ class Component extends DCLogic {
       if (me.state.sym === sym) me.flash('Real data is not reachable — showing practice data', 0);
     });
   }
-  realBuild(sym, R, H, F, M) {
-    var MIN = 60000, crypto = R.cfg.src === 'binance', src = H.length ? H : (F.length ? F : M), res = H.length ? 60 : (F.length ? 5 : 1);
+  realBuild(sym, R, H, F, M, D) {
+    D = D || [];
+    var MIN = 60000, crypto = R.cfg.src === 'binance', src = D.length ? D : H.length ? H : (F.length ? F : M), res = D.length ? 1440 : H.length ? 60 : (F.length ? 5 : 1);
     if (!src.length) { R.bars = { length: 0 }; return; }
     var lastT = Math.max(src[src.length - 1][0], F.length ? F[F.length - 1][0] : 0, M.length ? M[M.length - 1][0] : 0);
     // start on a day boundary so daily candles line up: 00:00 UTC for crypto, the first session open after a weekend for forex and gold
@@ -981,7 +982,7 @@ class Component extends DCLogic {
     B.c.fill(NaN);
     R.segs = segs; R.bars = B; R.lastT = lastT; R.building = true;
     var me = this, put = function (list, k) { list.forEach(function (b) { if (b[0] >= segs[0].t0) me.realPut(sym, R, b, k); }); };
-    put(src, res); if (res > 5) put(F, 5); if (res > 1) put(M, 1);
+    put(src, res); if (res > 60) put(H, 60); if (res > 5) put(F, 5); if (res > 1) put(M, 1);
     R.building = false;
     var pc = NaN; for (var i = 0; i < n; i++) { if (!isNaN(B.c[i])) { pc = B.c[i]; break; } }
     for (var j = 0; j < n; j++) { if (isNaN(B.c[j])) { B.o[j] = B.h[j] = B.l[j] = B.c[j] = pc; B.v[j] = 0; } else pc = B.c[j]; }
@@ -1364,6 +1365,7 @@ class Component extends DCLogic {
   }
   defVis() { return this.state.autoVis || 90; }
   renderVals() {
+    { var nMax0 = this.nOf(this.state.sym) - 1; if (this.state.cursor > nMax0) this.state = Object.assign({}, this.state, { cursor: nMax0, sub: 0 }); }
     var self = this, st = this.state, SY = this.syms(), sym = st.sym, S = SY[sym], tf = st.tf, K = this.tfk();
     if (st.hideInds) st = Object.assign({}, st, { ind: { vol: false, ma: false, ema: false, bb: false, rsi: false } });
     var ser = this.series(sym, tf, st.cursor, st.sub), k = ser.k, total = ser.total;
@@ -1405,7 +1407,7 @@ class Component extends DCLogic {
     this._view = { vis: vis, pad: pad, endIdx: endIdx, max: max, rng: rng, k: k, minOff: minOff };
     var bj = {}; data.forEach(function (b) { bj[b.j] = b; }); this._barsByJ = bj;
     var f = function (v) { return v.toLocaleString('en-US', { minimumFractionDigits: S.dp, maximumFractionDigits: S.dp }); };
-    var fv = function (v) { return v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e3 ? (v / 1e3).toFixed(1) + 'K' : String(v); };
+    var fv = function (v) { return v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e3 ? (v / 1e3).toFixed(1) + 'K' : v >= 100 ? String(Math.round(v)) : String(Math.round(v * 100) / 100); };
     var T0 = Date.UTC(2025, 0, 6);
     var dt = function (t) { return new Date(self.tAt(sym, t)); };
     var two = function (n) { return ('0' + n).slice(-2); };
@@ -1753,8 +1755,9 @@ class Component extends DCLogic {
     var q = st.symQ.trim().toLowerCase();
     var symQuote = function (name) {
       var rq = self.realCfg(name) && !self.realOf(name) && self.realOf(sym) && self._quotes && self._quotes[name];
-      if (rq) { var P0 = SY[name], cq = (rq.c - rq.p) / rq.p * 100; return { price: rq.c.toLocaleString('en-US', { minimumFractionDigits: P0.dp, maximumFractionDigits: P0.dp }), chg: (cq >= 0 ? '+' : '') + cq.toFixed(2) + '%', col: cq >= 0 ? '#3DDC97' : '#FF6B5B' }; }
+      if (rq && isFinite(rq.c) && isFinite(rq.p)) { var P0 = SY[name], cq = (rq.c - rq.p) / rq.p * 100; return { price: rq.c.toLocaleString('en-US', { minimumFractionDigits: P0.dp, maximumFractionDigits: P0.dp }), chg: (cq >= 0 ? '+' : '') + cq.toFixed(2) + '%', col: cq >= 0 ? '#3DDC97' : '#FF6B5B' }; }
       var cx = name === sym ? st.cursor : Math.max(0, Math.min(self.nOf(name) - 1, self.invT(name, self.tAt(sym, st.cursor)))), sr = self.series(name, '1D', cx, name === sym ? st.sub : 0), a = sr.get(sr.total - 1), b = sr.get(Math.max(0, sr.total - 2)), P = SY[name];
+      if (!a || !b || !isFinite(a.c) || !isFinite(b.c)) return { price: '—', chg: '', col: '#8B95A7' };
       var c = (a.c - b.c) / b.c * 100;
       return { price: a.c.toLocaleString('en-US', { minimumFractionDigits: P.dp, maximumFractionDigits: P.dp }), chg: (c >= 0 ? '+' : '') + c.toFixed(2) + '%', col: c >= 0 ? '#3DDC97' : '#FF6B5B' };
     };
