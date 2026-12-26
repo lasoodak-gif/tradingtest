@@ -901,7 +901,11 @@ class Component extends DCLogic {
       'BTC/USD': ['binance', 'BTCUSDT', 'Binance'], 'ETH/USD': ['binance', 'ETHUSDT', 'Binance'], 'SOL/USD': ['binance', 'SOLUSDT', 'Binance'] };
     var m = M[sym], C = window.TT_DATA || null;
     if (!m || !C || C.off) return null;
-    if (m[0] === 'oanda' && !C.oanda) return null;
+    if (m[0] === 'oanda' && !C.oanda) {
+      // No OANDA server yet: use Binance's own EUR/USDT and PAX Gold (PAXG/USDT) markets, free and live
+      var BX = { 'EUR/USD': ['binance', 'EURUSDT', 'Binance EUR/USDT'], 'XAU/USD': ['binance', 'PAXGUSDT', 'Binance PAXG/USDT'] };
+      m = BX[sym]; if (!m) return null;
+    }
     return { src: m[0], id: m[1], label: m[2] };
   }
   realOf(sym) { return this._real && this._real[sym] && this._real[sym].ready ? this._real[sym] : null; }
