@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TradingTest Meeting</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@media (max-width: 640px){.mt-lbl{display:none}}
+@media (max-width: 760px){.mt-row{flex-wrap:wrap !important; overflow-y:auto !important}.mt-row>aside{flex:1 1 100% !important; width:100% !important}.mt-side{position:absolute !important; margin:0 !important; width:100% !important; max-width:100% !important}}
+</style>
+</helmet>
+<div style="width: 100%; max-width: 100vw; overflow-x: hidden; min-height: {{rootMin}}; height: {{rootH}}; background: {{rootBg}}; color: #E8ECF2; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+
+<sc-if value="{{inLobby}}" hint-placeholder-val="{{ true }}">
+<header style="border-bottom: 1px solid #1C2330; background: #0C1017">
+<div style="max-width: 1120px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 10px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #E8ECF2">
+<svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#3DDC97"></rect><path d="M11 9v18M18 7v22M25 12v14" stroke="#0A0D12" stroke-width="2" stroke-linecap="round"></path><rect x="8.5" y="13" width="5" height="9" rx="1" fill="#0A0D12"></rect><rect x="15.5" y="11" width="5" height="12" rx="1" fill="#0A0D12"></rect><rect x="22.5" y="15" width="5" height="7" rx="1" fill="#0A0D12"></rect></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px">TradingTest</span>
+</a>
+<span style="padding: 3px 9px; border-radius: 999px; background: #163327; color: #7AF0BD; font-size: 12px; font-weight: 700; letter-spacing: 0.04em">MEETING</span>
+</div>
+</header>
+<main style="flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 40px 20px 56px; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 32px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div><span style="display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; border: 1px solid #23503D; background: #0F1A16; color: #7AF0BD; font-size: 13px; font-weight: 600"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #3DDC97"></span>Voice · video · chart sharing</span>
+<h1 style="margin: 14px 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.05; letter-spacing: -1px">Meetings</h1>
+<p style="margin: 0; max-width: 480px; color: #A9B3C4; font-size: 16px; line-height: 1.6">Talk with a friend or a group, and share your trading chart while you talk. Guests only see the meeting and the chart you share — never your accounts.</p></div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
+<li style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 10px; background: #163327; color: #3DDC97; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 14l3-5 3 6 3-7 3 4"></path></svg></span><span><span style="display: block; font-weight: 600; font-size: 15px">Share your chart live</span><span style="display: block; font-size: 14px; color: #8B95A7; margin-top: 2px; line-height: 1.5">Everyone sees the same candles, entries and drawings.</span></span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 10px; background: #14233A; color: #5AA8FF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"></path></svg></span><span><span style="display: block; font-weight: 600; font-size: 15px">Your accounts stay private</span><span style="display: block; font-size: 14px; color: #8B95A7; margin-top: 2px; line-height: 1.5">Guests never see balances, journal or credentials.</span></span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 10px; background: #2A1E12; color: #FFA24C; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"></path></svg></span><span><span style="display: block; font-weight: 600; font-size: 15px">Right in the browser</span><span style="display: block; font-size: 14px; color: #8B95A7; margin-top: 2px; line-height: 1.5">No app to install. Guests join with an ID and passcode.</span></span></li>
+</ul>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<section aria-labelledby="new-h" style="background: #11161F; border: 1px solid #1C2330; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #3DDC97; color: #06120C; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"></path></svg></span><div><h2 id="new-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">New meeting</h2><p style="margin: 2px 0 0; font-size: 13px; color: #8B95A7">Start now and invite with a link</p></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="m-name" style="font-size: 13px; font-weight: 500; color: #A9B3C4">Meeting name</label><input id="m-name" value="{{newName}}" onChange="{{onNewName}}" placeholder="e.g. EUR/USD study session" style="height: 48px; width: 100%; box-sizing: border-box; border-radius: 12px; border: 1px solid #2A3342; background: #0C1017; color: #E8ECF2; padding: 0 14px; font-size: 15px; font-family: Inter, sans-serif"></div>
+<button type="button" onClick="{{startNew}}" style="min-height: 50px; border: 0; border-radius: 12px; background: #3DDC97; color: #06120C; font-family: Inter, sans-serif; font-size: 16px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"></path></svg>Start meeting</button>
+</section>
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 12px; color: #5C677A; font-size: 12px; font-weight: 600; letter-spacing: 0.08em"><span style="flex: 1; height: 1px; background: #1C2330"></span>OR<span style="flex: 1; height: 1px; background: #1C2330"></span></div>
+<section aria-labelledby="join-h" style="background: #11161F; border: 1px solid #1C2330; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #14233A; color: #5AA8FF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v18h-6M10 17l5-5-5-5M15 12H3"></path></svg></span><div><h2 id="join-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Join a meeting</h2><p style="margin: 2px 0 0; font-size: 13px; color: #8B95A7">No login needed to join</p></div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="m-id" style="font-size: 13px; font-weight: 500; color: #A9B3C4">Meeting ID</label><input id="m-id" inputmode="numeric" value="{{joinId}}" onChange="{{onJoinId}}" placeholder="482 913 0576" style="height: 48px; width: 100%; box-sizing: border-box; border-radius: 12px; border: 1px solid #2A3342; background: #0C1017; color: #E8ECF2; padding: 0 14px; font-size: 15px; font-family: 'JetBrains Mono', monospace"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="m-pass" style="font-size: 13px; font-weight: 500; color: #A9B3C4">Passcode</label><input id="m-pass" value="{{joinPass}}" onChange="{{onJoinPass}}" placeholder="7Kq9" style="height: 48px; width: 100%; box-sizing: border-box; border-radius: 12px; border: 1px solid #2A3342; background: #0C1017; color: #E8ECF2; padding: 0 14px; font-size: 15px; font-family: 'JetBrains Mono', monospace"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="m-you" style="font-size: 13px; font-weight: 500; color: #A9B3C4">Your name</label><input id="m-you" value="{{myName}}" onChange="{{onMyName}}" style="height: 48px; width: 100%; box-sizing: border-box; border-radius: 12px; border: 1px solid #2A3342; background: #0C1017; color: #E8ECF2; padding: 0 14px; font-size: 15px; font-family: Inter, sans-serif"></div>
+<sc-if value="{{hasJoinErr}}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-size: 13px; color: #FF8A7A">{{joinErr}}</div></sc-if>
+<button type="button" onClick="{{join}}" style="min-height: 50px; border: 1px solid #5AA8FF; border-radius: 12px; background: #14233A; color: #E8ECF2; font-family: Inter, sans-serif; font-size: 16px; font-weight: 700; cursor: pointer">Join</button>
+<span style="font-size: 12px; color: #8B95A7">Demo meeting: ID <span style="font-family: 'JetBrains Mono', monospace; color: #C9D1DE">482 913 0576</span> · passcode <span style="font-family: 'JetBrains Mono', monospace; color: #C9D1DE">7Kq9</span></span>
+</section>
+<sc-if value="{{hasLeftNote}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 12px 14px; border-radius: 12px; background: #11161F; border: 1px solid #1C2330; color: #A9B3C4">{{leftNote}}</p></sc-if>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{inRoom}}" hint-placeholder-val="{{ false }}">
+<div onPointerMove="{{barMove}}" onPointerDown="{{barTap}}" style="position: relative; flex: 1; min-height: 0; min-width: 0; width: 100%; display: flex; flex-direction: column; background: transparent; overflow: hidden">
+<sc-if value="{{showTop}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; top: 0; z-index: 20; padding: 4px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; background: rgba(12,16,23,0.94); border-bottom: 1px solid #1C2330; font-size: 12px">
+<svg width="20" height="20" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#3DDC97"></rect><rect x="8.5" y="13" width="5" height="9" rx="1" fill="#0A0D12"></rect><rect x="15.5" y="11" width="5" height="12" rx="1" fill="#0A0D12"></rect><rect x="22.5" y="15" width="5" height="7" rx="1" fill="#0A0D12"></rect><path d="M11 9v18M18 7v22M25 12v14" stroke="#0A0D12" stroke-width="2" stroke-linecap="round"></path></svg>
+<span aria-hidden="true" style="width: 1px; height: 16px; background: #1C2330"></span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px">{{roomName}}</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 999px; background: #2A1414; color: #FF8A7A; font-size: 11px; font-weight: 700"><span style="width: 7px; height: 7px; border-radius: 50%; background: #FF5A4F"></span>LIVE <span style="font-family: 'JetBrains Mono', monospace; color: #FFC2BA">{{elapsed}}</span></span>
+<span style="color: #8B95A7">ID <span style="font-family: 'JetBrains Mono', monospace; color: #C9D1DE">{{roomId}}</span></span>
+<span style="flex: 1"></span>
+<button type="button" onClick="{{toggleInvite}}" style="height: 30px; padding: 0 12px; border: 0; border-radius: 8px; background: #3DDC97; color: #06120C; font-family: Inter, sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Invite</button>
+</div>
+</sc-if>
+
+<div style="flex: 1; min-height: 0; min-width: 0; display: flex; position: relative; overflow: hidden">
+<div class="mt-row" style="flex: 1; min-width: 0; min-height: 0; display: flex; gap: {{rowPad}}; padding: {{rowPad}}; overflow: hidden">
+<div style="flex: 999 1 520px; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden">
+<sc-if value="{{sharing}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-width: 0; min-height: 260px; position: relative; border-radius: {{shareRad}}; overflow: hidden; border: {{shareBd}}; background: #0C1017; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr)">
+<dc-import name="Chart" embedded="{{ true }}" show-logo="{{ true }}" logo-only="{{ true }}" height="100%" hint-size="100%,100%"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{notSharing}}" hint-placeholder-val="{{ true }}">
+<div role="list" aria-label="People in the call" style="flex: 1; min-height: 0; display: grid; grid-template-columns: {{galCols}}; grid-template-rows: {{galRows}}; gap: 8px; padding: 6px 6px 84px; box-sizing: border-box; overflow-y: auto">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="4">
+<div role="listitem" title="{{t.name}}" style="position: relative; min-height: 140px; border-radius: 16px; overflow: hidden; background: radial-gradient(120% 120% at 50% 0%, #182131 0%, #0C1017 70%); border: 2px solid {{t.tileBd}}; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{t.isMeVideo}}" hint-placeholder-val="{{ false }}"><video ref="{{videoRef}}" autoplay muted playsinline style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: {{mirrorTf}}"></video></sc-if>
+<sc-if value="{{t.showAvatar}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: {{galAv}}; height: {{galAv}}; border-radius: 50%; background: #0A0D12; border: 3px solid {{t.col}}; color: {{t.col}}; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-size: {{galAvFont}}; font-weight: 700">{{t.initials}}</span></sc-if>
+<span style="position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 8px; background: rgba(0,0,0,0.6); color: #fff; font-size: 13px; font-weight: 600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{t.micCol}}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="{{t.micPath}}"></path></svg><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{t.name}}</span></span>
+<span style="position: absolute; right: 12px; top: 10px; font-size: 26px; display: {{t.handDisp}}">✋</span>
+<span style="position: absolute; left: 50%; top: 14px; transform: translateX(-50%); font-size: 34px; display: {{t.reactDisp}}">{{t.react}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+<aside aria-label="Traders in the room" style="flex: 0 0 {{roomW}}; width: {{roomW}}; min-width: 0; min-height: 0; max-height: 100%; max-width: 100%; display: {{roomDisp}}; flex-direction: column; gap: 4px; padding: 4px; box-sizing: border-box; border-radius: 8px; background: #0C1017; border: 1px solid #1C2330">
+<sc-if value="{{roomOpen}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 8px; padding: 2px 2px 2px 6px; font-size: 9px; font-weight: 700; letter-spacing: 0.06em; color: #8B95A7"><button type="button" onClick="{{toggleRoom}}" aria-label="Hide people list" aria-expanded="true" style="width: 30px; height: 30px; border: 1px solid #1C2330; border-radius: 8px; background: #11161F; color: #C9D1DE; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><span style="flex: 1">IN THE ROOM · <span style="font-family: 'JetBrains Mono', monospace; color: #C9D1DE">{{peopleCount}}</span></span></div>
+</sc-if>
+<sc-if value="{{roomClosed}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleRoom}}" aria-label="Show people list" aria-expanded="false" style="width: 32px; height: 32px; border: 1px solid #1C2330; border-radius: 8px; background: #11161F; color: #C9D1DE; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600">{{peopleCount}}</span></button>
+</sc-if>
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 3px; overflow-y: auto; overflow-x: hidden; padding: 3px; align-items: {{roomAlign}}">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="4">
+<div title="{{t.name}}" style="display: flex; align-items: center; gap: 6px; padding: 3px; border-radius: 7px; min-width: 0; width: {{rowW}}; box-sizing: border-box; background: {{rowBg}}">
+<span style="position: relative; flex: none; width: {{avSize}}; height: {{avSize}}; border-radius: 50%; overflow: hidden; background: #0A0D12; border: 2px solid {{t.col}}; box-shadow: 0 0 0 2px {{t.ring}}; color: {{t.col}}; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 700">
+<sc-if value="{{t.isMeVideoSide}}" hint-placeholder-val="{{ false }}">
+<video ref="{{videoRef}}" autoplay muted playsinline style="position: absolute; inset: 0; border-radius: 50%; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1)"></video>
+</sc-if>
+<sc-if value="{{t.showAvatar}}" hint-placeholder-val="{{ true }}"><span>{{t.initials}}</span></sc-if>
+<span style="position: absolute; right: -2px; top: -4px; font-size: 12px; display: {{t.handDisp}}">✋</span>
+</span>
+<sc-if value="{{roomOpen}}" hint-placeholder-val="{{ true }}">
+<span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 600">{{t.name}}</span>
+<span style="font-size: 16px; display: {{t.reactDisp}}">{{t.react}}</span>
+<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="{{t.micCol}}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="{{t.micPath}}"></path></svg>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</aside>
+</div>
+
+<sc-if value="{{showSide}}" hint-placeholder-val="{{ false }}">
+<aside class="mt-side" style="flex: none; width: 280px; max-width: calc(100% - 12px); margin: 3px 3px 3px 0; border-radius: 8px; overflow: hidden; border: 1px solid #1C2330; background: #0C1017; display: flex; flex-direction: column; position: {{sidePos}}; right: 0; top: 0; bottom: 0; z-index: 5">
+<div style="flex: none; display: flex; align-items: center; padding: 6px 8px 6px 12px; border-bottom: 1px solid #1C2330"><span style="flex: 1; font-weight: 700; font-size: 13px">{{sideTitle}}</span><button type="button" onClick="{{closeSide}}" aria-label="Close panel" style="width: 30px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: #A9B3C4; font-size: 18px; cursor: pointer">×</button></div>
+<sc-if value="{{sidePeople}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; overflow-y: auto">
+<sc-for list="{{people}}" as="p" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #141A24">
+<span style="width: 34px; height: 34px; border-radius: 50%; background: {{p.col}}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #0A0D12">{{p.initials}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 14px">{{p.name}}</span><span style="font-size: 12px; color: #8B95A7">{{p.role}}</span></span>
+<sc-if value="{{p.canManage}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{p.mute}}" style="height: 32px; padding: 0 10px; border: 1px solid #2A3342; border-radius: 7px; background: transparent; color: #E8ECF2; font-family: inherit; font-size: 12px; cursor: pointer">{{p.muteLabel}}</button>
+<button type="button" onClick="{{p.remove}}" style="height: 32px; padding: 0 10px; border: 0; border-radius: 7px; background: #3A1712; color: #FF8A7A; font-family: inherit; font-size: 12px; cursor: pointer">Remove</button>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<div style="flex: none; padding: 10px 12px; border-top: 1px solid #1C2330"><button type="button" onClick="{{muteAll}}" style="width: 100%; min-height: 42px; border: 1px solid #2A3342; border-radius: 10px; background: transparent; color: #E8ECF2; font-family: inherit; font-weight: 600; cursor: pointer">Mute all</button></div>
+</sc-if>
+<sc-if value="{{sideChat}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{chat}}" as="m" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-radius: 8px; background: #11161F"><span style="font-size: 11px; color: {{m.col}}; font-weight: 700">{{m.user}} <span style="color: #6B7588; font-weight: 400">{{m.time}}</span></span><span style="font-size: 13px; line-height: 1.45">{{m.text}}</span></div>
+</sc-for>
+</div>
+<div style="flex: none; display: flex; gap: 6px; padding: 8px; border-top: 1px solid #1C2330">
+<label for="m-chat" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Message</label>
+<input id="m-chat" value="{{draft}}" onChange="{{onDraft}}" placeholder="Message everyone…" autocomplete="off" style="flex: 1; min-width: 0; height: 38px; box-sizing: border-box; border-radius: 10px; border: 1px solid #2A3342; background: #0A0D12; color: #E8ECF2; padding: 0 12px; font-family: inherit; font-size: 14px">
+<button type="button" onClick="{{send}}" style="height: 38px; padding: 0 14px; border: 0; border-radius: 9px; background: #3DDC97; color: #06120C; font-family: inherit; font-weight: 700; cursor: pointer">Send</button>
+</div>
+</sc-if>
+</aside>
+</sc-if>
+
+<sc-if value="{{showReacts}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Reactions" style="position: absolute; left: 50%; bottom: 72px; transform: translateX(-50%); display: flex; gap: 6px; padding: 8px; border-radius: 14px; background: #11161F; border: 1px solid #2A3342; box-shadow: 0 10px 30px rgba(0,0,0,0.6); z-index: 6">
+<sc-for list="{{reacts}}" as="r" hint-placeholder-count="5">
+<button type="button" onClick="{{r.pick}}" aria-label="React" style="width: 46px; height: 46px; border: 0; border-radius: 10px; background: #1A2230; font-size: 24px; cursor: pointer">{{r.e}}</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{showInvite}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Invite" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 340px; max-width: calc(100% - 24px); padding: 18px; border-radius: 22px; background: rgba(16,22,40,0.97); border: 1px solid rgba(157,182,255,0.2); box-shadow: 0 20px 50px rgba(0,0,0,0.6); display: flex; flex-direction: column; gap: 10px; z-index: 7">
+<span style="font-size: 17px; font-weight: 700">Invite people</span>
+<span style="font-size: 13px; color: #A9B3C4; line-height: 1.5">The link opens the Meeting screen directly — no login needed. Your friend types the ID and passcode and joins. They see only the meeting and any chart you share.</span>
+<span style="padding: 10px 12px; border-radius: 10px; background: #0A0D12; border: 1px solid #2A3342; font-family: 'JetBrains Mono', monospace; font-size: 13px; overflow-wrap: anywhere">{{inviteLink}}<br>Meeting ID: {{roomId}}<br>Passcode: {{roomPass}}</span>
+<button type="button" onClick="{{copyInvite}}" style="min-height: 46px; border: 0; border-radius: 12px; background: #3DDC97; color: #06120C; font-family: inherit; font-weight: 700; cursor: pointer">{{copyLabel}}</button>
+<button type="button" onClick="{{toggleInvite}}" style="min-height: 42px; border: 1px solid #2A3342; border-radius: 12px; background: transparent; color: #E8ECF2; font-family: inherit; font-weight: 600; cursor: pointer">Close</button>
+</div>
+</sc-if>
+
+<sc-if value="{{showLeave}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Leave meeting" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,0.55); z-index: 8">
+<div style="width: 320px; max-width: 100%; padding: 20px; border-radius: 22px; background: rgba(16,22,40,0.97); border: 1px solid rgba(157,182,255,0.2); display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 17px; font-weight: 700">Leave the meeting?</span>
+<sc-if value="{{isHost}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{endForAll}}" style="min-height: 48px; border: 0; border-radius: 12px; background: #E5484D; color: #FFFFFF; font-family: inherit; font-weight: 800; cursor: pointer">End meeting for all</button>
+</sc-if>
+<button type="button" onClick="{{leave}}" style="min-height: 46px; border: 1px solid #5A2A22; border-radius: 12px; background: transparent; color: #FF8A7A; font-family: inherit; font-weight: 700; cursor: pointer">Leave meeting</button>
+<button type="button" onClick="{{cancelLeave}}" style="min-height: 44px; border: 1px solid #2A3342; border-radius: 12px; background: transparent; color: #E8ECF2; font-family: inherit; font-weight: 600; cursor: pointer">Cancel</button>
+</div>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{sharing}}" hint-placeholder-val="{{ false }}"><div role="status" style="position: absolute; left: 50%; bottom: 82px; transform: translateX(-50%) translateY({{barY}}); opacity: {{barOp}}; pointer-events: {{barPe}}; transition: transform 0.22s ease, opacity 0.22s ease; z-index: 6; display: flex; align-items: stretch; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.45); white-space: nowrap; max-width: calc(100% - 16px)"><span style="display: flex; align-items: center; gap: 8px; padding: 0 14px; min-height: 30px; background: #22C55E; color: #052e16; font: 700 12px Inter, sans-serif"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4"></path></svg><span class="mt-lbl">{{shareLabel}}</span></span><button type="button" onClick="{{stopShare}}" style="display: flex; align-items: center; gap: 6px; padding: 0 14px; min-height: 30px; border: 0; background: #EF4444; color: #fff; font: 700 12px Inter, sans-serif; cursor: pointer"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 2px; background: #fff"></span>Stop share</button></div>
+<sc-if value="{{talkName}}" hint-placeholder-val="{{ false }}"><div aria-live="polite" style="position: absolute; top: 54px; right: 76px; z-index: 6; padding: 6px 12px; border-radius: 6px; background: rgba(17,22,31,0.92); border: 1px solid #2A3342; color: #E8ECF2; font: 600 12px Inter, sans-serif; pointer-events: none">Talking: {{talkName}}</div></sc-if></sc-if>
+<sc-if value="{{notSharing}}" hint-placeholder-val="{{ true }}"><div role="group" aria-label="Call controls" style="position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 6; width: max-content; max-width: calc(100% - 16px); box-sizing: border-box; display: flex; align-items: center; gap: 6px; justify-content: center; flex-wrap: wrap; padding: 6px 8px; background: rgba(17,22,31,0.92); border: 1px solid #2A3342; border-radius: 999px; box-shadow: 0 12px 32px rgba(0,0,0,0.5); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px)">
+<span style="flex: none; display: flex"><button type="button" onClick="{{toggleTop}}" aria-pressed="{{topAttr}}" aria-label="Show meeting info" style="height: 36px; padding: 0 12px; border: 1px solid {{topBd}}; border-radius: 999px; background: {{topBg}}; color: #E8ECF2; font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 5px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01"></path></svg><span class="mt-lbl">Info</span></button></span>
+<div role="toolbar" aria-label="Meeting controls" style="flex: none; display: flex; align-items: center; gap: 6px">
+<sc-for list="{{mainCtl}}" as="c" hint-placeholder-count="3">
+<button type="button" onClick="{{c.click}}" aria-pressed="{{c.pressed}}" aria-label="{{c.label}}" style="flex: none; height: 36px; min-width: 36px; padding: 0 12px; border: 1px solid {{c.bd}}; border-radius: 999px; background: {{c.bg}}; color: {{c.fg}}; font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.path}}"></path></svg><span class="mt-lbl">{{c.label}}</span></button>
+</sc-for>
+<div style="position: relative">
+<button type="button" onClick="{{toggleMore}}" aria-expanded="{{moreAttr}}" aria-haspopup="menu" aria-label="More options" style="width: 36px; height: 36px; border: 1px solid {{moreBd}}; border-radius: 999px; background: {{moreBg}}; color: #E8ECF2; cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg><span style="position: absolute; top: -5px; right: -5px; min-width: 15px; height: 15px; padding: 0 4px; box-sizing: border-box; border-radius: 999px; background: #3DDC97; color: #06120C; font-size: 10px; font-weight: 800; line-height: 15px; text-align: center; display: {{moreBadgeDisp}}">{{moreBadge}}</span></button>
+<sc-if value="{{moreOpen}}" hint-placeholder-val="{{ false }}">
+<div role="menu" aria-label="More options" style="position: absolute; bottom: 46px; left: 50%; transform: translateX(-50%); width: 230px; padding: 6px; border-radius: 14px; background: #11161F; border: 1px solid #2A3342; box-shadow: 0 16px 40px rgba(0,0,0,0.55); display: flex; flex-direction: column; gap: 2px; z-index: 9">
+<sc-for list="{{moreCtl}}" as="c" hint-placeholder-count="4">
+<button type="button" role="menuitem" onClick="{{c.click}}" style="min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: {{c.mbg}}; color: {{c.fg}}; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 10px; text-align: left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.path}}"></path></svg><span style="flex: 1">{{c.label}}</span><span style="min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #3DDC97; color: #06120C; font-size: 11px; font-weight: 800; line-height: 20px; text-align: center; display: {{c.badgeDisp}}">{{c.badge}}</span></button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+<span style="flex: none; display: flex">
+<button type="button" onClick="{{askLeave}}" style="flex: none; height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: #E5484D; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v18h-6M10 17l-5-5 5-5M5 12h11"></path></svg><span class="mt-lbl">{{leaveLabel}}</span></button>
+</span>
+</div></sc-if>
+<sc-if value="{{popAny}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Close menu" onClick="{{closePop}}" style="position: absolute; inset: 0; z-index: 5; border: 0; padding: 0; background: transparent; cursor: default"></button></sc-if>
+<sc-if value="{{sharing}}" hint-placeholder-val="{{ false }}"><div role="toolbar" aria-label="Screen share controls" onFocus="{{barFocus}}" style="position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%) translateY({{barY}}); opacity: {{barOp}}; pointer-events: {{barPe}}; transition: transform 0.22s ease, opacity 0.22s ease; z-index: 6; width: max-content; max-width: calc(100% - 12px); box-sizing: border-box; display: flex; align-items: stretch; gap: 2px; padding: 6px 6px; background: rgba(24,26,31,0.96); border: 1px solid #2A2F3A; border-radius: 12px; box-shadow: 0 14px 36px rgba(0,0,0,0.55)">
+<sc-for list="{{zoomCtl}}" as="c" hint-placeholder-count="6"><div style="position: relative; flex: none; display: flex; align-items: stretch"><button type="button" onClick="{{c.click}}" aria-pressed="{{c.pressed}}" aria-label="{{c.aria}}" style="flex: none; position: relative; min-width: {{c.bMin}}; min-height: 48px; padding: {{c.bPad}}; border: 0; border-radius: 8px; background: {{c.zbg}}; color: {{c.fg}}; font-family: Inter, sans-serif; font-size: 11px; font-weight: 500; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.path}}"></path></svg><span class="mt-lbl" style="color: #C9D1DE; white-space: nowrap">{{c.zlabel}}</span><span style="display: {{c.badgeDisp}}; position: absolute; top: 2px; right: 6px; min-width: 15px; height: 15px; padding: 0 4px; box-sizing: border-box; border-radius: 999px; background: #3DDC97; color: #06120C; font-size: 9px; font-weight: 800; line-height: 15px; text-align: center">{{c.badge}}</span></button><sc-if value="{{c.hasCaret}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{c.caret}}" aria-label="{{c.caretLbl}}" aria-haspopup="menu" aria-expanded="{{c.popAttr}}" style="flex: none; width: {{c.cW}}; min-height: 48px; padding: 0; margin-left: -4px; border: 0; border-radius: 6px; background: {{c.caretBg}}; color: #C9D1DE; cursor: pointer; display: flex; align-items: flex-start; justify-content: center; padding-top: 8px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button></sc-if>
+<sc-if value="{{c.popOpen}}" hint-placeholder-val="{{ false }}"><div role="menu" aria-label="{{c.caretLbl}}" style="position: absolute; bottom: calc(100% + 14px); {{c.popPos}}; width: 270px; max-width: calc(100vw - 24px); max-height: 60vh; overflow-y: auto; padding: 8px; box-sizing: border-box; border-radius: 12px; background: #1B1E25; border: 1px solid #343A46; box-shadow: 0 18px 44px rgba(0,0,0,0.6); display: flex; flex-direction: column; gap: 2px; z-index: 8; text-align: left">
+<sc-for list="{{c.secs}}" as="sec"><div style="display: flex; flex-direction: column; gap: 2px; padding: 2px 0 6px; border-bottom: {{sec.line}}"><sc-if value="{{sec.title}}"><span style="padding: 6px 10px 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #8B95A7">{{sec.title}}</span></sc-if><sc-for list="{{sec.items}}" as="it"><button type="button" role="{{it.role}}" aria-checked="{{it.chkAttr}}" onClick="{{it.click}}" style="min-height: 38px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: {{it.fg}}; font-family: Inter, sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 10px; text-align: left"><span aria-hidden="true" style="width: 14px; flex: none; color: #3DDC97; font-weight: 800; visibility: {{it.chkVis}}">✓</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{it.label}}</span></button></sc-for></div></sc-for>
+</div></sc-if></div></sc-for>
+<span aria-hidden="true" style="width: 1px; margin: 6px 4px; background: #2A2F3A"></span>
+<button type="button" onClick="{{askLeave}}" style="flex: none; min-width: 36px; min-height: 48px; padding: 4px 6px; border: 0; border-radius: 8px; background: transparent; color: #FF6B6B; font-family: Inter, sans-serif; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v18h-6M10 17l-5-5 5-5M5 12h11"></path></svg><span class="mt-lbl">{{leaveLabel}}</span></button>
+</div></sc-if>
+
+
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"embedded":{"editor":null,"default":false},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { view: 'lobby', newName: '', joinId: '', joinPass: '', myName: 'You', joinErr: '', leftNote: '',
+      room: null, host: false, mic: true, cam: true, sharing: false, side: '', reacts: false, hand: false, react: '', invite: false, copied: false, leaveAsk: false,
+      others: [], chat: [], unread: 0, draft: '', speak: 0, started: 0, now: 0, hasStream: false, camNote: '', wide: true };
+  }
+  componentWillUnmount() { this.stopAll(); }
+  stopAll() { if (this._t) { clearInterval(this._t); this._t = null; } if (this._stream) { try { this._stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} this._stream = null; } }
+  startCam() {
+    var me = this;
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { this.setState({ camNote: 'Camera is not available in this preview — your initials are shown instead.' }); return; }
+      if (me._stream) { try { me._stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} } navigator.mediaDevices.getUserMedia({ video: me.state.camId ? { deviceId: { exact: me.state.camId } } : true, audio: false }).then(function (s) { me._stream = s; me.loadDevices(); if (me._video) me._video.srcObject = s; me.setState({ hasStream: true, camNote: '' }); })
+        .catch(function () { me.setState({ camNote: 'Camera was blocked in this preview — your initials are shown instead.', hasStream: false }); });
+    } catch (e) { this.setState({ camNote: 'Camera is not available in this preview — your initials are shown instead.' }); }
+  }
+  loadDevices() {
+    var me = this;
+    try { if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+      navigator.mediaDevices.enumerateDevices().then(function (L) { var pick = function (k, nm) { var n = 0; return L.filter(function (d) { return d.kind === k; }).map(function (d) { n++; return { id: d.deviceId, label: d.label || (nm + ' ' + n) }; }); };
+        me.setState({ devMics: pick('audioinput', 'Microphone'), devSpk: pick('audiooutput', 'Speaker'), devCams: pick('videoinput', 'Camera') }); }).catch(function () {}); } catch (e) {}
+  }
+  guests() {
+    return [{ id: 'g1', name: 'Amina T.', col: '#3DDC97', mic: true, cam: true }, { id: 'g2', name: 'Yusuf K.', col: '#FFA24C', mic: false, cam: true }, { id: 'g3', name: 'Hodan M.', col: '#B388FF', mic: true, cam: false }];
+  }
+  enter(room, host) {
+    var me = this, now = Date.now();
+    this.setState({ view: 'room', room: room, host: host, others: host ? [] : this.guests(), chat: [{ user: 'TradingTest', text: host ? 'Meeting started. Tap Invite to share the link.' : 'You joined the meeting.', col: '#3DDC97', time: '00:00' }],
+      unread: 0, started: now, now: now, sharing: false, side: '', hand: false, react: '', leaveAsk: false, invite: host, copied: false, joinErr: '', leftNote: '' });
+    if (this.state.cam) this.startCam();
+    var L = [['Amina T.', 'Can you share your chart?'], ['Yusuf K.', 'I think price is at support now'], ['Hodan M.', 'What is the stop loss here?'], ['Amina T.', 'Nice setup 👍'], ['Yusuf K.', 'Let us wait for the candle close']];
+    var joined = 0;
+    this._t = setInterval(function () {
+      var st = me.state, patch = { now: Date.now(), speak: (st.speak + 1) % 4 };
+      if (st.host && joined < 3 && Math.random() < 0.3) {
+        var g = me.guests()[joined]; joined++;
+        patch.others = st.others.concat([g]);
+        patch.chat = st.chat.concat([{ user: 'TradingTest', text: g.name + ' joined', col: '#8B95A7', time: me.clock() }]);
+      } else if (st.others.length && Math.random() < 0.15) {
+        var l = L[Math.floor(Math.random() * L.length)];
+        if (st.others.some(function (o) { return o.name === l[0]; })) { patch.chat = st.chat.concat([{ user: l[0], text: l[1], col: '#7DB9FF', time: me.clock() }]).slice(-50); if (st.side !== 'chat') patch.unread = st.unread + 1; }
+      }
+      if (st.react && Math.random() < 0.5) patch.react = '';
+      me.setState(patch);
+    }, 1500);
+  }
+  clock() { var s = Math.max(0, Math.floor((Date.now() - this.state.started) / 1000)); return ('0' + Math.floor(s / 60)).slice(-2) + ':' + ('0' + s % 60).slice(-2); }
+  exit(note) { this.stopAll(); this.setState({ view: 'lobby', room: null, others: [], leaveAsk: false, hasStream: false, leftNote: note }); }
+  goShare(on) {
+    var me = this; clearTimeout(this._barT); this._barT = null;
+    this.setState({ sharing: on, pop: '', barOn: !!on });
+    if (on) this._barT = setTimeout(function () { me._barT = null; if (!me.state.pop) me.setState({ barOn: false }); }, 3000);
+    try { var d = document, el = d.documentElement;
+      if (on && !d.fullscreenElement && !d.webkitFullscreenElement) { var r = (el.requestFullscreen || el.webkitRequestFullscreen); if (r) { var pr = r.call(el); if (pr && pr.catch) pr.catch(function () {}); } }
+      if (!on && (d.fullscreenElement || d.webkitFullscreenElement)) { var x = (d.exitFullscreen || d.webkitExitFullscreen); if (x) { var px = x.call(d); if (px && px.catch) px.catch(function () {}); } } } catch (e) {}
+  }
+  renderVals() {
+    var self = this, st = this.state, room = st.room || {};
+    var sec = Math.max(0, Math.floor((st.now - st.started) / 1000)), two = function (n) { return ('0' + n).slice(-2); };
+    var elapsed = (sec >= 3600 ? Math.floor(sec / 3600) + ':' : '') + two(Math.floor(sec / 60) % 60) + ':' + two(sec % 60);
+    var ini = function (n) { return n.split(' ').map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase(); };
+    var MIC = 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3', OFF = 'M3 3l18 18';
+    var CAM = 'M3 7h12v10H3zM15 10l6-3v10l-6-3';
+    var everyone = [{ id: 'me', name: (st.myName || 'You') + ' (you)', col: '#9DB6FF', mic: st.mic, cam: st.cam, me: true }].concat(st.others);
+    var n = everyone.length;
+    var tiles = everyone.map(function (p, i) {
+      var speaking = p.mic && !p.me && (st.speak % Math.max(1, st.others.length)) === i - 1;
+      var big = !st.sharing;
+      return { name: p.name, initials: ini(p.me ? (st.myName || 'You') : p.name), col: p.col, ring: speaking ? '#5EE6C0' : 'transparent',
+        isMeVideo: p.me && st.cam && st.hasStream, showAvatar: !(p.me && st.cam && st.hasStream),
+        av: big ? '84px' : '44px', avFont: big ? '28px' : '16px', minH: big ? (n <= 2 ? '260px' : '180px') : '96px',
+        micPath: p.mic ? MIC : MIC + OFF, micCol: p.mic ? '#FFFFFF' : '#FF6B5B',
+        handDisp: p.me && st.hand ? 'block' : 'none', isMeVideoSide: false, tileBd: speaking ? '#5EE6C0' : '#1C2330', react: p.me ? st.react : '', reactDisp: p.me && st.react ? 'block' : 'none' };
+    });
+    var gridStyle = st.sharing
+      ? 'flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 180px); gap: 8px; overflow-x: auto'
+      : 'flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(' + (n <= 2 ? '280px' : '200px') + ', 1fr)); gap: 8px; align-content: center';
+    var ctl = function (label, path, on, click, badge) { return { label: label, path: path, click: click, pressed: on ? 'true' : 'false', bg: on ? '#163327' : '#161C26', bd: on ? '#23503D' : '#1C2330', fg: '#E8ECF2', badge: badge ? String(badge) : '', badgeDisp: badge ? 'block' : 'none' }; };
+    var controls = [
+      Object.assign(ctl(st.mic ? 'Mute' : 'Unmute', st.mic ? MIC : MIC + OFF, false, function () { self.setState({ mic: !self.state.mic }); }), st.mic ? {} : { fg: '#FF6B5B' }),
+      Object.assign(ctl(st.cam ? 'Stop video' : 'Start video', st.cam ? CAM : CAM + OFF, false, function () { var on = !self.state.cam; self.setState({ cam: on }); if (on) self.startCam(); else { if (self._stream) { try { self._stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} self._stream = null; } self.setState({ hasStream: false }); } }), st.cam ? {} : { fg: '#FF6B5B' }),
+      Object.assign(ctl(st.sharing ? 'Stop share' : 'Share chart', 'M3 5h18v12H3zM8 21h8M12 17v4M12 14V8M9 11l3-3 3 3', st.sharing, function () { self.goShare(!self.state.sharing); }), st.sharing ? { fg: '#3DDC97' } : {}),
+      ctl('Participants', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5.5', st.side === 'people', function () { self.setState({ side: self.state.side === 'people' ? '' : 'people' }); }, n),
+      ctl('Chat', 'M4 5h16v11H8l-4 4z', st.side === 'chat', function () { self.setState({ side: self.state.side === 'chat' ? '' : 'chat', unread: 0 }); }, st.unread),
+      ctl('React', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01', st.reacts, function () { self.setState({ reacts: !self.state.reacts }); }),
+      ctl(st.hand ? 'Lower hand' : 'Raise hand', 'M7 11V6a1.5 1.5 0 0 1 3 0v5M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2.5-4a1.5 1.5 0 0 1 2.5-1.5L7 14', st.hand, function () { self.setState({ hand: !self.state.hand }); })
+    ];
+    return {
+      rootBg: '#0A0D12', showTop: !!st.chrome, toggleTop: function () { self.setState({ chrome: !self.state.chrome }); }, topAttr: st.chrome ? 'true' : 'false', topBg: st.chrome ? '#163327' : '#161C26', topBd: st.chrome ? '#23503D' : '#1C2330', peek: function () { if (self.state.view !== 'room') return; if (!self.state.chrome) self.setState({ chrome: true }); clearTimeout(self._peekT); self._peekT = setTimeout(function () { self.setState({ chrome: false }); }, 3000); }, roomOpen: st.roomOpen !== false, roomClosed: st.roomOpen === false, roomW: st.roomOpen === false ? '44px' : '150px', rowW: st.roomOpen === false ? 'auto' : '100%', rowBg: st.roomOpen === false ? 'transparent' : '#11161F', roomAlign: st.roomOpen === false ? 'center' : 'stretch', avSize: st.roomOpen === false ? '26px' : '22px', toggleRoom: function () { self.setState({ roomOpen: self.state.roomOpen === false }); }, notSharing: !st.sharing, peopleCount: String(n), shareChart: function () { self.goShare(true); }, rootMin: this.props.embedded ? '100%' : '100vh', rootH: this.props.embedded ? '100%' : (st.view === 'room' ? '100vh' : 'auto'),
+      inLobby: st.view === 'lobby', inRoom: st.view === 'room',
+      newName: st.newName, onNewName: function (e) { self.setState({ newName: e.target.value }); },
+      joinId: st.joinId, onJoinId: function (e) { self.setState({ joinId: e.target.value, joinErr: '' }); },
+      joinPass: st.joinPass, onJoinPass: function (e) { self.setState({ joinPass: e.target.value, joinErr: '' }); },
+      myName: st.myName, onMyName: function (e) { self.setState({ myName: e.target.value }); },
+      joinErr: st.joinErr, hasJoinErr: !!st.joinErr, leftNote: st.leftNote, hasLeftNote: !!st.leftNote,
+      startNew: function () { var id = String(Math.floor(1e9 + Math.random() * 9e9)); self.enter({ name: st.newName.trim() || 'My meeting', id: id, pass: Math.random().toString(36).slice(2, 6) }, true); },
+      join: function () {
+        var id = st.joinId.replace(/\D/g, '');
+        if (id.length !== 10) { self.setState({ joinErr: 'Enter the 10-digit meeting ID.' }); return; }
+        var pass = st.joinPass.trim();
+        if (pass.length < 4) { self.setState({ joinErr: 'Enter the passcode from the invite.' }); return; }
+        if (id === '4829130576' && pass !== '7Kq9') { self.setState({ joinErr: 'Meeting ID or passcode is wrong.' }); return; }
+        self.enter({ name: id === '4829130576' ? 'EUR/USD study session' : 'TradingTest meeting', id: id, pass: pass }, false);
+      },
+      roomName: room.name || '', roomIdRaw: room.id || '', roomId: room.id ? room.id.slice(0, 3) + ' ' + room.id.slice(3, 6) + ' ' + room.id.slice(6) : '', roomPass: room.pass || '',
+      elapsed: elapsed, sharing: st.sharing, shareLabel: 'You are sharing your chart', stopShare: function () { self.goShare(false); }, zoomCtl: (function () {
+        var pop = st.pop || '', close = function () { self.setState({ pop: '' }); };
+        var dev = function (list, cur, key, fallback) { var L = (list && list.length) ? list : [{ id: '', label: fallback }]; return L.map(function (d, i) { var on = cur ? cur === d.id : i === 0; return { label: d.label, role: 'menuitemradio', chkAttr: on ? 'true' : 'false', chkVis: on ? 'visible' : 'hidden', fg: '#E8ECF2', click: function () { var p = { pop: '' }; p[key] = d.id; self.setState(p); if (key === 'camId' && self.state.cam) setTimeout(function () { self.startCam(); }, 0); } }; }); };
+        var act = function (label, fn, on, fg) { return { label: label, role: on == null ? 'menuitem' : 'menuitemcheckbox', chkAttr: on ? 'true' : 'false', chkVis: on ? 'visible' : 'hidden', fg: fg || '#E8ECF2', click: function () { close(); fn(); } }; };
+        var secsFor = {
+          audio: [{ title: 'Select a microphone', items: dev(st.devMics, st.micId, 'micId', 'Default microphone') }, { title: 'Select a speaker', items: dev(st.devSpk, st.spkId, 'spkId', 'Default speaker') }, { title: '', items: [act(st.mic ? 'Mute audio' : 'Unmute audio', function () { self.setState({ mic: !self.state.mic }); })] }],
+          video: [{ title: 'Select a camera', items: dev(st.devCams, st.camId, 'camId', 'Default camera') }, { title: '', items: [act(st.cam ? 'Stop video' : 'Start video', function () { controls[1].click(); }), act('Mirror my video', function () { self.setState({ mirror: self.state.mirror === false }); }, st.mirror !== false)] }],
+          people: [{ title: n + (n === 1 ? ' person' : ' people') + ' in the meeting', items: [act('Show participants', function () { self.setState({ side: 'people' }); }), act('Invite people', function () { self.setState({ invite: true, copied: false }); }), act('Mute everyone', function () { self.setState({ others: self.state.others.map(function (o) { return Object.assign({}, o, { mic: false }); }) }); })] }],
+          chat: [{ title: st.unread ? st.unread + ' new message' + (st.unread > 1 ? 's' : '') : 'Meeting chat', items: [act('Open chat', function () { self.setState({ side: 'chat', unread: 0 }); })] }],
+          share: [{ title: 'Screen share', items: [act('Stop share', function () { self.goShare(false); }, null, '#FF8A8A'), act('Invite people to watch', function () { self.setState({ invite: true, copied: false }); })] }]
+        };
+        var keys = { 0: 'audio', 1: 'video', 3: 'people', 4: 'chat', 2: 'share' };
+        var order = [[0, 'Audio'], [1, 'Video'], [3, 'Participants'], [4, 'Chat'], [2, 'Share'], [5, 'React'], [6, st.hand ? 'Lower hand' : 'Raise hand']];
+        return order.map(function (x, i) { var c = controls[x[0]], k = keys[x[0]] || '', open = !!k && pop === k, secs = (secsFor[k] || []).map(function (sc, j, arr) { return Object.assign({}, sc, { line: j < arr.length - 1 ? '1px solid #2A2F3A' : '0' }); });
+          return Object.assign({}, c, { zlabel: x[1], aria: c.label, zbg: c.pressed === 'true' ? 'rgba(61,220,151,0.14)' : 'transparent', fg: x[0] === 2 ? '#3DDC97' : c.fg,
+            bPad: (window.innerWidth || 1200) < 700 ? '4px 5px' : '4px 8px', bMin: (window.innerWidth || 1200) < 700 ? '34px' : '40px', cW: (window.innerWidth || 1200) < 700 ? '15px' : '20px', hasCaret: !!k, caretLbl: x[1] + ' options', popOpen: open, popAttr: open ? 'true' : 'false', caretBg: open ? 'rgba(255,255,255,0.1)' : 'transparent', secs: secs,
+            popPos: i < 2 ? 'left: 0' : i > 4 ? 'right: 0' : 'left: 50%; transform: translateX(-50%)',
+            caret: function () { if (!open && (k === 'audio' || k === 'video')) self.loadDevices(); self.setState({ pop: open ? '' : k }); } }); }); })(),
+      barY: (st.barOn || st.pop || !st.sharing) ? '0' : '120px', barOp: (st.barOn || st.pop || !st.sharing) ? '1' : '0', barPe: (st.barOn || st.pop || !st.sharing) ? 'auto' : 'none',
+      barMove: function (e) { if (!self.state.sharing || e.pointerType === 'touch') return; var r = e.currentTarget.getBoundingClientRect(), near = e.clientY > r.bottom - 170; if (near) { clearTimeout(self._barT); self._barT = null; if (!self.state.barOn) self.setState({ barOn: true }); } else if (self.state.barOn && !self._barT) { self._barT = setTimeout(function () { self._barT = null; if (!self.state.pop) self.setState({ barOn: false }); }, 1200); } },
+      barTap: function (e) { if (!self.state.sharing || e.pointerType !== 'touch') return; clearTimeout(self._barT); self._barT = null; self.setState({ barOn: true }); self._barT = setTimeout(function () { self._barT = null; if (!self.state.pop) self.setState({ barOn: false }); }, 4000); },
+      barFocus: function () { clearTimeout(self._barT); self._barT = null; if (!self.state.barOn) self.setState({ barOn: true }); },
+      popAny: !!st.pop && st.sharing, closePop: function () { self.setState({ pop: '' }); }, mirrorTf: st.mirror === false ? 'none' : 'scaleX(-1)', rowPad: st.sharing ? '0' : '3px', galCols: (function () { var nar = (window.innerWidth || 1200) < 700, c = nar ? (n <= 2 ? 1 : 2) : (n <= 1 ? 1 : n <= 4 ? 2 : n <= 9 ? 3 : 4); return 'repeat(' + c + ', minmax(0, 1fr))'; })(), galRows: (function () { var nar = (window.innerWidth || 1200) < 700, c = nar ? (n <= 2 ? 1 : 2) : (n <= 1 ? 1 : n <= 4 ? 2 : n <= 9 ? 3 : 4); return 'repeat(' + Math.ceil(n / c) + ', minmax(140px, 1fr))'; })(), galAv: n <= 2 ? '120px' : n <= 4 ? '92px' : '68px', galAvFont: n <= 2 ? '40px' : n <= 4 ? '30px' : '22px', shareRad: st.sharing ? '0' : '8px', shareBd: st.sharing ? '0' : '1px solid #1C2330', talkName: (function () { var o = st.others || [], k = o.length ? st.speak % Math.max(1, o.length) : -1, sp = k >= 0 && o[k] && o[k].mic ? o[k].name : ''; return sp || (st.mic ? (st.myName || 'You') : ''); })(), tiles: tiles, gridStyle: gridStyle,
+      videoRef: this._vr || (this._vr = function (el) { self._video = el; if (el && self._stream) el.srcObject = self._stream; }),
+      showSide: !!st.side, sidePeople: st.side === 'people', sideChat: st.side === 'chat', sideTitle: st.side === 'chat' ? 'Chat' : 'Participants (' + n + ')',
+      sidePos: 'relative', roomDisp: 'none', closeSide: function () { self.setState({ side: '' }); },
+      people: everyone.map(function (p) {
+        return { name: p.name, initials: ini(p.me ? (st.myName || 'You') : p.name), col: p.col, role: p.me ? (st.host ? 'Host' : 'Guest') : (p.mic ? 'Unmuted' : 'Muted'),
+          canManage: st.host && !p.me, muteLabel: p.mic ? 'Mute' : 'Ask to unmute',
+          mute: function () { self.setState({ others: self.state.others.map(function (o) { return o.id === p.id ? Object.assign({}, o, { mic: !o.mic }) : o; }) }); },
+          remove: function () { self.setState({ others: self.state.others.filter(function (o) { return o.id !== p.id; }), chat: self.state.chat.concat([{ user: 'TradingTest', text: p.name + ' was removed', col: '#8B95A7', time: self.clock() }]) }); } };
+      }),
+      muteAll: function () { self.setState({ others: self.state.others.map(function (o) { return Object.assign({}, o, { mic: false }); }) }); },
+      chat: st.chat, draft: st.draft, onDraft: function (e) { self.setState({ draft: e.target.value }); },
+      send: function () { var t = self.state.draft.trim(); if (!t) return; self.setState({ chat: self.state.chat.concat([{ user: (st.myName || 'You') + ' (you)', text: t.slice(0, 300), col: '#5AA8FF', time: self.clock() }]), draft: '' }); },
+      controls: controls, mainCtl: controls.slice(0, 3), moreCtl: controls.slice(3).map(function (c) { return Object.assign({}, c, { mbg: c.pressed === 'true' ? '#163327' : 'transparent', click: function () { self.setState({ more: false }); c.click(); } }); }), moreOpen: !!st.more, moreAttr: st.more ? 'true' : 'false', moreBg: st.more ? '#163327' : '#161C26', moreBd: st.more ? '#23503D' : '#1C2330', toggleMore: function () { self.setState({ more: !self.state.more }); }, moreBadge: String(st.unread || 0), moreBadgeDisp: st.unread ? 'block' : 'none', showReacts: st.reacts,
+      reacts: ['👏', '❤️', '👍', '😂', '🎉'].map(function (e) { return { e: e, pick: function () { self.setState({ react: e, reacts: false }); } }; }),
+      showInvite: st.invite, toggleInvite: function () { self.setState({ invite: !self.state.invite, copied: false }); },
+      copyLabel: st.copied ? 'Copied ✓' : 'Copy invite',
+      inviteLink: (window.TT_SITE || 'https://claude.ai/artifact/Exz37dpeeZEpkP61aZZCNW') + '#meeting',
+      copyInvite: function () { try { navigator.clipboard.writeText('Join my TradingTest meeting: ' + (window.TT_SITE || 'https://claude.ai/artifact/Exz37dpeeZEpkP61aZZCNW') + '#meeting  ·  Meeting ID ' + room.id + '  ·  Passcode ' + room.pass); } catch (e) {} self.setState({ copied: true }); },
+      isHost: st.host, leaveLabel: st.host ? 'End' : 'Leave', showLeave: st.leaveAsk,
+      askLeave: function () { self.setState({ leaveAsk: true }); }, cancelLeave: function () { self.setState({ leaveAsk: false }); },
+      leave: function () { self.exit('You left the meeting (' + elapsed + ').'); },
+      endForAll: function () { self.exit('Meeting ended for everyone (' + elapsed + ').'); },
+      camNote: st.camNote, hasCamNote: !!st.camNote
+    };
+  }
+}
+</script>
+</body>
+</html>

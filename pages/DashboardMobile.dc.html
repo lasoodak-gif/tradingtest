@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TradingTest Dashboard mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0D12}
+*{box-sizing:border-box}
+a{color:#3DDC97}a:hover{color:#7AF0BD}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1300px; background: #0A0D12; color: #E8ECF2; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+
+<main style="flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 16px">
+<section aria-label="Account" style="background: #11161F; border: 1px solid #1C2330; border-radius: 16px; padding: 18px">
+<div style="font-size: 13px; color: #A9B3C4">{{accName}}</div>
+<div style="font-size: 13px; color: #8B95A7; margin-top: 8px">Account size</div>
+<h1 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 30px; letter-spacing: -1px">{{accSize}}</h1>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+<div style="background: #11161F; border: 1px solid #1C2330; border-radius: 12px; padding: 14px">
+<div style="font-size: 12px; color: #8B95A7">{{k.label}}</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 600; margin-top: 4px">{{k.value}}</div>
+<div style="font-size: 12px; color: {{k.deltaColor}}; margin-top: 2px">{{k.delta}}</div>
+</div>
+</sc-for>
+</div>
+
+<section style="background: #11161F; border: 1px solid #1C2330; border-radius: 14px; padding: 14px">
+<div style="display: flex; justify-content: space-between; margin-bottom: 8px"><h2 style="margin: 0; font-size: 15px">Equity curve</h2><span style="font-size: 12px; color: #8B95A7">30 days</span></div>
+<svg viewBox="0 0 600 200" preserveAspectRatio="none" style="width: 100%; height: 150px; display: block" role="img" aria-label="Equity curve over the last 30 days">
+<line x1="0" y1="100" x2="600" y2="100" stroke="#1C2330"></line>
+<polygon points="{{area}}" fill="#3DDC97" fill-opacity="0.12"></polygon>
+<polyline points="{{line}}" fill="none" stroke="#3DDC97" stroke-width="2.5" vector-effect="non-scaling-stroke"></polyline>
+</svg>
+</section>
+
+<section style="background: #0F1A16; border: 1px solid #23503D; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between"><h2 style="margin: 0; font-size: 15px">Funded challenge</h2><span style="font-size: 12px; color: #3DDC97; font-weight: 600">Phase 1 · On track</span></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 12px; color: #A9B3C4; margin-bottom: 5px"><span>Profit target · 10%</span><span>3.4%</span></div><div style="height: 8px; background: #1C2330; border-radius: 4px"><div style="width: 42%; height: 8px; background: #3DDC97; border-radius: 4px"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 12px; color: #A9B3C4; margin-bottom: 5px"><span>Daily loss · 5% max</span><span>1.2%</span></div><div style="height: 8px; background: #1C2330; border-radius: 4px"><div style="width: 24%; height: 8px; background: #FFA24C; border-radius: 4px"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 12px; color: #A9B3C4; margin-bottom: 5px"><span>Total loss · 10% max</span><span>2.1%</span></div><div style="height: 8px; background: #1C2330; border-radius: 4px"><div style="width: 21%; height: 8px; background: #FFA24C; border-radius: 4px"></div></div></div>
+</section>
+
+<section style="background: #11161F; border: 1px solid #1C2330; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 15px">Your best setups</h2>
+<sc-for list="{{setups}}" as="s" hint-placeholder-count="4">
+<div>
+<div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px"><span style="font-weight: 600">{{s.name}} <span style="font-weight: 400; color: #8B95A7">· {{s.trades}}</span></span><span style="font-family: 'JetBrains Mono', monospace; color: {{s.color}}">{{s.win}}%</span></div>
+<div style="height: 8px; background: #1C2330; border-radius: 4px"><div style="width: {{s.win}}%; height: 8px; background: {{s.color}}; border-radius: 4px"></div></div>
+</div>
+</sc-for>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0 0 4px; font-size: 15px">Recent trades</h2>
+<sc-for list="{{trades}}" as="t" hint-placeholder-count="4">
+<div style="background: #11161F; border: 1px solid #1C2330; border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center">
+<div><div style="font-weight: 600; font-size: 14px">{{t.sym}} <span style="color: {{t.sideColor}}; font-size: 12px">{{t.side}}</span></div><div style="font-size: 12px; color: #8B95A7">{{t.date}} · {{t.setup}}</div></div>
+<div style="text-align: right"><div style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: {{t.plColor}}">{{t.pl}}</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B95A7">{{t.r}} R</div></div>
+</div>
+</sc-for>
+</section>
+</main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { acc: 0 }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var ACC = [
+      { name: 'Funded Challenge · 2-Step · Phase 1', size: '$25,000.00', kpis: [['Balance', '$25,840', '+3.4%'], ['Equity', '$25,912', '+$72 open'], ['Win rate', '58%', '43 trades'], ['Profit factor', '1.74', 'R:R 1:2.1']], seed: 3 },
+      { name: 'Normal account · London breakout', size: '$10,000.00', kpis: [['Balance', '$11,215', '+12.2%'], ['Equity', '$11,215', 'No open trades'], ['Win rate', '61%', '88 trades'], ['Profit factor', '2.05', 'R:R 1:1.8']], seed: 9 },
+      { name: 'Normal account · Crypto swing', size: '$50,000.00', kpis: [['Balance', '$48,320', '−3.4%'], ['Equity', '$48,105', '−$215 open'], ['Win rate', '41%', '27 trades'], ['Profit factor', '0.86', 'R:R 1:1.4']], seed: 17 }
+    ];
+    var A = ACC[st.acc], s = A.seed, v = 100, vals = [], pts = [];
+    var r = function () { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    var drift = st.acc === 2 ? -0.35 : 0.6;
+    for (var i = 0; i < 30; i++) { v += (r() - 0.5) * 4 + drift; vals.push(v); }
+    var mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals), rg = (mx - mn) || 1;
+    vals.forEach(function (y, i) { pts.push((i * 600 / 29).toFixed(1) + ',' + (190 - (y - mn) / rg * 170).toFixed(1)); });
+    var line = pts.join(' ');
+    return {
+      accName: A.name, accSize: A.size,
+      accounts: ACC.map(function (x, i) { var on = i === st.acc; return { name: x.name, border: on ? '#3DDC97' : '#2A3342', bg: on ? '#0F1F18' : '#11161F', pick: function () { self.setState({ acc: i }); } }; }),
+      kpis: A.kpis.map(function (k) { var neg = k[2].indexOf('−') === 0; return { label: k[0], value: k[1], delta: k[2], deltaColor: neg ? '#FF8A7A' : (k[2].indexOf('+') === 0 ? '#3DDC97' : '#8B95A7') }; }),
+      line: line, area: '0,200 ' + line + ' 600,200',
+      setups: [['Breakout', 64, 18], ['Pullback', 57, 14], ['Range', 46, 6], ['Reversal', 38, 5]].map(function (x) { return { name: x[0], win: x[1], trades: x[2] + ' trades', color: x[1] >= 50 ? '#3DDC97' : '#FFA24C' }; }),
+      trades: [
+        ['14 Mar', 'EUR/USD', 'BUY', 'Breakout', '+2.4', '+$600'],
+        ['13 Mar', 'BTC/USD', 'SELL', 'Reversal', '−1.0', '−$250'],
+        ['13 Mar', 'XAU/USD', 'BUY', 'Pullback', '+1.8', '+$450'],
+        ['12 Mar', 'AAPL', 'BUY', 'Range', '+0.6', '+$150']
+      ].map(function (t) { return { date: t[0], sym: t[1], side: t[2], setup: t[3], r: t[4], pl: t[5], sideColor: t[2] === 'BUY' ? '#5AA8FF' : '#FFA24C', plColor: t[5].indexOf('+') === 0 ? '#3DDC97' : '#FF8A7A' }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

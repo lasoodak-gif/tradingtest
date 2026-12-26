@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TradingTest Home mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0D12}
+*{box-sizing:border-box}
+a{color:#3DDC97}a:hover{color:#7AF0BD}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 3600px; background: #0A0D12; color: #E8ECF2; font-family: Inter, system-ui, sans-serif">
+
+<header style="padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #1C2330">
+<a href="HomeMobile.dc.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #E8ECF2">
+<svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#3DDC97"></rect><path d="M11 9v18M18 7v22M25 12v14" stroke="#0A0D12" stroke-width="2" stroke-linecap="round"></path><rect x="8.5" y="13" width="5" height="9" rx="1" fill="#0A0D12"></rect><rect x="15.5" y="11" width="5" height="12" rx="1" fill="#0A0D12"></rect><rect x="22.5" y="15" width="5" height="7" rx="1" fill="#0A0D12"></rect></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px">TradingTest</span>
+</a>
+<button type="button" aria-label="Open menu" aria-expanded="{{menuOpenStr}}" onClick="{{toggleMenu}}" style="width: 44px; height: 44px; border: 1px solid #2A3342; border-radius: 10px; background: transparent; color: #E8ECF2; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="{{burgerIcon}}"></path></svg></button>
+</header>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 8px 20px 16px; border-bottom: 1px solid #1C2330; display: flex; flex-direction: column; background: #0E121A">
+<button type="button" onClick="{{goHome}}" aria-current="{{curHome}}" style="padding: 14px 4px; border: 0; border-bottom: 1px solid #1C2330; background: transparent; text-align: left; font-family: inherit; font-size: 16px; cursor: pointer; color: {{navHomeColor}}; font-weight: {{navHomeWeight}}">Home</button>
+<button type="button" onClick="{{goAbout}}" aria-current="{{curAbout}}" style="padding: 14px 4px; border: 0; border-bottom: 1px solid #1C2330; background: transparent; text-align: left; font-family: inherit; font-size: 16px; cursor: pointer; color: {{navAboutColor}}; font-weight: {{navAboutWeight}}">About</button>
+<button type="button" onClick="{{goChart}}" aria-current="{{curChart}}" style="padding: 14px 4px; border: 0; border-bottom: 1px solid #1C2330; background: transparent; text-align: left; font-family: inherit; font-size: 16px; cursor: pointer; color: {{navChartColor}}; font-weight: {{navChartWeight}}">Chart</button>
+<button type="button" onClick="{{goAccounts}}" aria-current="{{curAccounts}}" style="padding: 14px 4px; border: 0; border-bottom: 1px solid #1C2330; background: transparent; text-align: left; font-family: inherit; font-size: 16px; cursor: pointer; color: {{navAccountsColor}}; font-weight: {{navAccountsWeight}}">Accounts</button>
+<a href="LiveMobile.dc.html" style="padding: 14px 4px; border-bottom: 1px solid #1C2330; color: #FF5C7A; text-decoration: none; font-weight: 700">● Media</a>
+<a href="MeetingMobile.dc.html" style="padding: 14px 4px; border-bottom: 1px solid #1C2330; color: #7DB9FF; text-decoration: none; font-weight: 700">Meeting</a>
+<a href="JournalMobile.dc.html" style="padding: 14px 4px; border-bottom: 1px solid #1C2330; color: #3DDC97; text-decoration: none; font-weight: 700">Journal</a>
+<a href="AuthMobile.dc.html" style="padding: 14px 4px; color: #E8ECF2; text-decoration: none; font-weight: 600">Log in / Register</a>
+</div>
+</sc-if>
+
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+<section style="padding: 32px 20px; display: flex; flex-direction: column; gap: 20px">
+<span style="align-self: flex-start; padding: 6px 12px; border: 1px solid #23503D; background: #0F1F18; color: #3DDC97; border-radius: 999px; font-size: 12px; font-weight: 600">Forex · Crypto · Stocks</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 38px; line-height: 1.08; letter-spacing: -1px">Test your strategy before the market tests you.</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A9B3C4">TradingTest is a backtesting system for the forex, crypto and stock markets. Develop your strategy, practise your setups and entries, and discover which ones you are best at — so you can build real trading skill.</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="AuthMobile.dc.html" style="text-align: center; padding: 16px; background: #3DDC97; border-radius: 12px; color: #06120C; text-decoration: none; font-weight: 700; font-size: 16px">Register</a>
+<a href="AuthMobile.dc.html" style="text-align: center; padding: 16px; border: 1px solid #2A3342; border-radius: 12px; color: #E8ECF2; text-decoration: none; font-weight: 600; font-size: 16px">Log in</a>
+</div>
+<a href="ChartMobile.dc.html" style="display: block; text-decoration: none; color: #E8ECF2; background: #11161F; border: 1px solid #1C2330; border-radius: 16px; padding: 16px">
+<div style="display: flex; justify-content: space-between; margin-bottom: 10px"><span style="font-weight: 700">EUR/USD <span style="font-weight: 400; font-size: 12px; color: #8B95A7">H1 · Replay</span></span><span style="font-family: 'JetBrains Mono', monospace; color: #3DDC97; font-weight: 600">1.0874</span></div>
+<div style="position: relative; height: 170px">
+<sc-for list="{{candles}}" as="k" hint-placeholder-count="36">
+<div style="position: absolute; left: {{k.wl}}%; top: {{k.wt}}%; height: {{k.wh}}%; width: 1px; background: {{k.color}}"></div>
+<div style="position: absolute; left: {{k.left}}%; top: {{k.bt}}%; height: {{k.bh}}%; width: {{k.w}}%; background: {{k.color}}"></div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px">
+<div style="background: #0A0D12; border-radius: 8px; padding: 10px"><div style="font-size: 11px; color: #8B95A7">Win rate</div><div style="font-family: 'JetBrains Mono', monospace; font-weight: 600">58%</div></div>
+<div style="background: #0A0D12; border-radius: 8px; padding: 10px"><div style="font-size: 11px; color: #8B95A7">Best setup</div><div style="font-weight: 600; font-size: 14px">Breakout</div></div>
+<div style="background: #0A0D12; border-radius: 8px; padding: 10px"><div style="font-size: 11px; color: #8B95A7">Avg R:R</div><div style="font-family: 'JetBrains Mono', monospace; font-weight: 600">1:2.1</div></div>
+</div>
+</a>
+</section>
+
+<section id="home-about-m" style="padding: 32px 20px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 12px; font-weight: 700; color: #3DDC97; letter-spacing: 1px">ABOUT US</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; letter-spacing: -0.5px">About TradingTest</h2>
+<p style="margin: 0; color: #A9B3C4; line-height: 1.6">TradingTest was built for traders who want to learn by doing. Instead of risking real money while you figure things out, you replay real market history, place trades and see exactly what works — and what doesn’t.</p>
+<div style="background: #11161F; border: 1px solid #1C2330; border-radius: 14px; padding: 16px"><h3 style="margin: 0 0 4px; font-size: 16px; color: #3DDC97">Our mission</h3><p style="margin: 0; color: #A9B3C4; line-height: 1.55; font-size: 15px">Help every trader build real skill and confidence before trading with real capital.</p></div>
+<div style="background: #11161F; border: 1px solid #1C2330; border-radius: 14px; padding: 16px"><h3 style="margin: 0 0 4px; font-size: 16px; color: #5AA8FF">What you can do</h3><p style="margin: 0; color: #A9B3C4; line-height: 1.55; font-size: 15px">Backtest forex, crypto and stocks, practise setups and entries, and train under funded-account rules.</p></div>
+<div style="background: #11161F; border: 1px solid #1C2330; border-radius: 14px; padding: 16px"><h3 style="margin: 0 0 4px; font-size: 16px; color: #FFA24C">Who it’s for</h3><p style="margin: 0; color: #A9B3C4; line-height: 1.55; font-size: 15px">Beginners learning the basics, and experienced traders testing a strategy or preparing for a prop-firm challenge.</p></div>
+</section>
+
+<section id="home-accounts-m" style="padding: 32px 20px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; letter-spacing: -0.5px">Choose the account that fits you</h2>
+<p style="margin: 0; color: #A9B3C4; line-height: 1.5">Open as many accounts as you like and switch any time.</p>
+<div style="background: #11161F; border: 1px solid #1C2330; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 12px; color: #5AA8FF; font-weight: 700">ACCOUNT 1</div>
+<h3 style="margin: 0; font-size: 22px">Normal account</h3>
+<p style="margin: 0; color: #A9B3C4; line-height: 1.55; font-size: 15px">Practise freely with your own rules. Pick your balance and leverage, reset whenever you want.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<li>✓ Balance from $1,000 to $200,000</li>
+<li>✓ Forex, crypto and stocks</li>
+<li>✓ No rules — reset anytime</li>
+<li>✓ Stats on every setup</li>
+</ul>
+<a href="NewAccountMobile.dc.html" onClick="{{pickNormalAcc}}" style="text-align: center; padding: 14px; border: 1px solid #2A3342; border-radius: 12px; color: #E8ECF2; text-decoration: none; font-weight: 600">Open normal account</a>
+</div>
+<div style="background: #0F1A16; border: 1px solid #23503D; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; color: #3DDC97; font-weight: 700">ACCOUNT 2</span><span style="padding: 4px 9px; border-radius: 999px; background: #3DDC97; color: #06120C; font-size: 11px; font-weight: 700">Prop-firm rules</span></div>
+<h3 style="margin: 0; font-size: 22px">Funded account</h3>
+<p style="margin: 0; color: #A9B3C4; line-height: 1.55; font-size: 15px">Train under the same rules a funding company gives you. 100% free. Build your trading skill, practise, and get ready to trade with a funded company.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div style="background: #0A0D12; border-radius: 10px; padding: 10px"><div style="font-size: 11px; color: #8B95A7">Target · Phase 1 / 2</div><div style="font-family: 'JetBrains Mono', monospace; font-weight: 600">10% / 5%</div></div>
+<div style="background: #0A0D12; border-radius: 10px; padding: 10px"><div style="font-size: 11px; color: #8B95A7">Max daily loss</div><div style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #FF8A7A">5%</div></div>
+<div style="background: #0A0D12; border-radius: 10px; padding: 10px"><div style="font-size: 11px; color: #8B95A7">Max total loss</div><div style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #FF8A7A">10%</div></div>
+<div style="background: #0A0D12; border-radius: 10px; padding: 10px"><div style="font-size: 11px; color: #8B95A7">Min. days</div><div style="font-family: 'JetBrains Mono', monospace; font-weight: 600">5</div></div>
+</div>
+<a href="NewAccountMobile.dc.html" onClick="{{pickFundedAcc}}" style="text-align: center; padding: 14px; background: #3DDC97; border-radius: 12px; color: #06120C; text-decoration: none; font-weight: 700">Start funded challenge</a>
+</div>
+<div style="background: #1A140C; border: 1px solid #8A5A1E; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; color: #FFA24C; font-weight: 700">ACCOUNT 3</span><span style="padding: 4px 9px; border-radius: 999px; background: #FFA24C; color: #1A0E04; font-size: 11px; font-weight: 700">100 trades</span></div>
+<h3 style="margin: 0; font-size: 22px">Strategy test</h3>
+<p style="margin: 0; color: #A9B3C4; line-height: 1.55; font-size: 15px">Test your strategy with 100 trades and find out its real win rate. 100% free.</p>
+<a href="NewAccountMobile.dc.html" onClick="{{pickStrategyAcc}}" style="text-align: center; padding: 14px; background: #FFA24C; border-radius: 12px; color: #1A0E04; text-decoration: none; font-weight: 700">Start strategy test</a>
+</div>
+</section>
+
+<section style="padding: 32px 20px; display: flex; flex-direction: column; gap: 22px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1.15; letter-spacing: -0.5px">Every trade you test makes you a better trader.</h2>
+<p style="margin: 0; color: #A9B3C4; line-height: 1.6">Great traders aren’t born — they are built, one rep at a time. TradingTest gives you a safe place to make mistakes, learn from them and grow until you trade with confidence.</p>
+<div style="display: flex; gap: 14px"><span style="font-family: 'JetBrains Mono', monospace; color: #3DDC97; font-weight: 600">01</span><div><h3 style="margin: 0 0 4px; font-size: 17px">Practise without risk</h3><p style="margin: 0; color: #A9B3C4; line-height: 1.55; font-size: 15px">Replay real market history bar by bar. No money on the line — only lessons.</p></div></div>
+<div style="display: flex; gap: 14px"><span style="font-family: 'JetBrains Mono', monospace; color: #3DDC97; font-weight: 600">02</span><div><h3 style="margin: 0 0 4px; font-size: 17px">Find your edge</h3><p style="margin: 0; color: #A9B3C4; line-height: 1.55; font-size: 15px">Tag each setup and entry. Your stats show which ones win for you.</p></div></div>
+<div style="display: flex; gap: 14px"><span style="font-family: 'JetBrains Mono', monospace; color: #3DDC97; font-weight: 600">03</span><div><h3 style="margin: 0 0 4px; font-size: 17px">Build discipline</h3><p style="margin: 0; color: #A9B3C4; line-height: 1.55; font-size: 15px">Funded-style rules teach you to respect risk before real capital arrives.</p></div></div>
+</section>
+
+<section style="margin: 16px 20px 32px; padding: 28px 20px; background: #0F1A16; border: 1px solid #23503D; border-radius: 18px; text-align: center; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Start building your trading skill today.</h2>
+<a href="AuthMobile.dc.html" style="padding: 15px; background: #3DDC97; border-radius: 12px; color: #06120C; text-decoration: none; font-weight: 700">Create free account</a>
+</section>
+</sc-if>
+
+<sc-if value="{{isAbout}}" hint-placeholder-val="{{ false }}">
+<section id="about-m" style="padding: 32px 20px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 12px; font-weight: 700; color: #3DDC97; letter-spacing: 1px">ABOUT US</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; letter-spacing: -0.5px">About TradingTest</h2>
+<p style="margin: 0; color: #A9B3C4; line-height: 1.6">TradingTest was built for traders who want to learn by doing. Instead of risking real money while you figure things out, you replay real market history, place trades and see exactly what works — and what doesn’t.</p>
+<div style="background: #11161F; border: 1px solid #1C2330; border-radius: 14px; padding: 16px"><h3 style="margin: 0 0 4px; font-size: 16px; color: #3DDC97">Our mission</h3><p style="margin: 0; color: #A9B3C4; line-height: 1.55; font-size: 15px">Help every trader build real skill and confidence before trading with real capital.</p></div>
+<div style="background: #11161F; border: 1px solid #1C2330; border-radius: 14px; padding: 16px"><h3 style="margin: 0 0 4px; font-size: 16px; color: #5AA8FF">What you can do</h3><p style="margin: 0; color: #A9B3C4; line-height: 1.55; font-size: 15px">Backtest forex, crypto and stocks, practise setups and entries, and train under funded-account rules.</p></div>
+<div style="background: #11161F; border: 1px solid #1C2330; border-radius: 14px; padding: 16px"><h3 style="margin: 0 0 4px; font-size: 16px; color: #FFA24C">Who it’s for</h3><p style="margin: 0; color: #A9B3C4; line-height: 1.55; font-size: 15px">Beginners learning the basics, and experienced traders testing a strategy or preparing for a prop-firm challenge.</p></div>
+</section>
+</sc-if>
+
+<sc-if value="{{isChart}}" hint-placeholder-val="{{ false }}">
+<section id="chart-m" style="padding: 32px 4px 12px; display: flex; flex-direction: column; gap: 14px">
+<span style="padding: 0 16px; font-size: 12px; font-weight: 700; color: #3DDC97; letter-spacing: 1px">CHART</span>
+<h2 style="margin: 0; padding: 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: 28px; letter-spacing: -0.5px">Replay the market</h2>
+<p style="margin: 0; padding: 0 16px; color: #A9B3C4; line-height: 1.6">Pick a market, press Play and watch price move bar by bar.</p>
+<div style="border: 1px solid #1C2330; border-radius: 10px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0">
+<dc-import name="ChartMobile" embedded="{{ true }}" hint-size="100%,78vh"></dc-import>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isAccounts}}" hint-placeholder-val="{{ false }}">
+<section id="accounts-m" style="padding: 32px 20px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; letter-spacing: -0.5px">Choose the account that fits you</h2>
+<p style="margin: 0; color: #A9B3C4; line-height: 1.5">Open as many accounts as you like and switch any time.</p>
+<div style="background: #11161F; border: 1px solid #1C2330; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 12px; color: #5AA8FF; font-weight: 700">ACCOUNT 1</div>
+<h3 style="margin: 0; font-size: 22px">Normal account</h3>
+<p style="margin: 0; color: #A9B3C4; line-height: 1.55; font-size: 15px">Practise freely with your own rules. Pick your balance and leverage, reset whenever you want.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<li>✓ Balance from $1,000 to $200,000</li>
+<li>✓ Forex, crypto and stocks</li>
+<li>✓ No rules — reset anytime</li>
+<li>✓ Stats on every setup</li>
+</ul>
+<a href="NewAccountMobile.dc.html" onClick="{{pickNormalAcc}}" style="text-align: center; padding: 14px; border: 1px solid #2A3342; border-radius: 12px; color: #E8ECF2; text-decoration: none; font-weight: 600">Open normal account</a>
+</div>
+<div style="background: #0F1A16; border: 1px solid #23503D; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; color: #3DDC97; font-weight: 700">ACCOUNT 2</span><span style="padding: 4px 9px; border-radius: 999px; background: #3DDC97; color: #06120C; font-size: 11px; font-weight: 700">Prop-firm rules</span></div>
+<h3 style="margin: 0; font-size: 22px">Funded account</h3>
+<p style="margin: 0; color: #A9B3C4; line-height: 1.55; font-size: 15px">Train under the same rules a funding company gives you. 100% free. Build your trading skill, practise, and get ready to trade with a funded company.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div style="background: #0A0D12; border-radius: 10px; padding: 10px"><div style="font-size: 11px; color: #8B95A7">Target · Phase 1 / 2</div><div style="font-family: 'JetBrains Mono', monospace; font-weight: 600">10% / 5%</div></div>
+<div style="background: #0A0D12; border-radius: 10px; padding: 10px"><div style="font-size: 11px; color: #8B95A7">Max daily loss</div><div style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #FF8A7A">5%</div></div>
+<div style="background: #0A0D12; border-radius: 10px; padding: 10px"><div style="font-size: 11px; color: #8B95A7">Max total loss</div><div style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #FF8A7A">10%</div></div>
+<div style="background: #0A0D12; border-radius: 10px; padding: 10px"><div style="font-size: 11px; color: #8B95A7">Min. days</div><div style="font-family: 'JetBrains Mono', monospace; font-weight: 600">5</div></div>
+</div>
+<a href="NewAccountMobile.dc.html" onClick="{{pickFundedAcc}}" style="text-align: center; padding: 14px; background: #3DDC97; border-radius: 12px; color: #06120C; text-decoration: none; font-weight: 700">Start funded challenge</a>
+</div>
+<div style="background: #1A140C; border: 1px solid #8A5A1E; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; color: #FFA24C; font-weight: 700">ACCOUNT 3</span><span style="padding: 4px 9px; border-radius: 999px; background: #FFA24C; color: #1A0E04; font-size: 11px; font-weight: 700">100 trades</span></div>
+<h3 style="margin: 0; font-size: 22px">Strategy test</h3>
+<p style="margin: 0; color: #A9B3C4; line-height: 1.55; font-size: 15px">Test your strategy with 100 trades and find out its real win rate. 100% free.</p>
+<a href="NewAccountMobile.dc.html" onClick="{{pickStrategyAcc}}" style="text-align: center; padding: 14px; background: #FFA24C; border-radius: 12px; color: #1A0E04; text-decoration: none; font-weight: 700">Start strategy test</a>
+</div>
+</section>
+</sc-if>
+
+<footer style="border-top: 1px solid #1C2330; padding: 20px; font-size: 13px; color: #8B95A7; display: flex; flex-direction: column; gap: 6px">
+<span>© 2026 TradingTest</span>
+<span>Simulated trading for education. No real money is used.</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3600}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { menuOpen: false }; }
+  renderVals() {
+    var self = this, st = this.state || {};
+    var s = 7, n = 36, p = 100, raw = [];
+    var r = function () { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    for (var i = 0; i < n; i++) {
+      var o = p, c = o + (r() - 0.44) * 3;
+      raw.push({ o: o, c: c, h: Math.max(o, c) + r() * 1.4, l: Math.min(o, c) - r() * 1.4 });
+      p = c;
+    }
+    var max = Math.max.apply(null, raw.map(function (x) { return x.h; }));
+    var min = Math.min.apply(null, raw.map(function (x) { return x.l; }));
+    var rng = max - min, step = 100 / n;
+    return {
+
+      menuOpen: !!st.menuOpen, menuOpenStr: st.menuOpen ? 'true' : 'false', burgerIcon: st.menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16',
+      toggleMenu: function () { self.setState({ menuOpen: !self.state.menuOpen }); },
+      pickNormalAcc: function () { try { window.sessionStorage.setItem('tt_newkind', 'normal'); } catch (e) {} },
+      pickFundedAcc: function () { try { window.sessionStorage.setItem('tt_newkind', 'funded'); } catch (e) {} },
+      pickStrategyAcc: function () { try { window.sessionStorage.setItem('tt_newkind', 'strategy'); } catch (e) {} },
+      view: st.view || 'home',
+      isHome: (st.view || 'home') === 'home', isAbout: st.view === 'about', isChart: st.view === 'chart', isAccounts: st.view === 'accounts',
+      goHome: function () { self.setState({ view: 'home', menuOpen: false }); try { window.scrollTo(0, 0); } catch (e) {} },
+      navHomeColor: (st.view || 'home') === 'home' ? '#3DDC97' : '#A9B3C4', navHomeWeight: (st.view || 'home') === 'home' ? '700' : '500', curHome: (st.view || 'home') === 'home' ? 'page' : 'false',
+      goAbout: function () { self.setState({ view: 'about', menuOpen: false }); try { window.scrollTo(0, 0); } catch (e) {} },
+      navAboutColor: (st.view || 'home') === 'about' ? '#3DDC97' : '#A9B3C4', navAboutWeight: (st.view || 'home') === 'about' ? '700' : '500', curAbout: (st.view || 'home') === 'about' ? 'page' : 'false',
+      goChart: function () { self.setState({ view: 'chart', menuOpen: false }); try { window.scrollTo(0, 0); } catch (e) {} },
+      navChartColor: (st.view || 'home') === 'chart' ? '#3DDC97' : '#A9B3C4', navChartWeight: (st.view || 'home') === 'chart' ? '700' : '500', curChart: (st.view || 'home') === 'chart' ? 'page' : 'false',
+      goAccounts: function () { self.setState({ view: 'accounts', menuOpen: false }); try { window.scrollTo(0, 0); } catch (e) {} },
+      navAccountsColor: (st.view || 'home') === 'accounts' ? '#3DDC97' : '#A9B3C4', navAccountsWeight: (st.view || 'home') === 'accounts' ? '700' : '500', curAccounts: (st.view || 'home') === 'accounts' ? 'page' : 'false',
+      candles: raw.map(function (k, i) {
+        return {
+          left: (i * step + step * 0.2).toFixed(2), w: (step * 0.6).toFixed(2), wl: (i * step + step * 0.5).toFixed(2),
+          wt: ((max - k.h) / rng * 100).toFixed(2), wh: ((k.h - k.l) / rng * 100).toFixed(2),
+          bt: ((max - Math.max(k.o, k.c)) / rng * 100).toFixed(2), bh: Math.max(0.6, Math.abs(k.c - k.o) / rng * 100).toFixed(2),
+          color: k.c >= k.o ? '#3DDC97' : '#FF6B5B'
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

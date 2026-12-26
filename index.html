@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TradingTest – Forex, Crypto & Gold Trading Simulator</title>
+<meta name="description" content="Practice trading forex, crypto, gold and stocks with no risk. Replay real charts, trade with stop loss and take profit, try funded prop-firm accounts, and keep a trade journal with an AI coach.">
+<meta property="og:title" content="TradingTest – Trading Simulator">
+<meta property="og:description" content="Practice trading with no risk: chart replay, funded accounts, trade journal and AI coach.">
+<meta name="claude:search" content="TradingTest is a paper-trading and backtesting simulator for forex, crypto and stocks. You replay price history on a TradingView-style chart, place buy and sell trades with stop loss and take profit, open normal or funded prop-firm accounts, and keep a trade journal with reports, a trading plan and an AI coach. Dark trading-terminal look with mint and coral accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+html,body{margin:0;background:#0A0D12;color:#E8ECF2;font-family:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+.dc-wait{min-height:100vh;display:grid;place-items:center;color:#8B95A7;font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="dc-wait">Loading TradingTest…</div></div>
+<script src="react.js"></script>
+<script>window.TT_BUILD="10"; /* Live data: paste your TradingTest data server (Cloudflare Worker) address between the quotes */ window.TT_OANDA_URL = "";</script>
+<script>
+/* Online accounts and database: paste your Firebase web config here (Firebase console → Project settings → Your apps → SDK setup and configuration → Config).
+   Leave it as null to keep everything in this browser only. */
+window.TT_FIREBASE = null;
+</script>
+<script src="cloud.js?v=1"></script>
+<script src="dc.js?v=10"></script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TradingTest Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0D12}
+.tt-burger{display:none !important}
+@media (max-width:760px){.tt-desk{display:none !important}.tt-burger{display:flex !important}}
+*{box-sizing:border-box}
+a{color:#3DDC97}a:hover{color:#7AF0BD}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0A0D12; color: #E8ECF2; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+
+<sc-if value="{{notChart}}" hint-placeholder-val="{{ true }}">
+<header style="border-bottom: 1px solid #1C2330">
+<div style="max-width: {{headMax}}; margin: 0 auto; padding: {{headPad}}; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" onClick="{{logoHome}}" aria-label="TradingTest home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #E8ECF2">
+<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#3DDC97"></rect><path d="M11 9v18M18 7v22M25 12v14" stroke="#0A0D12" stroke-width="2" stroke-linecap="round"></path><rect x="8.5" y="13" width="5" height="9" rx="1" fill="#0A0D12"></rect><rect x="15.5" y="11" width="5" height="12" rx="1" fill="#0A0D12"></rect><rect x="22.5" y="15" width="5" height="7" rx="1" fill="#0A0D12"></rect></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.5px">TradingTest</span>
+</a>
+<sc-if value="{{notChart}}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Main" class="tt-desk" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px">
+<button type="button" onClick="{{goHome}}" aria-current="{{curHome}}" style="background: transparent; border: 0; padding: 8px 2px; min-height: 40px; font-family: inherit; font-size: 15px; cursor: pointer; color: {{navHomeColor}}; font-weight: {{navHomeWeight}}">Home</button>
+<button type="button" onClick="{{goAbout}}" aria-current="{{curAbout}}" style="background: transparent; border: 0; padding: 8px 2px; min-height: 40px; font-family: inherit; font-size: 15px; cursor: pointer; color: {{navAboutColor}}; font-weight: {{navAboutWeight}}">About</button>
+<button type="button" onClick="{{goChart}}" aria-current="{{curChart}}" style="background: transparent; border: 0; padding: 8px 2px; min-height: 40px; font-family: inherit; font-size: 15px; cursor: pointer; color: {{navChartColor}}; font-weight: {{navChartWeight}}">Chart</button>
+<button type="button" onClick="{{goAccounts}}" aria-current="{{curAccounts}}" style="background: transparent; border: 0; padding: 8px 2px; min-height: 40px; font-family: inherit; font-size: 15px; cursor: pointer; color: {{navAccountsColor}}; font-weight: {{navAccountsWeight}}">Accounts</button>
+<a href="Live.dc.html" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 2px; min-height: 40px; color: #FF5C7A; text-decoration: none; font-size: 15px; font-weight: 700"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FF2D55"></span>Media</a>
+<a href="Meeting.dc.html" style="display: inline-flex; align-items: center; padding: 8px 2px; min-height: 40px; color: #7DB9FF; text-decoration: none; font-size: 15px; font-weight: 700">Meeting</a>
+<button type="button" onClick="{{goJournal}}" aria-current="{{curJournal}}" style="background: transparent; border: 0; padding: 8px 2px; min-height: 40px; font-family: inherit; font-size: 15px; cursor: pointer; color: #3DDC97; font-weight: 700">Journal</button>
+
+</nav>
+<div class="tt-desk" style="display: flex; gap: 10px">
+<a href="Auth.dc.html" style="padding: 12px 20px; border: 1px solid #2A3342; border-radius: 10px; color: #E8ECF2; text-decoration: none; font-weight: 600; font-size: 15px">Log in</a>
+<a href="Auth.dc.html" style="padding: 12px 20px; background: #3DDC97; border-radius: 10px; color: #06120C; text-decoration: none; font-weight: 600; font-size: 15px">Register</a>
+</div>
+<button type="button" class="tt-burger" onClick="{{toggleMenu}}" aria-label="Open menu" aria-expanded="{{menuOpenStr}}" style="width: 46px; height: 46px; align-items: center; justify-content: center; border: 1px solid #2A3342; border-radius: 12px; background: #11161F; color: #E8ECF2; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="{{burgerIcon}}"></path></svg></button>
+</sc-if>
+</div>
+<sc-if value="{{menuOpenNotChart}}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Mobile menu" class="tt-burger" style="flex-direction: column; padding: 4px 20px 16px; border-top: 1px solid #1C2330; background: #0E121A">
+<button type="button" onClick="{{goHome}}" style="min-height: 52px; padding: 0 4px; border: 0; border-bottom: 1px solid #1C2330; background: transparent; text-align: left; font-family: inherit; font-size: 17px; cursor: pointer; color: {{navHomeColor}}; font-weight: {{navHomeWeight}}">Home</button>
+<button type="button" onClick="{{goAbout}}" style="min-height: 52px; padding: 0 4px; border: 0; border-bottom: 1px solid #1C2330; background: transparent; text-align: left; font-family: inherit; font-size: 17px; cursor: pointer; color: {{navAboutColor}}; font-weight: {{navAboutWeight}}">About</button>
+<button type="button" onClick="{{goChart}}" style="min-height: 52px; padding: 0 4px; border: 0; border-bottom: 1px solid #1C2330; background: transparent; text-align: left; font-family: inherit; font-size: 17px; cursor: pointer; color: {{navChartColor}}; font-weight: {{navChartWeight}}">Chart</button>
+<button type="button" onClick="{{goAccounts}}" style="min-height: 52px; padding: 0 4px; border: 0; border-bottom: 1px solid #1C2330; background: transparent; text-align: left; font-family: inherit; font-size: 17px; cursor: pointer; color: {{navAccountsColor}}; font-weight: {{navAccountsWeight}}">Accounts</button>
+<a href="Live.dc.html" style="min-height: 52px; display: flex; align-items: center; gap: 8px; padding: 0 4px; border-bottom: 1px solid #1C2330; color: #FF5C7A; text-decoration: none; font-size: 17px; font-weight: 700"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FF2D55"></span>Media</a>
+<a href="Meeting.dc.html" style="min-height: 52px; display: flex; align-items: center; padding: 0 4px; border-bottom: 1px solid #1C2330; color: #7DB9FF; text-decoration: none; font-size: 17px; font-weight: 700">Meeting</a>
+<button type="button" onClick="{{goJournal}}" style="min-height: 52px; padding: 0 4px; border: 0; border-bottom: 1px solid #1C2330; background: transparent; text-align: left; font-family: inherit; font-size: 17px; cursor: pointer; color: #3DDC97; font-weight: 700">Journal</button>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 14px">
+<a href="Auth.dc.html" style="text-align: center; padding: 14px; border: 1px solid #2A3342; border-radius: 12px; color: #E8ECF2; text-decoration: none; font-weight: 600">Log in</a>
+<a href="Auth.dc.html" style="text-align: center; padding: 14px; background: #3DDC97; border-radius: 12px; color: #06120C; text-decoration: none; font-weight: 700">Register</a>
+</div>
+</nav>
+</sc-if>
+</header>
+</sc-if>
+
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 64px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<span style="align-self: flex-start; padding: 6px 12px; border: 1px solid #23503D; background: #0F1F18; color: #3DDC97; border-radius: 999px; font-size: 13px; font-weight: 600">Forex · Crypto · Stocks</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 60px; line-height: 1.05; letter-spacing: -1.5px">Test your strategy before the market tests you.</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #A9B3C4; max-width: 560px">TradingTest is a backtesting system for the forex, crypto and stock markets. Develop your strategy, practise your setups and entries, and discover which ones you are best at — so you can build real trading skill.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="Auth.dc.html" style="padding: 16px 26px; background: #3DDC97; border-radius: 12px; color: #06120C; text-decoration: none; font-weight: 700; font-size: 16px">Create free account</a>
+<a href="Auth.dc.html" style="padding: 16px 26px; border: 1px solid #2A3342; border-radius: 12px; color: #E8ECF2; text-decoration: none; font-weight: 600; font-size: 16px">Start trading</a>
+</div>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; background: #11161F; border: 1px solid #1C2330; border-radius: 18px; padding: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px">
+<div style="display: flex; gap: 10px; align-items: baseline">
+<span style="font-weight: 700">EUR/USD</span><span style="font-size: 13px; color: #8B95A7">H1 · Replay</span>
+</div>
+<span style="font-family: 'JetBrains Mono', monospace; color: #3DDC97; font-weight: 600">1.0874 ▲</span>
+</div>
+<div style="position: relative; height: 280px; border-top: 1px dashed #1C2330; border-bottom: 1px dashed #1C2330">
+<sc-for list="{{candles}}" as="k" hint-placeholder-count="48">
+<div style="position: absolute; left: {{k.wl}}%; top: {{k.wt}}%; height: {{k.wh}}%; width: 1px; background: {{k.color}}"></div>
+<div style="position: absolute; left: {{k.left}}%; top: {{k.bt}}%; height: {{k.bh}}%; width: {{k.w}}%; background: {{k.color}}; border-radius: 1px"></div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px">
+<div style="background: #0A0D12; border-radius: 10px; padding: 12px"><div style="font-size: 12px; color: #8B95A7">Win rate</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 600">58%</div></div>
+<div style="background: #0A0D12; border-radius: 10px; padding: 12px"><div style="font-size: 12px; color: #8B95A7">Best setup</div><div style="font-size: 16px; font-weight: 600; margin-top: 3px">Breakout</div></div>
+<div style="background: #0A0D12; border-radius: 10px; padding: 12px"><div style="font-size: 12px; color: #8B95A7">Avg R:R</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 600">1 : 2.1</div></div>
+</div>
+</div>
+</section>
+
+<section id="home-about" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 700; color: #3DDC97; letter-spacing: 1px">ABOUT US</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.1; letter-spacing: -1px">About TradingTest</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A9B3C4">TradingTest was built for traders who want to learn by doing. Instead of risking real money while you figure things out, you replay real market history, place trades and see exactly what works — and what doesn’t.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A9B3C4">Everything you test is saved, so over time you build a clear picture of your own strengths as a trader.</p>
+</div>
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #11161F; border: 1px solid #1C2330; border-radius: 16px; padding: 22px; display: flex; gap: 16px">
+<div style="flex: none; width: 44px; height: 44px; border-radius: 11px; background: #163327; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3DDC97" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg></div>
+<div><h3 style="margin: 0 0 6px; font-size: 18px">Our mission</h3><p style="margin: 0; color: #A9B3C4; line-height: 1.6">Help every trader build real skill and confidence before trading with real capital.</p></div>
+</div>
+<div style="background: #11161F; border: 1px solid #1C2330; border-radius: 16px; padding: 22px; display: flex; gap: 16px">
+<div style="flex: none; width: 44px; height: 44px; border-radius: 11px; background: #13243A; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5AA8FF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 4v16M12 7v10M17 5v12"></path></svg></div>
+<div><h3 style="margin: 0 0 6px; font-size: 18px">What you can do</h3><p style="margin: 0; color: #A9B3C4; line-height: 1.6">Backtest forex, crypto and stocks, practise your setups and entries, and train under funded-account rules.</p></div>
+</div>
+<div style="background: #11161F; border: 1px solid #1C2330; border-radius: 16px; padding: 22px; display: flex; gap: 16px">
+<div style="flex: none; width: 44px; height: 44px; border-radius: 11px; background: #2A1E12; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFA24C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"></path><circle cx="17" cy="9" r="2.5"></circle><path d="M17 14.5c2.4 0 4 1.6 4.5 4.5"></path></svg></div>
+<div><h3 style="margin: 0 0 6px; font-size: 18px">Who it’s for</h3><p style="margin: 0; color: #A9B3C4; line-height: 1.6">Beginners learning the basics, and experienced traders testing a new strategy or preparing for a prop-firm challenge.</p></div>
+</div>
+</div>
+</section>
+
+<section id="home-accounts" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px">
+<div style="text-align: center; margin-bottom: 40px">
+<h2 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 40px; letter-spacing: -1px">Choose the account that fits you</h2>
+<p style="margin: 0; font-size: 17px; color: #A9B3C4">Open as many accounts as you like and switch between them any time.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px">
+<div style="background: #11161F; border: 1px solid #1C2330; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="width: 48px; height: 48px; border-radius: 12px; background: #13243A; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5AA8FF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></div>
+<div><div style="font-size: 13px; color: #5AA8FF; font-weight: 600">ACCOUNT 1</div><h3 style="margin: 0; font-size: 24px">Normal account</h3></div>
+</div>
+<p style="margin: 0; color: #A9B3C4; line-height: 1.6">Practise freely with your own rules. Pick your starting balance and leverage, test any idea and reset whenever you want.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
+<li style="display: flex; gap: 10px">✓ Choose your balance: $1,000 – $200,000</li>
+<li style="display: flex; gap: 10px">✓ Forex, crypto and stocks on one chart</li>
+<li style="display: flex; gap: 10px">✓ No rules, no limits — reset anytime</li>
+<li style="display: flex; gap: 10px">✓ Full stats on every setup you test</li>
+</ul>
+<a href="NewAccount.dc.html" onClick="{{pickNormalAcc}}" style="margin-top: auto; text-align: center; padding: 15px; border: 1px solid #2A3342; border-radius: 12px; color: #E8ECF2; text-decoration: none; font-weight: 600">Open normal account</a>
+</div>
+<div style="background: #0F1A16; border: 1px solid #23503D; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 20px; position: relative">
+<span style="position: absolute; top: 20px; right: 20px; padding: 5px 10px; border-radius: 999px; background: #3DDC97; color: #06120C; font-size: 12px; font-weight: 700">Prop-firm rules</span>
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="width: 48px; height: 48px; border-radius: 12px; background: #163327; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3DDC97" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="M9 12l2 2 4-4"></path></svg></div>
+<div><div style="font-size: 13px; color: #3DDC97; font-weight: 600">ACCOUNT 2</div><h3 style="margin: 0; font-size: 24px">Funded account</h3></div>
+</div>
+<p style="margin: 0; color: #A9B3C4; line-height: 1.6">Train under the same rules a funding company gives you. 100% free. Build your trading skill, practise, and get ready to trade with a funded company.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #0A0D12; border-radius: 10px; padding: 12px"><div style="font-size: 12px; color: #8B95A7">Target · Phase 1 / 2</div><div style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 18px">10% / 5%</div></div>
+<div style="background: #0A0D12; border-radius: 10px; padding: 12px"><div style="font-size: 12px; color: #8B95A7">Max daily loss</div><div style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 18px; color: #FF8A7A">5%</div></div>
+<div style="background: #0A0D12; border-radius: 10px; padding: 12px"><div style="font-size: 12px; color: #8B95A7">Max total loss</div><div style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 18px; color: #FF8A7A">10%</div></div>
+<div style="background: #0A0D12; border-radius: 10px; padding: 12px"><div style="font-size: 12px; color: #8B95A7">Min. trading days</div><div style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 18px">5</div></div>
+</div>
+<a href="NewAccount.dc.html" onClick="{{pickFundedAcc}}" style="margin-top: auto; text-align: center; padding: 15px; background: #3DDC97; border-radius: 12px; color: #06120C; text-decoration: none; font-weight: 700">Start funded challenge</a>
+</div>
+<div style="background: #1A140C; border: 1px solid #8A5A1E; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 20px; position: relative">
+<span style="position: absolute; top: 20px; right: 20px; padding: 5px 10px; border-radius: 999px; background: #FFA24C; color: #1A0E04; font-size: 12px; font-weight: 700">100 trades</span>
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="width: 48px; height: 48px; border-radius: 12px; background: #2A1E12; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFA24C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><path d="M12 12l6-6"></path></svg></div>
+<div><div style="font-size: 13px; color: #FFA24C; font-weight: 600">ACCOUNT 3</div><h3 style="margin: 0; font-size: 24px">Strategy test</h3></div>
+</div>
+<p style="margin: 0; color: #A9B3C4; line-height: 1.6">Test your strategy with 100 trades and find out its real win rate. 100% free.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
+<li>✓ Name your strategy and trade it 100 times</li>
+<li>✓ Live counter: trades taken, win rate, profit factor</li>
+<li>✓ Final verdict after trade 100</li>
+</ul>
+<a href="NewAccount.dc.html" onClick="{{pickStrategyAcc}}" style="margin-top: auto; text-align: center; padding: 15px; background: #FFA24C; border-radius: 12px; color: #1A0E04; text-decoration: none; font-weight: 700">Start strategy test</a>
+</div>
+</div>
+</section>
+
+<section id="why" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px">
+<div style="background: #11161F; border: 1px solid #1C2330; border-radius: 24px; padding: clamp(20px, 5vw, 48px); display: flex; flex-direction: column; gap: 36px">
+<div style="max-width: 720px">
+<h2 style="margin: 0 0 14px; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.1; letter-spacing: -1px">Every trade you test makes you a better trader.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #A9B3C4">Great traders aren’t born — they are built, one rep at a time. TradingTest gives you a safe place to make mistakes, learn from them and grow your skill until you trade with confidence.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; color: #3DDC97; font-weight: 600">01</span><h3 style="margin: 0; font-size: 19px">Practise without risk</h3><p style="margin: 0; color: #A9B3C4; line-height: 1.6">Replay real market history and trade it bar by bar. No money on the line — only lessons.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; color: #3DDC97; font-weight: 600">02</span><h3 style="margin: 0; font-size: 19px">Find your edge</h3><p style="margin: 0; color: #A9B3C4; line-height: 1.6">Tag each setup and entry. Your stats show which ones win for you and which ones to drop.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; color: #3DDC97; font-weight: 600">03</span><h3 style="margin: 0; font-size: 19px">Build discipline</h3><p style="margin: 0; color: #A9B3C4; line-height: 1.6">Funded-style rules train you to respect risk, so you’re ready the day real capital arrives.</p></div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 80px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; letter-spacing: -1px">Start building your trading skill today.</h2>
+<a href="Auth.dc.html" style="padding: 16px 28px; background: #3DDC97; border-radius: 12px; color: #06120C; text-decoration: none; font-weight: 700; font-size: 16px">Create free account</a>
+</section>
+</sc-if>
+
+<sc-if value="{{isAbout}}" hint-placeholder-val="{{ false }}">
+<section id="about" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 700; color: #3DDC97; letter-spacing: 1px">ABOUT US</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.1; letter-spacing: -1px">About TradingTest</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A9B3C4">TradingTest was built for traders who want to learn by doing. Instead of risking real money while you figure things out, you replay real market history, place trades and see exactly what works — and what doesn’t.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A9B3C4">Everything you test is saved, so over time you build a clear picture of your own strengths as a trader.</p>
+</div>
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #11161F; border: 1px solid #1C2330; border-radius: 16px; padding: 22px; display: flex; gap: 16px">
+<div style="flex: none; width: 44px; height: 44px; border-radius: 11px; background: #163327; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3DDC97" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg></div>
+<div><h3 style="margin: 0 0 6px; font-size: 18px">Our mission</h3><p style="margin: 0; color: #A9B3C4; line-height: 1.6">Help every trader build real skill and confidence before trading with real capital.</p></div>
+</div>
+<div style="background: #11161F; border: 1px solid #1C2330; border-radius: 16px; padding: 22px; display: flex; gap: 16px">
+<div style="flex: none; width: 44px; height: 44px; border-radius: 11px; background: #13243A; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5AA8FF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 4v16M12 7v10M17 5v12"></path></svg></div>
+<div><h3 style="margin: 0 0 6px; font-size: 18px">What you can do</h3><p style="margin: 0; color: #A9B3C4; line-height: 1.6">Backtest forex, crypto and stocks, practise your setups and entries, and train under funded-account rules.</p></div>
+</div>
+<div style="background: #11161F; border: 1px solid #1C2330; border-radius: 16px; padding: 22px; display: flex; gap: 16px">
+<div style="flex: none; width: 44px; height: 44px; border-radius: 11px; background: #2A1E12; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFA24C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"></path><circle cx="17" cy="9" r="2.5"></circle><path d="M17 14.5c2.4 0 4 1.6 4.5 4.5"></path></svg></div>
+<div><h3 style="margin: 0 0 6px; font-size: 18px">Who it’s for</h3><p style="margin: 0; color: #A9B3C4; line-height: 1.6">Beginners learning the basics, and experienced traders testing a new strategy or preparing for a prop-firm challenge.</p></div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isChart}}" hint-placeholder-val="{{ false }}">
+<section id="chart" style="width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0">
+<dc-import name="Chart" embedded="{{ true }}" height="100dvh" show-logo="{{ true }}" hint-size="100%,860px"></dc-import>
+</section>
+</sc-if>
+
+<sc-if value="{{isJournal}}" hint-placeholder-val="{{ false }}">
+<section id="journal" style="width: 100%; min-width: 0">
+<dc-import name="Journal" embedded="{{ true }}" hint-size="100%,1400px"></dc-import>
+</section>
+</sc-if>
+
+<sc-if value="{{isAccounts}}" hint-placeholder-val="{{ false }}">
+<section id="accounts" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px">
+<div style="text-align: center; margin-bottom: 40px">
+<h2 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 40px; letter-spacing: -1px">Choose the account that fits you</h2>
+<p style="margin: 0; font-size: 17px; color: #A9B3C4">Open as many accounts as you like and switch between them any time.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px">
+<div style="background: #11161F; border: 1px solid #1C2330; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="width: 48px; height: 48px; border-radius: 12px; background: #13243A; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5AA8FF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></div>
+<div><div style="font-size: 13px; color: #5AA8FF; font-weight: 600">ACCOUNT 1</div><h3 style="margin: 0; font-size: 24px">Normal account</h3></div>
+</div>
+<p style="margin: 0; color: #A9B3C4; line-height: 1.6">Practise freely with your own rules. Pick your starting balance and leverage, test any idea and reset whenever you want.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
+<li style="display: flex; gap: 10px">✓ Choose your balance: $1,000 – $200,000</li>
+<li style="display: flex; gap: 10px">✓ Forex, crypto and stocks on one chart</li>
+<li style="display: flex; gap: 10px">✓ No rules, no limits — reset anytime</li>
+<li style="display: flex; gap: 10px">✓ Full stats on every setup you test</li>
+</ul>
+<a href="NewAccount.dc.html" onClick="{{pickNormalAcc}}" style="margin-top: auto; text-align: center; padding: 15px; border: 1px solid #2A3342; border-radius: 12px; color: #E8ECF2; text-decoration: none; font-weight: 600">Open normal account</a>
+</div>
+<div style="background: #0F1A16; border: 1px solid #23503D; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 20px; position: relative">
+<span style="position: absolute; top: 20px; right: 20px; padding: 5px 10px; border-radius: 999px; background: #3DDC97; color: #06120C; font-size: 12px; font-weight: 700">Prop-firm rules</span>
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="width: 48px; height: 48px; border-radius: 12px; background: #163327; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3DDC97" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="M9 12l2 2 4-4"></path></svg></div>
+<div><div style="font-size: 13px; color: #3DDC97; font-weight: 600">ACCOUNT 2</div><h3 style="margin: 0; font-size: 24px">Funded account</h3></div>
+</div>
+<p style="margin: 0; color: #A9B3C4; line-height: 1.6">Train under the same rules a funding company gives you. 100% free. Build your trading skill, practise, and get ready to trade with a funded company.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #0A0D12; border-radius: 10px; padding: 12px"><div style="font-size: 12px; color: #8B95A7">Target · Phase 1 / 2</div><div style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 18px">10% / 5%</div></div>
+<div style="background: #0A0D12; border-radius: 10px; padding: 12px"><div style="font-size: 12px; color: #8B95A7">Max daily loss</div><div style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 18px; color: #FF8A7A">5%</div></div>
+<div style="background: #0A0D12; border-radius: 10px; padding: 12px"><div style="font-size: 12px; color: #8B95A7">Max total loss</div><div style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 18px; color: #FF8A7A">10%</div></div>
+<div style="background: #0A0D12; border-radius: 10px; padding: 12px"><div style="font-size: 12px; color: #8B95A7">Min. trading days</div><div style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 18px">5</div></div>
+</div>
+<a href="NewAccount.dc.html" onClick="{{pickFundedAcc}}" style="margin-top: auto; text-align: center; padding: 15px; background: #3DDC97; border-radius: 12px; color: #06120C; text-decoration: none; font-weight: 700">Start funded challenge</a>
+</div>
+<div style="background: #1A140C; border: 1px solid #8A5A1E; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 20px; position: relative">
+<span style="position: absolute; top: 20px; right: 20px; padding: 5px 10px; border-radius: 999px; background: #FFA24C; color: #1A0E04; font-size: 12px; font-weight: 700">100 trades</span>
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="width: 48px; height: 48px; border-radius: 12px; background: #2A1E12; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFA24C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><path d="M12 12l6-6"></path></svg></div>
+<div><div style="font-size: 13px; color: #FFA24C; font-weight: 600">ACCOUNT 3</div><h3 style="margin: 0; font-size: 24px">Strategy test</h3></div>
+</div>
+<p style="margin: 0; color: #A9B3C4; line-height: 1.6">Test your strategy with 100 trades and find out its real win rate. 100% free.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
+<li>✓ Name your strategy and trade it 100 times</li>
+<li>✓ Live counter: trades taken, win rate, profit factor</li>
+<li>✓ Final verdict after trade 100</li>
+</ul>
+<a href="NewAccount.dc.html" onClick="{{pickStrategyAcc}}" style="margin-top: auto; text-align: center; padding: 15px; background: #FFA24C; border-radius: 12px; color: #1A0E04; text-decoration: none; font-weight: 700">Start strategy test</a>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{notChart}}" hint-placeholder-val="{{ true }}">
+<footer style="border-top: 1px solid #1C2330; margin-top: auto">
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #8B95A7">
+<span>© 2026 TradingTest</span>
+<span>Simulated trading for education. No real money is used.</span>
+</div>
+</footer>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var s = 7, n = 48, p = 100, raw = [];
+    var r = function () { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    for (var i = 0; i < n; i++) {
+      var o = p, c = o + (r() - 0.44) * 3;
+      raw.push({ o: o, c: c, h: Math.max(o, c) + r() * 1.4, l: Math.min(o, c) - r() * 1.4 });
+      p = c;
+    }
+    var max = Math.max.apply(null, raw.map(function (x) { return x.h; }));
+    var min = Math.min.apply(null, raw.map(function (x) { return x.l; }));
+    var rng = max - min, step = 100 / n;
+    var candles = raw.map(function (k, i) {
+      return {
+        left: (i * step + step * 0.2).toFixed(2), w: (step * 0.6).toFixed(2), wl: (i * step + step * 0.5).toFixed(2),
+        wt: ((max - k.h) / rng * 100).toFixed(2), wh: ((k.h - k.l) / rng * 100).toFixed(2),
+        bt: ((max - Math.max(k.o, k.c)) / rng * 100).toFixed(2), bh: Math.max(0.6, Math.abs(k.c - k.o) / rng * 100).toFixed(2),
+        color: k.c >= k.o ? '#3DDC97' : '#FF6B5B'
+      };
+    });
+    var self = this, st = this.state || {};
+    return {
+      pickNormalAcc: function () { try { window.sessionStorage.setItem('tt_newkind', 'normal'); } catch (e) {} },
+      pickFundedAcc: function () { try { window.sessionStorage.setItem('tt_newkind', 'funded'); } catch (e) {} },
+      pickStrategyAcc: function () { try { window.sessionStorage.setItem('tt_newkind', 'strategy'); } catch (e) {} },
+      view: st.view || 'home',
+      isHome: (st.view || 'home') === 'home', isAbout: st.view === 'about', isChart: st.view === 'chart', notChart: st.view !== 'chart', menuOpenNotChart: !!st.menuOpen && st.view !== 'chart', headMax: st.view === 'chart' ? 'none' : '1200px', headPad: st.view === 'chart' ? '12px 16px' : '18px 24px', isAccounts: st.view === 'accounts',
+      menuOpen: !!st.menuOpen, menuOpenStr: st.menuOpen ? 'true' : 'false', burgerIcon: st.menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16',
+      logoHome: function (e) { try { e.preventDefault(); } catch (x) {} self.setState({ view: 'home', menuOpen: false }); try { window.scrollTo(0, 0); } catch (x) {} },
+      toggleMenu: function () { self.setState({ menuOpen: !self.state.menuOpen }); },
+      goHome: function () { self.setState({ view: 'home', menuOpen: false }); try { window.scrollTo(0, 0); } catch (e) {} },
+      navHomeColor: (st.view || 'home') === 'home' ? '#3DDC97' : '#A9B3C4', navHomeWeight: (st.view || 'home') === 'home' ? '700' : '500', curHome: (st.view || 'home') === 'home' ? 'page' : 'false',
+      goAbout: function () { self.setState({ view: 'about', menuOpen: false }); try { window.scrollTo(0, 0); } catch (e) {} },
+      navAboutColor: (st.view || 'home') === 'about' ? '#3DDC97' : '#A9B3C4', navAboutWeight: (st.view || 'home') === 'about' ? '700' : '500', curAbout: (st.view || 'home') === 'about' ? 'page' : 'false',
+      goChart: function () { self.setState({ view: 'chart', menuOpen: false }); try { window.scrollTo(0, 0); } catch (e) {} },
+      navChartColor: (st.view || 'home') === 'chart' ? '#3DDC97' : '#A9B3C4', navChartWeight: (st.view || 'home') === 'chart' ? '700' : '500', curChart: (st.view || 'home') === 'chart' ? 'page' : 'false',
+      goJournal: function () { self.setState({ view: 'journal', menuOpen: false }); try { window.scrollTo(0, 0); } catch (e) {} },
+      isJournal: st.view === 'journal', curJournal: st.view === 'journal' ? 'page' : 'false',
+      goAccounts: function () { self.setState({ view: 'accounts', menuOpen: false }); try { window.scrollTo(0, 0); } catch (e) {} },
+      navAccountsColor: (st.view || 'home') === 'accounts' ? '#3DDC97' : '#A9B3C4', navAccountsWeight: (st.view || 'home') === 'accounts' ? '700' : '500', curAccounts: (st.view || 'home') === 'accounts' ? 'page' : 'false',
+      candles: candles
+    };
+  }
+}
+</script>
+</body>
+</html>
