@@ -136,6 +136,30 @@
     };
   }
 
+
+  // ---------- Real calls (Daily.co Prebuilt) ----------
+  window.TTDaily = {
+    cfg: function () { return window.TT_DAILY || null; },
+    name: function () { try { var se = JSON.parse(window.localStorage.getItem('tradingtest_session') || 'null'); if (se && se.username) return se.username; } catch (e) {} return 'Guest'; },
+    load: function () {
+      if (window.DailyIframe) return Promise.resolve(window.DailyIframe);
+      if (this._p) return this._p;
+      var me = this;
+      this._p = new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = 'https://unpkg.com/@daily-co/daily-js'; sc.crossOrigin = 'anonymous'; sc.onload = function () { window.DailyIframe ? res(window.DailyIframe) : rej(new Error('Daily did not load')); }; sc.onerror = function () { me._p = null; rej(new Error('Daily did not load')); }; document.head.appendChild(sc); });
+      return this._p;
+    },
+    mount: function (el, url, o) {
+      o = o || {}; var me = this;
+      return this.load().then(function (D) {
+        if (me.frame) { me.frame._ttClosing = true; try { me.frame.destroy(); } catch (e) {} me.frame = null; }
+        var f = D.createFrame(el, { iframeStyle: { position: 'absolute', top: '0', left: '0', width: '100%', height: '100%', border: '0', background: '#0A0D12' }, showLeaveButton: true, showFullscreenButton: true });
+        me.frame = f;
+        f.on('left-meeting', function () { if (f._ttClosing) return; if (me.frame === f) { me.frame = null; setTimeout(function () { try { f.destroy(); } catch (e) {} }, 0); } if (o.onLeave) o.onLeave(); });
+        return f.join({ url: url, userName: o.name || me.name(), startVideoOff: !!o.videoOff, startAudioOff: !!o.audioOff }).then(function () { return f; });
+      });
+    },
+    leave: function () { var f = this.frame; this.frame = null; if (f) { f._ttClosing = true; try { f.destroy(); } catch (e) {} } }
+  };
   // ---------- logic + host ----------
   function DCLogic(props) { this.props = props || {}; this.state = {}; }
   DCLogic.prototype.setState = function (u, cb) { var s = this.state || {}, p = typeof u === 'function' ? u(s, this.props) : u; this.state = Object.assign({}, s, p || {}); if (this.__host && this.__host.__mounted) this.__host.forceUpdate(cb); else if (cb) setTimeout(cb, 0); };
