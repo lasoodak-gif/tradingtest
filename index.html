@@ -21,7 +21,7 @@ html,body{margin:0;background:#0A0D12;color:#E8ECF2;font-family:Inter,system-ui,
 <body>
 <div id="app"><div class="dc-wait">Loading TradingTest…</div></div>
 <script src="react.js"></script>
-<script>window.TT_BUILD="10"; /* Live data: paste your TradingTest data server (Cloudflare Worker) address between the quotes */ window.TT_OANDA_URL = "";</script>
+<script>window.TT_BUILD="10"; /* Live data: paste your TradingTest data server (Cloudflare Worker) address between the quotes */ window.TT_OANDA_URL = "https://tradingtest-data.lasoo-dak.workers.dev"; window.TT_DATA_LABEL = "Twelve Data"; window.TT_DATA_POLL = 180000; window.TT_DATA_QUOTES = 1800000;</script>
 <script>
 /* Online accounts and database: paste your Firebase web config here (Firebase console → Project settings → Your apps → SDK setup and configuration → Config).
    Leave it as null to keep everything in this browser only. */
@@ -35,6 +35,6 @@ window.TT_FIREBASE = {
 };
 </script>
 <script src="cloud.js?v=1"></script>
-<script src="dc.js?v=11"></script>
+<script src="dc.js?v=12"></script>
 </body>
 </html>

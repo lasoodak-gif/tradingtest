@@ -3,7 +3,7 @@
    with React, so every screen keeps its exact look and behaviour. */
 (function () {
   'use strict';
-  try { var hn = location.hostname; if (!/claude\.ai$|claudeusercontent\.com$|^localhost$|^127\./.test(hn) && location.protocol.indexOf('http') === 0) window.TT_SITE = location.origin + location.pathname.replace(/index\.html$/, ''); if (!window.TT_DATA) window.TT_DATA = { oanda: window.TT_OANDA_URL || '' }; } catch (e) {}
+  try { var hn = location.hostname; if (!/claude\.ai$|claudeusercontent\.com$|^localhost$|^127\./.test(hn) && location.protocol.indexOf('http') === 0) window.TT_SITE = location.origin + location.pathname.replace(/index\.html$/, ''); if (!window.TT_DATA) window.TT_DATA = { oanda: window.TT_OANDA_URL || '', label: window.TT_DATA_LABEL || '', poll: window.TT_DATA_POLL || 0, quotePoll: window.TT_DATA_QUOTES || 0 }; } catch (e) {}
   var R = window.React, RD = window.ReactDOM, h = R.createElement, Fragment = R.Fragment;
   var VOID = { area: 1, base: 1, br: 1, col: 1, embed: 1, hr: 1, img: 1, input: 1, link: 1, meta: 1, param: 1, source: 1, track: 1, wbr: 1 };
   var RAW = { style: 1, script: 1 };
@@ -144,7 +144,7 @@
   window.DCLogic = DCLogic;
 
   function makeHost(name, Logic, tpl) {
-    function Host(props) { R.Component.call(this, props); this.__mounted = false; try { this.logic = new Logic(props); } catch (e) { console.error('[dc] ' + name + ' constructor', e); this.logic = new DCLogic(props); } this.logic.props = props; this.logic.__host = this; }
+    function Host(props) { R.Component.call(this, props); this.__mounted = false; try { this.logic = new Logic(props); } catch (e) { console.error('[dc] ' + name + ' constructor', e); this.logic = new DCLogic(props); } this.logic.props = props; this.logic.__host = this; if (window.TT_DEBUG) (window.__dc = window.__dc || {})[name] = this.logic; }
     Host.prototype = Object.create(R.Component.prototype); Host.prototype.constructor = Host; Host.displayName = name;
     Host.prototype.componentDidMount = function () { this.__mounted = true; try { this.logic.componentDidMount(); } catch (e) { console.error('[dc] ' + name, e); } };
     Host.prototype.componentDidUpdate = function (pp) { this.logic.props = this.props; try { this.logic.componentDidUpdate(pp); } catch (e) { console.error('[dc] ' + name, e); } };
@@ -158,7 +158,7 @@
     get: function (n) { return reg[n]; },
     load: function (n) {
       if (reg[n]) return Promise.resolve(reg[n]); if (loading[n]) return loading[n];
-      loading[n] = fetch('pages/' + n + '.dc.html?v=' + BOOT, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('missing ' + n); return r.text(); }).then(function (src) {
+      loading[n] = fetch((window.TT_PAGES != null ? window.TT_PAGES : 'pages/') + n + '.dc.html?v=' + BOOT, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('missing ' + n); return r.text(); }).then(function (src) {
         var xs = src.indexOf('<x-dc>'), xe = src.lastIndexOf('</x-dc>'), tree = parse(src.slice(xs + 6, xe));
         var sm = /<script[^>]*data-dc-script[^>]*>([\s\S]*?)<\/script>/.exec(src), Logic = null;
         try { Logic = sm ? new Function('DCLogic', sm[1] + '\n;return typeof Component !== "undefined" ? Component : null;')(DCLogic) : null; } catch (e) { console.error('[dc] script error in ' + n, e); }
