@@ -154,8 +154,11 @@
         if (me.frame) { me.frame._ttClosing = true; try { me.frame.destroy(); } catch (e) {} me.frame = null; }
         var f = D.createFrame(el, { iframeStyle: { position: 'absolute', top: '0', left: '0', width: '100%', height: '100%', border: '0', background: '#0A0D12' }, showLeaveButton: true, showFullscreenButton: true });
         me.frame = f;
-        f.on('left-meeting', function () { if (f._ttClosing) return; if (me.frame === f) { me.frame = null; setTimeout(function () { try { f.destroy(); } catch (e) {} }, 0); } if (o.onLeave) o.onLeave(); });
-        return f.join({ url: url, userName: o.name || me.name(), startVideoOff: !!o.videoOff, startAudioOff: !!o.audioOff }).then(function () { return f; });
+        var joined = false, lastErr = '';
+        f.on('joined-meeting', function () { joined = true; });
+        f.on('error', function (e) { lastErr = (e && (e.errorMsg || (e.error && e.error.msg) || e.error)) || 'unknown error'; try { console.warn('[TradingTest call] error', e); } catch (x) {} if (o.onError) o.onError(String(lastErr)); });
+        f.on('left-meeting', function () { if (f._ttClosing) return; if (me.frame === f) { me.frame = null; setTimeout(function () { try { f.destroy(); } catch (e) {} }, 0); } if (!joined && o.onError) { o.onError(lastErr || 'The call closed before it started.'); return; } if (o.onLeave) o.onLeave(); });
+        return f.join({ url: url, userName: o.name || me.name(), startVideoOff: !!o.videoOff, startAudioOff: !!o.audioOff }).then(function () { return f; }, function (e) { var m = (e && (e.errorMsg || e.message)) || String(e); if (o.onError) o.onError(m); throw e; });
       });
     },
     leave: function () { var f = this.frame; this.frame = null; if (f) { f._ttClosing = true; try { f.destroy(); } catch (e) {} } }

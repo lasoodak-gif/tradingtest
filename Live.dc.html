@@ -184,7 +184,7 @@ body{margin:0}
 
 
 
-<sc-if value="{{livePanel}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; right: 10px; top: {{guestsTop}}; width: {{panelW}}; height: {{panelH}}; z-index: 6; border-radius: 14px; overflow: hidden; border: 2px solid #3DDC97; background: #0A0D12; box-shadow: 0 14px 36px rgba(0,0,0,0.5)"><div ref="{{liveRef}}" style="position: absolute; inset: 0"></div><p role="status" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; width: 80%; color: #8B95A7; font-size: 13px; text-align: center; pointer-events: none; z-index: -1">{{liveNote}}</p></div></sc-if>
+<sc-if value="{{livePanel}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; right: 10px; top: {{guestsTop}}; width: {{panelW}}; height: {{panelH}}; z-index: 6; border-radius: 14px; overflow: hidden; border: 2px solid #3DDC97; background: #0A0D12; box-shadow: 0 14px 36px rgba(0,0,0,0.5)"><div ref="{{liveRef}}" style="position: absolute; inset: 0"></div><p role="status" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; width: 80%; color: #C9D1DE; font-size: 13px; text-align: center; pointer-events: none; z-index: {{liveNoteZ}}">{{liveNote}}</p></div></sc-if>
 <div style="position: absolute; right: 10px; top: {{guestsTop}}; max-width: calc(100% - 20px); display: flex; flex-direction: row-reverse; flex-wrap: wrap; align-items: flex-start; gap: 8px; z-index: 3; visibility: {{guestsVis}}">
 <sc-if value="{{showCam}}" hint-placeholder-val="{{ false }}">
 <div style="position: relative; flex: none; width: {{camW}}; height: {{camH}}; border-radius: 14px; overflow: hidden; border: 2px solid rgba(255,255,255,0.25); background: #1F2A3A; display: flex; align-items: center; justify-content: center; pointer-events: none">
@@ -338,6 +338,7 @@ class Component extends DCLogic {
   componentWillUnmount() { if (window.TTDaily) window.TTDaily.leave(); this.stopTimers(); this.stopCam(); this.stopScreen(); if (this._jt) clearTimeout(this._jt); if (this._cd) clearInterval(this._cd); }
   rooms() {
     var real = !!(window.TT_DAILY && window.TT_DAILY.live && window.TTDaily) ? [{ id: 'real', host: 'TradingTest Live', sym: 'XAU/USD', title: 'Real live room · camera and voice', viewers: 0, col: '#3DDC97', bg: '#0F1F18', seed: 1, real: true }] : [];
+    if (real.length) return real;
     return real.concat([
       { id: 'r1', host: 'Amina T.', sym: 'EUR/USD', title: 'London open breakout', viewers: 1240, col: '#3DDC97', bg: '#0F1F18', seed: 3 },
       { id: 'r2', host: 'Yusuf K.', sym: 'BTC/USD', title: 'Bitcoin range scalps', viewers: 860, col: '#FFA24C', bg: '#1F160C', seed: 7 },
@@ -512,12 +513,12 @@ class Component extends DCLogic {
       livePanel: !!(window.TT_DAILY && window.TT_DAILY.live && window.TTDaily) && st.view === 'room' && ((st.host && st.phase === 'live') || !!(st.room && st.room.real)),
       guestsVis: !!(window.TT_DAILY && window.TT_DAILY.live && window.TTDaily) && st.view === 'room' && ((st.host && st.phase === 'live') || !!(st.room && st.room.real)) ? 'hidden' : 'visible',
       panelW: (window.innerWidth || 1200) < 700 ? 'calc(100% - 20px)' : 'min(440px, 40vw)', panelH: (window.innerWidth || 1200) < 700 ? '240px' : 'min(320px, 48vh)',
-      liveNote: st.liveErr || 'Connecting to the live room…',
+      liveNote: st.liveErr || 'Connecting to the live room…', liveNoteZ: st.liveErr ? '1' : '-1',
       liveRef: this._lr || (this._lr = function (el) {
         if (!el) { self._lEl = null; window.TTDaily.leave(); return; }
         if (self._lEl === el) return; self._lEl = el;
         var host = !!self.state.host;
-        window.TTDaily.mount(el, window.TT_DAILY.live, { videoOff: !host, audioOff: !host, onLeave: function () { self._lEl = null; if (self.state.host) { self.stopTimers(); self.setState({ view: 'ended', hasStream: false, confirmEnd: false, phase: 'live' }); } else self.setState({ view: 'browse' }); } })
+        window.TTDaily.mount(el, window.TT_DAILY.live, { videoOff: !host, audioOff: !host, onError: function (m) { self.setState({ liveErr: 'The live room could not start: ' + m }); }, onLeave: function () { self._lEl = null; if (self.state.host) { self.stopTimers(); self.setState({ view: 'ended', hasStream: false, confirmEnd: false, phase: 'live' }); } else self.setState({ view: 'browse' }); } })
           .catch(function () { self._lEl = null; self.setState({ liveErr: 'Could not connect to the live room. Check your internet and try again.' }); });
       }),
       guestsTop: (window.innerWidth || 1200) < 700 ? '112px' : '62px',
