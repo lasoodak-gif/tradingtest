@@ -178,11 +178,12 @@
   }
 
   var reg = {}, loading = {}, waiters = [], BOOT = Date.now().toString(36);
+  if (!window.TT_ROOT_PAGES && /github\.io$/.test(location.hostname)) window.TT_ROOT_PAGES = ['Meeting', 'Live'];
   var DC = window.DC = {
     get: function (n) { return reg[n]; },
     load: function (n) {
       if (reg[n]) return Promise.resolve(reg[n]); if (loading[n]) return loading[n];
-      loading[n] = fetch((window.TT_PAGES != null ? window.TT_PAGES : 'pages/') + n + '.dc.html?v=' + BOOT, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('missing ' + n); return r.text(); }).then(function (src) {
+      loading[n] = fetch((window.TT_PAGES != null ? window.TT_PAGES : (window.TT_ROOT_PAGES && window.TT_ROOT_PAGES.indexOf(n) >= 0 ? '' : 'pages/')) + n + '.dc.html?v=' + BOOT, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('missing ' + n); return r.text(); }).then(function (src) {
         var xs = src.indexOf('<x-dc>'), xe = src.lastIndexOf('</x-dc>'), tree = parse(src.slice(xs + 6, xe));
         var sm = /<script[^>]*data-dc-script[^>]*>([\s\S]*?)<\/script>/.exec(src), Logic = null;
         try { Logic = sm ? new Function('DCLogic', sm[1] + '\n;return typeof Component !== "undefined" ? Component : null;')(DCLogic) : null; } catch (e) { console.error('[dc] script error in ' + n, e); }
