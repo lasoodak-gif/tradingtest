@@ -137,32 +137,169 @@
   }
 
 
-  // ---------- Real calls (Daily.co Prebuilt) ----------
-  window.TTDaily = {
-    cfg: function () { return window.TT_DAILY || null; },
-    name: function () { try { var se = JSON.parse(window.localStorage.getItem('tradingtest_session') || 'null'); if (se && se.username) return se.username; } catch (e) {} return 'Guest'; },
-    load: function () {
-      if (window.DailyIframe) return Promise.resolve(window.DailyIframe);
-      if (this._p) return this._p;
-      var me = this;
-      this._p = new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = 'https://unpkg.com/@daily-co/daily-js'; sc.crossOrigin = 'anonymous'; sc.onload = function () { window.DailyIframe ? res(window.DailyIframe) : rej(new Error('Daily did not load')); }; sc.onerror = function () { me._p = null; rej(new Error('Daily did not load')); }; document.head.appendChild(sc); });
-      return this._p;
-    },
-    mount: function (el, url, o) {
-      o = o || {}; var me = this;
-      return this.load().then(function (D) {
-        if (me.frame) { me.frame._ttClosing = true; try { me.frame.destroy(); } catch (e) {} me.frame = null; }
-        var f = D.createFrame(el, { iframeStyle: { position: 'absolute', top: '0', left: '0', width: '100%', height: '100%', border: '0', background: '#0A0D12' }, showLeaveButton: true, showFullscreenButton: true });
-        me.frame = f;
-        var joined = false, lastErr = '';
-        f.on('joined-meeting', function () { joined = true; });
-        f.on('error', function (e) { lastErr = (e && (e.errorMsg || (e.error && e.error.msg) || e.error)) || 'unknown error'; try { console.warn('[TradingTest call] error', e); } catch (x) {} if (o.onError) o.onError(String(lastErr)); });
-        f.on('left-meeting', function () { if (f._ttClosing) return; if (me.frame === f) { me.frame = null; setTimeout(function () { try { f.destroy(); } catch (e) {} }, 0); } if (!joined && o.onError) { o.onError(lastErr || 'The call closed before it started.'); return; } if (o.onLeave) o.onLeave(); });
-        return f.join({ url: url, userName: o.name || me.name(), startVideoOff: !!o.videoOff, startAudioOff: !!o.audioOff }).then(function () { return f; }, function (e) { var m = (e && (e.errorMsg || e.message)) || String(e); if (o.onError) o.onError(m); throw e; });
+  // ---------- Real calls (our own WebRTC: video goes straight between browsers; Firebase only passes the hand-shake) ----------
+  window.TTDaily = (function () {
+    var ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
+    var ST = 45000, cur = null;
+    function nm() { try { var se = JSON.parse(window.localStorage.getItem('tradingtest_session') || 'null'); if (se && se.username) return se.username; } catch (e) {} return 'Guest'; }
+    function E(tag, css, txt) { var d = document.createElement(tag); if (css) d.style.cssText = css; if (txt != null) d.textContent = txt; return d; }
+    function ini(n) { return String(n || '?').trim().split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase() || '?'; }
+    function gather(pc) { return new Promise(function (res) { if (pc.iceGatheringState === 'complete') return res(); var t = setTimeout(res, 2500); pc.addEventListener('icegatheringstatechange', function () { if (pc.iceGatheringState === 'complete') { clearTimeout(t); res(); } }); }); }
+    var BTN = 'min-width:48px;height:44px;padding:0 14px;border-radius:22px;border:1px solid #2A3342;background:#151B26;color:#E8ECF2;font:600 13px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px';
+
+    function Call(el, room, o) {
+      var C = this; C.o = o; C.room = room; C.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      C.name = o.name || nm(); C.mic = !o.audioOff; C.cam = !o.videoOff; C.sh = false; C.peers = {}; C.info = {}; C.dead = false;
+      C.live = !!(window.TT_DAILY && window.TT_DAILY.live && String(window.TT_DAILY.live).replace(/.*\//, '') === room);
+      C.viewer = C.live && o.videoOff && o.audioOff;
+      C.tracks = { a: null, v: null, s: null };
+      var root = C.root = E('div', 'position:absolute;inset:0;display:flex;flex-direction:column;background:#0A0D12;font-family:Inter,sans-serif;color:#E8ECF2;z-index:3');
+      C.note = E('div', 'position:absolute;left:50%;top:12px;transform:translateX(-50%);padding:6px 12px;border-radius:14px;background:rgba(21,27,38,.9);font-size:12px;color:#C9D1DE;z-index:2;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis', 'Connecting…');
+      C.grid = E('div', 'flex:1;min-height:0;display:grid;gap:8px;padding:10px');
+      var bar = E('div', 'display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:8px 10px 12px');
+      function b(lbl, fn, red) { var x = E('button', BTN + (red ? ';background:#C8372D;border-color:#C8372D' : ''), lbl); x.type = 'button'; x.onclick = fn; bar.appendChild(x); return x; }
+      C.bMic = b('', function () { C.setMic(!C.mic); });
+      C.bCam = b('', function () { C.setCam(!C.cam); });
+      if (navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia && !(C.live && C.viewer)) C.bSh = b('Share screen', function () { C.sh ? C.stopShare() : C.share(); });
+      b(C.live ? 'Copy live link' : 'Copy invite link', function (ev) { var u = location.origin + location.pathname + (C.live ? '#live' : '#meeting'), t = ev.currentTarget, old = t.textContent; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { t.textContent = 'Link copied ✓'; }, function () { window.prompt('Copy this link', u); }).then(function () { setTimeout(function () { t.textContent = old; }, 1800); }); });
+      b('Full screen', function () { if (document.fullscreenElement) document.exitFullscreen(); else if (root.requestFullscreen) root.requestFullscreen().catch(function () {}); });
+      b('Leave', function () { C.end(); if (o.onLeave) o.onLeave(); }, true);
+      root.appendChild(C.note); root.appendChild(C.grid); root.appendChild(bar); el.appendChild(root);
+      C.localV = E('video'); C.localV.muted = true; C.localV.playsInline = true; C.localV.autoplay = true;
+      C.paintBtns();
+    }
+    var P = Call.prototype;
+    P.paintBtns = function () { this.bMic.textContent = this.mic ? '🎤 Mute' : '🔇 Unmute'; this.bCam.textContent = this.cam ? '📷 Camera off' : '📷 Camera on'; if (this.bSh) { this.bSh.textContent = this.sh ? 'Stop sharing' : '🖥 Share screen'; this.bSh.style.background = this.sh ? '#1E6B45' : '#151B26'; } };
+    P.err = function (m) { if (this.dead) return; this.end(); if (this.o.onError) this.o.onError(m); };
+    P.start = function () {
+      var C = this;
+      if (!window.RTCPeerConnection) return Promise.reject(C.err('this browser cannot make video calls') || new Error('no webrtc'));
+      if (!window.TTCloud || !window.TTCloud.ready) { C.err('the call needs the TradingTest database (Firebase), which is not set up on this site'); return Promise.reject(new Error('no cloud')); }
+      return window.TTCloud.ready.then(function () {
+        if (C.dead) return;
+        C.db = firebase.firestore(); C.R = C.db.collection('rtc').doc(C.room);
+        return C.getMedia(C.mic, C.cam).then(function () {
+          if (C.dead) return;
+          C.me().catch(function (e) { C.fail(e); });
+          C.hb = setInterval(function () { C.me().catch(function () {}); C.prune(); }, 15000);
+          C.u1 = C.R.collection('peers').onSnapshot(function (s) { C.onPeers(s); }, function (e) { C.fail(e); });
+          C.u2 = C.R.collection('sig').where('to', '==', C.id).onSnapshot(function (s) { s.docChanges().forEach(function (ch) { if (ch.type === 'added') { var d = ch.doc.data(); ch.doc.ref.delete().catch(function () {}); C.onSig(d); } }); }, function (e) { C.fail(e); });
+          C.render();
+        });
       });
-    },
-    leave: function () { var f = this.frame; this.frame = null; if (f) { f._ttClosing = true; try { f.destroy(); } catch (e) {} } }
-  };
+    };
+    P.fail = function (e) { var m = (e && (e.code || e.message)) || String(e); this.err(m === 'permission-denied' ? 'permission-denied (update the Firestore rules for "rtc")' : m); };
+    P.me = function () { return this.R.collection('peers').doc(this.id).set({ n: this.name, t: Date.now(), mic: this.mic, cam: this.cam || this.sh, sh: this.sh, v: !!this.viewer }); };
+    P.getMedia = function (a, v) {
+      var C = this; if (!a && !v) return Promise.resolve();
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { C.say('Camera and microphone are not available here'); return Promise.resolve(); }
+      return navigator.mediaDevices.getUserMedia({ audio: !!a, video: v ? { width: { ideal: 1280 }, height: { ideal: 720 } } : false }).then(function (s) {
+        if (C.dead) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+        s.getAudioTracks().forEach(function (t) { C.tracks.a = t; }); s.getVideoTracks().forEach(function (t) { C.tracks.v = t; });
+      }, function () { if (a) C.mic = false; if (v) C.cam = false; C.paintBtns(); C.say('Allow the camera and microphone in your browser to be seen and heard'); });
+    };
+    P.say = function (t) { var C = this; C._said = t; C.note.textContent = t; clearTimeout(C._st); C._st = setTimeout(function () { C._said = ''; C.render(); }, 6000); };
+    P.vTrack = function () { return this.sh ? this.tracks.s : (this.cam ? this.tracks.v : null); };
+    P.push = function () { var C = this; Object.keys(C.peers).forEach(function (k) { var tr = C.peers[k].pc.getTransceivers(); if (tr[0]) tr[0].sender.replaceTrack(C.mic ? C.tracks.a : null).catch(function () {}); if (tr[1]) tr[1].sender.replaceTrack(C.vTrack()).catch(function () {}); }); C.me().catch(function () {}); C.paintBtns(); C.render(); };
+    P.setMic = function (on) { var C = this; if (on && !C.tracks.a) return C.getMedia(true, false).then(function () { if (C.tracks.a) { C.mic = true; C.push(); } }); if (!on && C.tracks.a) { C.tracks.a.stop(); C.tracks.a = null; } C.mic = on; C.push(); };
+    P.setCam = function (on) { var C = this; if (on && !C.tracks.v) return C.getMedia(false, true).then(function () { if (C.tracks.v) { C.cam = true; C.push(); } }); if (!on && C.tracks.v) { C.tracks.v.stop(); C.tracks.v = null; } C.cam = on; C.push(); };
+    P.share = function () { var C = this; navigator.mediaDevices.getDisplayMedia({ video: true, audio: false }).then(function (s) { var t = s.getVideoTracks()[0]; if (!t || C.dead) return; C.tracks.s = t; C.sh = true; t.onended = function () { C.stopShare(); }; C.push(); }, function () {}); };
+    P.stopShare = function () { if (this.tracks.s) { this.tracks.s.onended = null; this.tracks.s.stop(); } this.tracks.s = null; this.sh = false; this.push(); };
+    P.alive = function (d) { return d && Date.now() - (d.t || 0) < ST; };
+    P.want = function (id) { var d = this.info[id]; return this.alive(d) && !(this.live && this.viewer && d.v); };
+    P.onPeers = function (s) {
+      var C = this; C.info = {};
+      s.forEach(function (d) { if (d.id !== C.id) C.info[d.id] = d.data(); });
+      C.prune();
+      Object.keys(C.info).forEach(function (id) { if (C.want(id) && !C.peers[id] && C.id > id) C.offer(id); });
+      C.render();
+    };
+    P.prune = function () { var C = this; Object.keys(C.peers).forEach(function (id) { if (!C.want(id)) C.drop(id); }); C.render(); };
+    P.mk = function (id) {
+      var C = this; if (C.peers[id]) C.drop(id);
+      var pc = new RTCPeerConnection({ iceServers: ICE }), ms = new MediaStream(), p = C.peers[id] = { pc: pc, ms: ms, el: null };
+      pc.ontrack = function (e) { if (ms.getTracks().indexOf(e.track) < 0) ms.addTrack(e.track); C.render(); };
+      pc.onconnectionstatechange = function () { if (pc.connectionState === 'failed' && C.peers[id] && C.peers[id].pc === pc) { C.drop(id); if (C.id > id && C.want(id)) setTimeout(function () { if (!C.dead && !C.peers[id] && C.want(id)) C.offer(id); }, 2000); } C.render(); };
+      return p;
+    };
+    P.send = function (to, type, sdp) { return this.R.collection('sig').add({ to: to, from: this.id, type: type, sdp: sdp, t: Date.now() }); };
+    P.offer = function (id) {
+      var C = this, p = C.mk(id), pc = p.pc;
+      pc.addTransceiver('audio', { direction: 'sendrecv' }); pc.addTransceiver('video', { direction: 'sendrecv' });
+      var tr = pc.getTransceivers(); tr[0].sender.replaceTrack(C.mic ? C.tracks.a : null); tr[1].sender.replaceTrack(C.vTrack());
+      pc.createOffer().then(function (d) { return pc.setLocalDescription(d); }).then(function () { return gather(pc); }).then(function () { if (C.peers[id] && C.peers[id].pc === pc) return C.send(id, 'offer', pc.localDescription.sdp); }).catch(function (e) { console.warn('[TradingTest call] offer', e); });
+    };
+    P.onSig = function (d) {
+      var C = this; if (!d || !d.from || C.dead) return;
+      if (d.type === 'offer') {
+        var p = C.mk(d.from), pc = p.pc;
+        pc.setRemoteDescription({ type: 'offer', sdp: d.sdp }).then(function () {
+          var tr = pc.getTransceivers(); tr.forEach(function (t) { t.direction = 'sendrecv'; });
+          if (tr[0]) tr[0].sender.replaceTrack(C.mic ? C.tracks.a : null); if (tr[1]) tr[1].sender.replaceTrack(C.vTrack());
+          return pc.createAnswer();
+        }).then(function (a) { return pc.setLocalDescription(a); }).then(function () { return gather(pc); }).then(function () { if (C.peers[d.from] && C.peers[d.from].pc === pc) return C.send(d.from, 'answer', pc.localDescription.sdp); }).catch(function (e) { console.warn('[TradingTest call] answer', e); });
+      } else if (d.type === 'answer') {
+        var q = C.peers[d.from]; if (q && q.pc.signalingState === 'have-local-offer') q.pc.setRemoteDescription({ type: 'answer', sdp: d.sdp }).catch(function (e) { console.warn('[TradingTest call] answer in', e); });
+      }
+    };
+    P.drop = function (id) { var p = this.peers[id]; if (!p) return; delete this.peers[id]; try { p.pc.close(); } catch (e) {} };
+    P.tile = function (key, name, stream, showVid, mirror, contain, micOn, state) {
+      var C = this; C.tiles = C.tiles || {};
+      var t = C.tiles[key];
+      if (!t) {
+        t = C.tiles[key] = { box: E('div', 'position:relative;min-height:0;min-width:0;border-radius:12px;overflow:hidden;background:#121823;border:1px solid #1C2330') };
+        t.v = key === 'me' ? C.localV : E('video'); t.v.autoplay = true; t.v.playsInline = true; t.v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;background:#000';
+        t.av = E('div', 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:#1E6B45;display:flex;align-items:center;justify-content:center;font:700 30px Inter,sans-serif;color:#fff');
+        t.lb = E('div', 'position:absolute;left:8px;bottom:8px;padding:3px 9px;border-radius:8px;background:rgba(0,0,0,.6);font-size:12px;max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap');
+        t.box.appendChild(t.v); t.box.appendChild(t.av); t.box.appendChild(t.lb);
+      }
+      if (t.v.srcObject !== stream) t.v.srcObject = stream || null;
+      t.v.style.display = showVid ? 'block' : 'none'; t.v.style.objectFit = contain ? 'contain' : 'cover'; t.v.style.transform = mirror ? 'scaleX(-1)' : 'none';
+      if (stream && t.v.paused) { var pr = t.v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      t.av.style.display = showVid ? 'none' : 'flex'; t.av.textContent = ini(name);
+      t.lb.textContent = (micOn ? '' : '🔇 ') + name + (state ? ' · ' + state : '');
+      return t.box;
+    };
+    P.render = function () {
+      var C = this; if (C.dead) return;
+      var list = [], seen = {};
+      if (!C.viewer || C.cam || C.sh) {
+        var lt = C.vTrack(); if (lt) { if (!C._ls || C._ls.getVideoTracks()[0] !== lt) C._ls = new MediaStream([lt]); } else C._ls = null;
+        list.push(C.tile('me', C.name + ' (you)', C._ls, !!lt, !C.sh, C.sh, C.mic)); seen.me = 1;
+      }
+      Object.keys(C.info).forEach(function (id) {
+        var d = C.info[id]; if (!C.want(id)) return; if (C.live && d.v && !C.viewer) return;
+        var p = C.peers[id], st = !p ? 'connecting…' : (p.pc.connectionState === 'connected' ? '' : p.pc.connectionState === 'failed' ? 'could not connect' : 'connecting…');
+        var hasV = !!(p && d.cam && p.ms.getVideoTracks().length);
+        list.push(C.tile(id, d.n || 'Guest', p ? p.ms : null, hasV, false, !!d.sh, d.mic !== false, st)); seen[id] = 1;
+      });
+      Object.keys(C.tiles || {}).forEach(function (k) { if (!seen[k]) { var t = C.tiles[k]; if (t.box.parentNode) t.box.parentNode.removeChild(t.box); if (k !== 'me') t.v.srcObject = null; delete C.tiles[k]; } });
+      var n = Math.max(1, list.length), nar = (window.innerWidth || 1200) < 700, cols = nar ? (n <= 2 ? 1 : 2) : (n <= 1 ? 1 : n <= 4 ? 2 : n <= 9 ? 3 : 4);
+      C.grid.style.gridTemplateColumns = 'repeat(' + cols + ',minmax(0,1fr))'; C.grid.style.gridTemplateRows = 'repeat(' + Math.ceil(n / cols) + ',minmax(0,1fr))';
+      list.forEach(function (bx, i) { if (C.grid.children[i] !== bx) C.grid.insertBefore(bx, C.grid.children[i] || null); });
+      var others = Object.keys(C.info).filter(function (id) { return C.want(id); }).length;
+      if (!C._said) C.note.textContent = C.live ? (C.viewer ? (others ? 'Watching the live' : 'The host is not live yet') : (others ? 'You are live · ' + others + ' watching' : 'You are live · waiting for viewers')) : (others ? 'In the meeting · ' + (others + 1) + ' people' : 'Waiting for others… copy the invite link and send it');
+      if (!list.length) { C.note.textContent = C._said || 'The host is not live yet'; }
+    };
+    P.end = function () {
+      var C = this; if (C.dead) return; C.dead = true;
+      clearInterval(C.hb); clearTimeout(C._st); if (C.u1) C.u1(); if (C.u2) C.u2();
+      Object.keys(C.peers).forEach(function (id) { C.drop(id); });
+      ['a', 'v', 's'].forEach(function (k) { if (C.tracks[k]) C.tracks[k].stop(); });
+      if (C.R) C.R.collection('peers').doc(C.id).delete().catch(function () {});
+      if (document.fullscreenElement === C.root) document.exitFullscreen().catch(function () {});
+      if (C.root.parentNode) C.root.parentNode.removeChild(C.root);
+      if (cur === C) cur = null;
+    };
+    window.addEventListener('pagehide', function () { if (cur) cur.end(); });
+    window.addEventListener('resize', function () { if (cur) cur.render(); });
+    return {
+      cfg: function () { return window.TT_DAILY || null; },
+      name: nm,
+      mount: function (el, url, o) { if (cur) cur.end(); var room = String(url || 'room').replace(/[?#].*$/, '').replace(/\/+$/, '').replace(/.*\//, '').replace(/[^\w-]/g, '') || 'room'; cur = new Call(el, room, o || {}); return cur.start(); },
+      leave: function () { if (cur) cur.end(); }
+    };
+  })();
   // ---------- logic + host ----------
   function DCLogic(props) { this.props = props || {}; this.state = {}; }
   DCLogic.prototype.setState = function (u, cb) { var s = this.state || {}, p = typeof u === 'function' ? u(s, this.props) : u; this.state = Object.assign({}, s, p || {}); if (this.__host && this.__host.__mounted) this.__host.forceUpdate(cb); else if (cb) setTimeout(cb, 0); };
@@ -181,7 +318,7 @@
   }
 
   var reg = {}, loading = {}, waiters = [], BOOT = Date.now().toString(36);
-  if (!window.TT_ROOT_PAGES && /github\.io$/.test(location.hostname)) window.TT_ROOT_PAGES = ['Meeting', 'Live'];
+  if (!window.TT_ROOT_PAGES && /github\.io$/.test(location.hostname)) window.TT_ROOT_PAGES = ['Meeting', 'Live', 'Journal'];
   var DC = window.DC = {
     get: function (n) { return reg[n]; },
     load: function (n) {

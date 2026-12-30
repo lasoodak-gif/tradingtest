@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trade journal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.tj *{box-sizing:border-box;min-width:0}
+.tj h1,.tj h2,.tj h3,.tj h4{font-family:Sora,Inter,sans-serif;font-weight:700;line-height:1.08;margin:0;letter-spacing:-.01em}
+.tj button,.tj input,.tj select,.tj textarea{font:inherit;color:inherit}
+.tj button{cursor:pointer;border:1px solid #1e2a3d;border-radius:12px;min-height:44px;padding:0 16px;background:#151e2e;font-weight:600}
+.tj button:hover{background:#1c2740}
+.tj input,.tj select,.tj textarea{font-size:16px;background:#0a1019;border:1px solid #1e2a3d;border-radius:12px;padding:10px 12px;width:100%;min-height:44px;color-scheme:dark}
+.tj input::placeholder,.tj textarea::placeholder{color:#5c6880}
+.tj .pri{background:linear-gradient(135deg,#14e0b4,#38bdf8);color:#03121a;border:0;font-weight:700;box-shadow:0 6px 24px #14e0b433}
+.tj .card{background:linear-gradient(180deg,#121b2b,#0d1420);border:1px solid #1e2a3d;border-radius:22px;padding:20px;box-shadow:0 20px 50px #0007}
+.tj .mut{color:#8995aa}.tj .win{color:#22d38a}.tj .loss{color:#ff4d6d}
+.tj .tile,.tj .kpb{background:#0a1019;border:1px solid #1e2a3d;border-radius:14px;padding:10px 12px}
+.tj small{display:block;font-size:13px;color:#8995aa;font-weight:500}
+.tj .seg{display:inline-flex;background:#0f1623;border:1px solid #1e2a3d;border-radius:14px;padding:4px;gap:2px;flex-wrap:wrap}
+.tj .seg button{min-height:38px;background:none;border:0;padding:0 14px;color:#8995aa}
+.tj .seg button[aria-pressed=true]{background:#151e2e;color:#eef3fa;box-shadow:inset 0 0 0 1px #1e2a3d}
+.tj .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tj .stats>div{background:linear-gradient(180deg,#121b2b,#0d1420);border:1px solid #1e2a3d;border-radius:16px;padding:14px 16px}
+.tj .stats b{font:700 23px Sora,sans-serif}
+.tj .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.tj .cols>div{background:#0f1623;border:1px solid #1e2a3d;border-radius:20px;padding:18px}
+.tj h3{font-size:17px;margin:0 0 12px}
+.tj .bar{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(40px,1fr) auto;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.tj .bar .bt{height:10px;background:#0a1019;border-radius:6px;overflow:hidden}
+.tj .bar>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tj .ai{background:radial-gradient(500px 200px at 0 0,#14e0b414,transparent),#0f1623;border:1px solid #14e0b433;border-radius:20px;padding:20px}
+.tj .aih{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.tj .aitag{font:700 11px Inter,sans-serif;background:linear-gradient(135deg,#14e0b4,#38bdf8);color:#03121a;padding:3px 7px;border-radius:6px;margin-right:8px;vertical-align:2px}
+.tj .rich h4{font:700 16px Sora,sans-serif;margin:16px 0 6px;color:#14e0b4}
+.tj .rich{max-width:760px}
+.tj .rich p{font-size:14.5px!important;line-height:1.7!important;color:#c3ccd9;margin:0 0 10px!important;letter-spacing:.005em}
+.tj .rich h4{font:600 13px Inter,sans-serif!important;text-transform:none;letter-spacing:.02em;color:#14e0b4;margin:18px 0 4px!important;display:flex;align-items:center;gap:8px}
+.tj .rich h4::before{content:"";width:6px;height:6px;border-radius:50%;background:#14e0b4;box-shadow:0 0 8px #14e0b4}
+.tj .rich h4:first-child{margin-top:4px!important}
+.tj .rich p{margin:0 0 8px;line-height:1.6}
+.tj .rf{margin:10px 0 14px;background:#0a1019;border:1px solid #1e2a3d;border-radius:14px;overflow:hidden;max-width:640px}
+.tj .chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:20px;background:#ff8a5c1f;color:#ffb38f;margin:4px 4px 0 0}
+.tj .chip.vio{background:#ff4d6d1f;color:#ff9db0;box-shadow:inset 0 0 0 1px #ff4d6d55}
+.tj .okc{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:20px;background:#22d38a1f;color:#7ff0bd;margin:4px 4px 0 0}
+.tj .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.tj .tc{background:#0f1623;border:1px solid #1e2a3d;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.tj .jg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,.9fr) minmax(0,.8fr) minmax(0,1fr);gap:10px;align-items:center}
+.tj .jc{background:#0f1623;border:1px solid #1e2a3d;border-radius:16px}
+.tj .jr{width:100%;text-align:left;background:none!important;border:0!important;border-radius:16px!important;padding:10px 14px!important;font-weight:400!important;line-height:1.3}
+.tj .sm{font-size:12px;color:#8995aa}
+.tj .mgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:start}
+.tj .mcell{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#8995aa}
+.tj .mcell input,.tj .mcell select{min-height:38px;padding:6px 9px;font-size:14px;border-radius:9px}
+.tj .mseg{display:flex;gap:4px}.tj .mseg button{flex:1;min-height:36px;padding:0 6px;font-size:13px;border-radius:9px;background:#0a1019}
+.tj .mseg button[aria-pressed=true]{background:#14e0b4;color:#03121a;border-color:transparent}
+.tj .mseg .on-red[aria-pressed=true]{background:#ff4d6d;color:#fff}.tj .mseg .on-grey[aria-pressed=true]{background:#8995aa;color:#03121a}
+.tj .mcard{background:#0f1623;border:1px solid #1e2a3d;border-radius:16px;padding:14px}
+.tj .mcard.w{border-left:4px solid #22d38a}.tj .mcard.l{border-left:4px solid #ff4d6d}
+@media(max-width:760px){.tj .mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tj .ses{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.tj .res{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;margin-bottom:3px}
+.tj .note{background:#0a1019;border:1px solid #1e2a3d;padding:10px 12px;border-radius:12px;white-space:pre-wrap;margin:8px 0}
+.tj .gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.tj table{width:100%;border-collapse:collapse;font-size:15px}.tj th,.tj td{text-align:left;padding:10px 6px;border-bottom:1px solid #1e2a3d}.tj th{font-size:12px;color:#8995aa;font-weight:500}
+.tj .brk{padding:10px 0;border-bottom:1px solid #1e2a3d;font-size:15px}
+.tj .fl label{font-size:13px;color:#8995aa;display:block}.tj .fl label>input,.tj .fl label>select,.tj .fl label>textarea{margin-top:4px}
+.tj .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tj .chips button{min-height:36px;font-size:14px;font-weight:500;padding:0 12px;border-radius:20px}
+.tj .m{max-width:85%;padding:10px 14px;border-radius:16px;white-space:pre-wrap}
+.tj nav.tabs button{flex:none;display:flex;gap:7px;align-items:center;padding:10px 14px;font-weight:600;font-size:15px;border-radius:12px;border:0;min-height:44px}
+@media(max-width:820px){.tj .hero{grid-template-columns:minmax(0,1fr)!important}.tj .tiles{max-width:none!important}}
+@media(max-width:600px){.tj .jg{font-size:13px;gap:5px}.tj .hide-m{display:none}.tj .g2{grid-template-columns:minmax(0,1fr)!important}}
+</style>
+</helmet>
+<div class="tj" style="min-height: {{minH}}; color: #eef3fa; font: 16px/1.55 Inter, system-ui, sans-serif; background: radial-gradient(900px 480px at 0% -10%, #0e4a4155, transparent 70%), radial-gradient(800px 420px at 100% -5%, #1b2f6a55, transparent 70%), #060a11">
+<div style="max-width: 1240px; margin: 0 auto; padding: 20px 16px 70px; display: flex; flex-direction: column; gap: 14px">
+
+<header style="display: flex; align-items: center; gap: 12px">
+<span aria-hidden="true" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #14e0b4, #38bdf8); display: grid; place-items: center; flex: none; box-shadow: 0 6px 24px #14e0b444"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#03121a" stroke-width="2.4" stroke-linecap="round"><path d="M6 4v16M12 2v20M18 6v12"></path><rect x="4" y="8" width="4" height="7" rx="1" fill="#03121a"></rect><rect x="10" y="5" width="4" height="10" rx="1" fill="#03121a"></rect><rect x="16" y="9" width="4" height="6" rx="1" fill="#03121a"></rect></svg></span>
+<h1 style="flex: 1; font-size: 32px">Trade journal<span style="display: block; font: 500 13px Inter, sans-serif; color: #8995aa; letter-spacing: 0; margin-top: 2px">Plan · Risk · AI coach</span></h1>
+<button type="button" class="pri" onClick="{{openAdd}}">+ Add trade</button>
+</header>
+<section aria-label="Trading accounts" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #0f1623; border: 1px solid {{acctBd}}; border-radius: 18px">
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<h2 style="flex: 1; margin: 0; display: flex; align-items: center; gap: 8px; font: 600 16px Inter, sans-serif; color: #eef3fa; letter-spacing: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14e0b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"></path><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path></svg>Trading accounts</h2>
+<sc-if value="{{acfClosed}}"><button type="button" onClick="{{openAcf}}" style="min-height: 40px; padding: 0 16px; border-radius: 10px; background: #151e2e; color: #7ff0d6; border: 1px solid #14e0b488; font: 600 14px Inter, sans-serif">+ Connect account</button></sc-if>
+</div>
+<sc-if value="{{hasAccts}}"><div role="list" style="display: flex; gap: 10px; flex-wrap: wrap"><sc-for list="{{acctList}}" as="a"><div role="listitem" style="display: flex; align-items: stretch; border: 1px solid {{a.bd}}; background: {{a.bg}}; border-radius: 12px; overflow: hidden"><button type="button" aria-pressed="{{a.cur}}" onClick="{{a.pick}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 9px 14px; min-height: 48px; background: transparent; border: 0; color: #eef3fa; text-align: left"><span style="font: 600 14px 'JetBrains Mono', monospace">{{a.title}}</span><span style="font-size: 12px; color: #8995aa">{{a.sub}}</span></button><sc-if value="{{a.canDrop}}"><button type="button" aria-label="{{a.dropLbl}}" onClick="{{a.drop}}" style="width: 40px; background: transparent; border: 0; border-left: 1px solid #1e2a3d; color: #8995aa; font-size: 18px">×</button></sc-if></div></sc-for></div></sc-if>
+<sc-if value="{{acfOpen}}"><form onSubmit="{{submitAcf}}" aria-label="Connect a trading account" style="display: grid; gap: 12px; padding: 14px; background: #0b111b; border: 1px solid #1e2a3d; border-radius: 14px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<label style="display: grid; gap: 6px; font-size: 13px; color: #a9b3c4">Account number<input inputmode="numeric" autocomplete="username" placeholder="e.g. 51234567" value="{{acfNum}}" onChange="{{setAcfNum}}" aria-invalid="{{acfNumInv}}" style="min-height: 44px; padding: 0 12px; border-radius: 10px; background: #151e2e; color: #eef3fa; border: 1px solid {{acfNumBd}}; font: 500 15px 'JetBrains Mono', monospace"></label>
+<label style="display: grid; gap: 6px; font-size: 13px; color: #a9b3c4">Account password<span style="display: flex; gap: 6px"><input type="{{acfPwType}}" autocomplete="current-password" placeholder="6 or more characters" value="{{acfPass}}" onChange="{{setAcfPass}}" aria-invalid="{{acfPassInv}}" style="flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 10px; background: #151e2e; color: #eef3fa; border: 1px solid {{acfPassBd}}; font: 500 15px Inter, sans-serif"><button type="button" onClick="{{acfToggle}}" style="min-height: 44px; padding: 0 12px; border-radius: 10px; background: #151e2e; color: #a9b3c4; border: 1px solid #2a3850; font: 500 13px Inter, sans-serif">{{acfShowTxt}}</button></span></label>
+</div>
+<div role="radiogroup" aria-label="Account type (for a new account)" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center"><span style="font-size: 13px; color: #a9b3c4; margin-right: 4px">Type</span><sc-for list="{{acfTypes}}" as="t"><button type="button" role="radio" aria-checked="{{t.on}}" onClick="{{t.pick}}" style="min-height: 36px; padding: 0 14px; border-radius: 999px; background: {{t.bg}}; color: {{t.fg}}; border: 1px solid {{t.bd}}; font: 500 13px Inter, sans-serif">{{t.name}}</button></sc-for></div>
+<sc-if value="{{acfHasErr}}"><p role="alert" style="margin: 0; font-size: 13px; color: #ff9db0">{{acfErr}}</p></sc-if>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center"><button type="submit" class="pri" aria-busy="{{acfBusy}}">{{acfBtn}}</button><button type="button" onClick="{{closeAcf}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; background: transparent; color: #a9b3c4; border: 1px solid #2a3850; font: 500 14px Inter, sans-serif">Cancel</button><span style="font-size: 12px; color: #6f7b90">Use the same number and password as on the Chart. Your password itself is never saved.</span></div>
+</form></sc-if>
+<p role="status" style="margin: 0; font-size: 13px; color: #8995aa">{{acctInfo}}</p>
+</section>
+<section aria-label="MT5 sync" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #0f1623; border: 1px solid #1e2a3d; border-radius: 18px">
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<h2 style="flex: 1; margin: 0; display: flex; align-items: center; gap: 8px; font: 600 16px Inter, sans-serif; color: #eef3fa; letter-spacing: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14e0b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8"></path><path d="M21 4v5h-5M3 20v-5h5"></path></svg>MT5 sync</h2>
+<span role="status" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; border: 1px solid #2a3850; font: 600 12px Inter, sans-serif; color: {{m5PillC}}"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{m5PillC}}"></span>{{m5Pill}}</span>
+<sc-if value="{{m5None}}"><button type="button" onClick="{{m5Make}}" style="min-height: 40px; padding: 0 16px; border-radius: 10px; background: #151e2e; color: #7ff0d6; border: 1px solid #14e0b488; font: 600 14px Inter, sans-serif">Set up MT5 sync</button></sc-if>
+</div>
+<sc-if value="{{m5Has}}"><div style="display: grid; gap: 10px; padding: 14px; background: #0b111b; border: 1px solid #1e2a3d; border-radius: 14px">
+<label style="display: grid; gap: 6px; font-size: 13px; color: #a9b3c4">Your sync key<span style="display: flex; gap: 8px; flex-wrap: wrap"><input readonly value="{{m5Key}}" aria-label="Your sync key" style="flex: 1 1 260px; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 10px; background: #151e2e; color: #eef3fa; border: 1px solid #2a3850; font: 500 14px 'JetBrains Mono', monospace"><button type="button" onClick="{{m5Copy}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; background: #151e2e; color: #7ff0d6; border: 1px solid #14e0b488; font: 600 14px Inter, sans-serif">{{m5CopyLbl}}</button></span></label>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center"><a href="TradingTest_Sync.mq5" download="TradingTest_Sync.mq5" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; background: #14e0b4; color: #03121a; font: 600 14px Inter, sans-serif; text-decoration: none">Download the MT5 robot</a><button type="button" onClick="{{m5Off}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; background: transparent; color: #a9b3c4; border: 1px solid #2a3850; font: 500 14px Inter, sans-serif">Turn off</button></div>
+<p style="margin: 0; font-size: 12px; color: #6f7b90">Keep this key private. The robot only reads your closed trades. It never places trades and never needs your password.</p>
+</div></sc-if>
+<p role="status" style="margin: 0; font-size: 13px; color: #8995aa">{{m5Info}}</p>
+</section>
+
+<div role="status" style="display: flex; gap: 12px; align-items: flex-start; border-radius: 16px; padding: 12px 16px; border: 1px solid {{al.bd}}; background: {{al.bg}}">
+<span aria-hidden="true" style="flex: none; width: 10px; height: 10px; border-radius: 50%; margin-top: 7px; background: {{al.c}}; box-shadow: 0 0 12px {{al.c}}"></span>
+<div><b style="color: {{al.c}}">{{al.title}}</b> <span>{{al.text}}</span>
+<sc-for list="{{al.items}}" as="ai" hint-placeholder-count="0"><div style="font-size: 15px">• {{ai.t}}</div></sc-for></div>
+</div>
+<sc-if value="{{isSample}}" hint-placeholder-val="{{ true }}"><p class="mut" style="font-size: 13px; margin: 0">Showing sample trades. Add your first trade and they disappear.</p></sc-if>
+
+<div class="hero" style="display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 14px">
+<div class="card">
+<div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-end">
+<div><small>Today's P&amp;L</small><b style="display: block; font: 700 58px/1.05 Sora, sans-serif; letter-spacing: -.02em; margin-top: 4px; color: {{hero.col}}">{{hero.today}}</b></div>
+<div class="tiles" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; flex: 1 1 300px; max-width: 460px">
+<sc-for list="{{hero.tiles}}" as="t" hint-placeholder-count="3"><div class="tile"><small>{{t.k}}</small><b style="font: 700 18px Sora, sans-serif; white-space: nowrap; color: {{t.c}}">{{t.v}}</b></div></sc-for>
+</div>
+</div>
+<svg viewBox="0 0 600 210" preserveAspectRatio="none" role="img" aria-label="Equity curve" style="width: 100%; height: 210px; display: block; margin-top: 16px">
+<defs><linearGradient id="tjgf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{eq.c1}}" stop-opacity=".35"></stop><stop offset="1" stop-color="{{eq.c1}}" stop-opacity="0"></stop></linearGradient><linearGradient id="tjgs" x1="0" x2="1"><stop offset="0" stop-color="{{eq.c2}}"></stop><stop offset="1" stop-color="{{eq.c1}}"></stop></linearGradient></defs>
+<path d="M0 52H600M0 105H600M0 157H600" stroke="#1e2a3d" vector-effect="non-scaling-stroke"></path>
+<line x1="0" x2="600" y1="{{eq.y0}}" y2="{{eq.y0}}" stroke="#8995aa" stroke-opacity=".5" stroke-dasharray="4 5" vector-effect="non-scaling-stroke"></line>
+<path d="{{eq.area}}" fill="url(#tjgf)"></path>
+<path d="{{eq.line}}" fill="none" stroke="url(#tjgs)" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+<div class="card" style="border-color: #ff4d6d44; background: radial-gradient(400px 200px at 100% 0, #ff4d6d22, transparent), linear-gradient(180deg, #151a2a, #0f1420); display: flex; flex-direction: column">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; background: #ff4d6d22; color: #ff4d6d; display: grid; place-items: center; margin-bottom: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 7l6 6 4-4 8 8"></path><path d="M21 11v6h-6"></path></svg></span>
+<small>Biggest leak this month</small>
+<h2 style="font-size: 28px; margin: 4px 0 8px; color: #ff9db0">{{hero.leak}}</h2>
+<div class="mut" style="font-size: 15px">{{hero.leakTxt}}</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 16px 0">
+<sc-for list="{{hero.kp}}" as="k" hint-placeholder-count="3"><div class="kpb"><small>{{k.k}}</small><b style="font: 700 22px Sora, sans-serif">{{k.v}}</b></div></sc-for>
+</div>
+<button type="button" onClick="{{askLeak}}" style="margin-top: auto; background: #ff4d6d; border: 0; color: #fff">Ask the coach why</button>
+</div>
+</div>
+
+<nav class="tabs" aria-label="Journal sections" style="position: sticky; top: 0; z-index: 5; padding: 12px 0; background: linear-gradient(#060a11 70%, transparent)">
+<div style="display: flex; gap: 4px; overflow-x: auto; background: #0f1623; border: 1px solid #1e2a3d; border-radius: 16px; padding: 5px; scrollbar-width: none">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="5"><button type="button" onClick="{{tb.pick}}" aria-current="{{tb.cur}}" style="color: {{tb.fg}}; background: {{tb.bg}}; box-shadow: {{tb.sh}}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{tb.ic}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{tb.d}}"></path></svg>{{tb.name}}</button></sc-for>
+</div>
+</nav>
+
+<sc-if value="{{tabReports}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Reports" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center">
+<div class="seg"><sc-for list="{{periods}}" as="p" hint-placeholder-count="4"><button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}">{{p.name}}</button></sc-for></div>
+<div style="display: flex; gap: 8px; align-items: center"><button type="button" onClick="{{prev}}" aria-label="Previous period">‹</button><b style="min-width: 9em; text-align: center; font-family: Sora, sans-serif">{{perLabel}}</b><button type="button" onClick="{{next}}" aria-label="Next period">›</button></div>
+</div>
+<div class="ai">
+<div class="aih"><h3 style="margin: 0"><span class="aitag">AI</span>{{repTitle}}</h3><button type="button" onClick="{{genRep}}" aria-busy="{{repBusy}}" style="opacity: {{repOp}}">{{repBtn}}</button></div>
+<sc-if value="{{repShow}}" hint-placeholder-val="{{ false }}">
+<div class="rich">
+<sc-for list="{{repBlocks}}" as="bl" hint-placeholder-count="4">
+<sc-if value="{{bl.isH}}" hint-placeholder-val="{{ true }}"><h4>{{bl.t}}</h4></sc-if>
+<sc-if value="{{bl.isP}}" hint-placeholder-val="{{ true }}"><p>{{bl.t}}</p></sc-if>
+<sc-if value="{{bl.isT}}" hint-placeholder-val="{{ false }}"><div style="margin: 6px 0 14px; max-width: 620px; padding: 9px 12px; background: #0a1019; border: 1px solid #1e2a3d; border-radius: 10px; font-size: 13px; line-height: 1.5"><b>{{bl.cd.name}}</b> <b style="color: {{bl.cd.col}}">{{bl.cd.pnl}}</b> <span style="color: {{bl.cd.stc}}">· {{bl.cd.meta}} · {{bl.cd.st}}</span></div></sc-if>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{repHide}}" hint-placeholder-val="{{ true }}"><div class="mut">{{repHint}}</div></sc-if>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><h3 style="margin: 0">Trades this period</h3><span class="mut" style="font-size: 13px">{{galN}}</span></div>
+<div class="gal">
+<sc-for list="{{gal}}" as="g" hint-placeholder-count="3">
+<article class="tc">
+<svg viewBox="0 0 320 180" role="img" aria-label="{{g.ch.title}}" style="width: 100%; aspect-ratio: 16 / 9; display: block; background: #0a1019"><line x1="8" x2="312" y1="{{g.ch.tY}}" y2="{{g.ch.tY}}" stroke="#22d38a" stroke-dasharray="4 3"></line><line x1="8" x2="312" y1="{{g.ch.sY}}" y2="{{g.ch.sY}}" stroke="#ff4d6d" stroke-dasharray="4 3"></line><line x1="8" x2="312" y1="{{g.ch.eY}}" y2="{{g.ch.eY}}" stroke="#38bdf8" stroke-dasharray="2 3"></line><path d="{{g.ch.upW}}" stroke="#22d38a"></path><path d="{{g.ch.dnW}}" stroke="#ff4d6d"></path><path d="{{g.ch.upB}}" fill="#22d38a"></path><path d="{{g.ch.dnB}}" fill="#ff4d6d"></path><path d="{{g.ch.tri}}" fill="{{g.ch.col}}"></path></svg>
+<div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: baseline"><b style="font: 700 17px Sora, sans-serif">{{g.sym}} <span class="mut" style="font: 500 13px Inter, sans-serif">{{g.side}}</span></b><b style="font: 700 18px Sora, sans-serif; color: {{g.col}}">{{g.pnl}}</b></div>
+<span class="mut" style="font-size: 13px">{{g.meta}}</span>
+<div><sc-for list="{{g.vio}}" as="v" hint-placeholder-count="0"><span class="chip vio">{{v.k}}</span></sc-for><sc-if value="{{g.ok}}" hint-placeholder-val="{{ true }}"><span class="okc">Followed the plan</span></sc-if><sc-for list="{{g.mis}}" as="mm" hint-placeholder-count="0"><span class="chip">{{mm.k}}</span></sc-for></div>
+<sc-if value="{{g.hasNote}}" hint-placeholder-val="{{ false }}"><p class="mut" style="margin: 6px 0 0; font-size: 14px">{{g.note}}</p></sc-if>
+</div>
+</article>
+</sc-for>
+<sc-if value="{{galMore}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{showAll}}" style="grid-column: 1 / -1">{{galMoreTxt}}</button></sc-if>
+<sc-if value="{{galEmpty}}" hint-placeholder-val="{{ false }}"><div class="mut" style="grid-column: 1 / -1; padding: 30px; text-align: center; background: #0f1623; border: 1px solid #1e2a3d; border-radius: 16px">No trades in this period.</div></sc-if>
+</div>
+<div class="stats"><sc-for list="{{rStats}}" as="s" hint-placeholder-count="10"><div><small>{{s.l}}</small><b style="color: {{s.c}}">{{s.v}}</b></div></sc-for></div>
+<div class="cols">
+<div><h3>{{subTitle}}</h3><sc-for list="{{rSub}}" as="b" hint-placeholder-count="5"><div class="bar"><span>{{b.k}} <span class="mut">{{b.sub}}</span></span><span class="bt"><span style="display: block; height: 100%; border-radius: 6px; width: {{b.w}}%; background: {{b.bg}}"></span></span><b style="color: {{b.c}}">{{b.v}}</b></div></sc-for></div>
+<div><h3>By pair</h3><sc-for list="{{rPair}}" as="b" hint-placeholder-count="4"><div class="bar"><span>{{b.k}} <span class="mut">{{b.sub}}</span></span><span class="bt"><span style="display: block; height: 100%; border-radius: 6px; width: {{b.w}}%; background: {{b.bg}}"></span></span><b style="color: {{b.c}}">{{b.v}}</b></div></sc-for><h3 style="margin-top: 18px">By setup</h3><sc-for list="{{rSetup}}" as="b" hint-placeholder-count="4"><div class="bar"><span>{{b.k}} <span class="mut">{{b.sub}}</span></span><span class="bt"><span style="display: block; height: 100%; border-radius: 6px; width: {{b.w}}%; background: {{b.bg}}"></span></span><b style="color: {{b.c}}">{{b.v}}</b></div></sc-for></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{tabAnalysis}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Analysis" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; flex-wrap: wrap">
+<div><h2 style="font-size: 30px">Analysis</h2><p class="mut" style="font-size: 14px; margin: 4px 0 0">Every entry you have taken, all time. Each row shows entries · win rate and net P&amp;L.</p></div>
+<div class="seg"><sc-for list="{{anSeg}}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}">{{p.name}}</button></sc-for></div>
+</div>
+<div class="ai"><div class="aih"><h3 style="margin: 0"><span class="aitag">AI</span>Entry analysis</h3><button type="button" onClick="{{genAn}}">Analyze all my entries</button></div>
+<sc-if value="{{anShow}}" hint-placeholder-val="{{ false }}"><div class="rich"><sc-for list="{{anBlocks}}" as="bl" hint-placeholder-count="4"><sc-if value="{{bl.isH}}" hint-placeholder-val="{{ true }}"><h4>{{bl.t}}</h4></sc-if><sc-if value="{{bl.isP}}" hint-placeholder-val="{{ true }}"><p>{{bl.t}}</p></sc-if></sc-for></div></sc-if>
+<sc-if value="{{anHide}}" hint-placeholder-val="{{ true }}"><div class="mut">The coach reads every entry, wins and losses: which setups, pairs, hours and habits make you money, which lose it, and what to change.</div></sc-if>
+</div>
+<div class="stats"><sc-for list="{{lStats}}" as="s" hint-placeholder-count="8"><div><small>{{s.l}}</small><b style="color: {{s.c}}">{{s.v}}</b></div></sc-for></div>
+<div class="cols">
+<div><h3>Best entries</h3><sc-for list="{{anBest}}" as="e" hint-placeholder-count="4"><div class="brk"><b>{{e.sym}}</b> <span class="mut">{{e.side}} · {{e.when}} · {{e.setup}}</span> <b style="float: right; color: {{e.col}}">{{e.pnl}}</b></div></sc-for></div>
+<div><h3>Worst entries</h3><sc-for list="{{anWorst}}" as="e" hint-placeholder-count="4"><div class="brk"><b>{{e.sym}}</b> <span class="mut">{{e.side}} · {{e.when}} · {{e.setup}}</span> <b style="float: right; color: {{e.col}}">{{e.pnl}}</b></div></sc-for></div>
+</div>
+<div class="cols">
+<sc-for list="{{anGroups}}" as="ag" hint-placeholder-count="3"><div><sc-for list="{{ag.parts}}" as="pt" hint-placeholder-count="2"><h3 style="margin-top: {{pt.mt}}">{{pt.title}}</h3><sc-for list="{{pt.rows}}" as="b" hint-placeholder-count="3"><div class="bar"><span>{{b.k}} <span class="mut">{{b.sub}}</span></span><span class="bt"><span style="display: block; height: 100%; border-radius: 6px; width: {{b.w}}%; background: {{b.bg}}"></span></span><b style="color: {{b.c}}">{{b.v}}</b></div></sc-for></sc-for></div></sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{tabTrades}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Journal" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center">
+<div class="seg"><sc-for list="{{jSeg}}" as="p" hint-placeholder-count="2"><button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}">{{p.name}}</button></sc-for></div>
+<sc-if value="{{jNotes}}" hint-placeholder-val="{{ false }}"><button type="button" class="pri" onClick="{{openNote}}">+ New entry</button></sc-if>
+<sc-if value="{{jMan}}" hint-placeholder-val="{{ false }}"><button type="button" class="pri" onClick="{{manAdd}}">+ Add row</button></sc-if>
+</div>
+<sc-if value="{{jTrades}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<input aria-label="Search trades" placeholder="Search pair, setup, note…" value="{{q}}" onInput="{{onQ}}" style="flex: 1 1 200px; width: auto">
+<select aria-label="Filter" value="{{fl}}" onChange="{{onFl}}" style="flex: 0 1 160px; width: auto"><option value="all">All trades</option><option value="w">Wins</option><option value="l">Losses</option></select>
+<select aria-label="Session" value="{{fs}}" onChange="{{onFs}}" style="flex: 0 1 160px; width: auto"><option value="">All sessions</option><option value="Asia">Asia</option><option value="London">London</option><option value="New York">New York</option><option value="Off-hours">Off-hours</option></select>
+</div>
+<div class="jg sm" style="padding: 0 14px"><span>Date &amp; time</span><span>Pair</span><span>Session</span><span>Risk</span><span style="text-align: right">Win / loss</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<div class="jc">
+<button type="button" class="jr jg" onClick="{{r.toggle}}" aria-expanded="{{r.exp}}">
+<span><b style="font-family: Sora, sans-serif">{{r.day}}</b><br><span class="sm">{{r.time}}</span></span>
+<span><b style="font-family: Sora, sans-serif">{{r.sym}}</b><sc-if value="{{r.broke}}" hint-placeholder-val="{{ false }}"><span title="Broke the plan" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #ff4d6d; margin-left: 5px; vertical-align: 2px; box-shadow: 0 0 8px #ff4d6d"></span></sc-if><br><span class="sm">{{r.side}}<span class="hide-m">{{r.setup}}</span></span></span>
+<span><span class="ses" style="background: {{r.sBg}}; color: {{r.sFg}}">{{r.ses}}</span></span>
+<span><b>{{r.risk}}</b><br><span class="sm">{{r.riskPct}}</span></span>
+<span style="text-align: right"><span class="res" style="background: {{r.rBg}}; color: {{r.rFg}}">{{r.res}}</span><br><b style="color: {{r.col}}">{{r.pnl}}</b></span>
+</button>
+<sc-if value="{{r.open}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 12px 14px 14px; border-top: 1px solid #1e2a3d; font-size: 15px">
+<sc-if value="{{r.broke}}" hint-placeholder-val="{{ false }}"><div class="note" style="background: #ff4d6d14; border-color: #ff4d6d55"><b class="loss">Broke the plan:</b><sc-for list="{{r.vio}}" as="v" hint-placeholder-count="1"><div>• {{v.k}}: {{v.d}}</div></sc-for></div></sc-if>
+<sc-if value="{{r.ok}}" hint-placeholder-val="{{ true }}"><p class="win" style="font-weight: 700; margin: 4px 0">Followed the plan</p></sc-if>
+<sc-for list="{{r.lines}}" as="ln" hint-placeholder-count="2"><p style="margin: 4px 0">{{ln.t}}</p></sc-for>
+<div><sc-for list="{{r.mis}}" as="mm" hint-placeholder-count="0"><span class="chip">{{mm.k}}</span></sc-for></div>
+<sc-if value="{{r.hasNote}}" hint-placeholder-val="{{ false }}"><div class="note">{{r.note}}</div></sc-if>
+<sc-if value="{{r.canDel}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; margin-top: 8px"><button type="button" onClick="{{r.edit}}">Edit</button><button type="button" onClick="{{r.del}}" style="color: #ff9db0">Delete</button></div></sc-if>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}"><div class="mut" style="padding: 30px; text-align: center; background: #0f1623; border: 1px solid #1e2a3d; border-radius: 16px">No trades match.</div></sc-if>
+<sc-if value="{{rowsMore}}" hint-placeholder-val="{{ false }}"><p class="mut">{{rowsMoreTxt}}</p></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{jMan}}" hint-placeholder-val="{{ false }}">
+<p class="mut" style="font-size: 14px; margin: 0">Fill in every column yourself, then press <b>Save &amp; print</b>. The row is printed like the auto journal and counts in Reports, Analysis and the AI.</p>
+<p style="font-size: 14px; margin: 0; font-weight: 600">{{manSum}}</p>
+<div class="jg sm" style="padding: 0 14px"><span>Date &amp; time</span><span>Pair</span><span>Session</span><span>Risk</span><span style="text-align: right">Result</span></div>
+<sc-if value="{{manEmpty}}" hint-placeholder-val="{{ false }}"><div class="mcard" style="text-align: center; color: #8995aa">No rows yet. Press “+ Add row” and fill it in by hand.</div></sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{manRows}}" as="r" hint-placeholder-count="2">
+<sc-if value="{{r.edit}}" hint-placeholder-val="{{ true }}">
+<div class="mcard {{r.cls}}">
+<div class="mgrid">
+<label class="mcell">Date<input type="date" value="{{r.date}}" onInput="{{r.setDate}}"></label>
+<label class="mcell">Time<input type="time" value="{{r.time}}" onInput="{{r.setTime}}"></label>
+<label class="mcell">Pair<input value="{{r.pair}}" onInput="{{r.setPair}}" placeholder="EURUSD"></label>
+<div class="mcell">Side<div class="mseg"><button type="button" aria-pressed="{{r.long}}" onClick="{{r.pickLong}}">Long</button><button type="button" class="on-red" aria-pressed="{{r.short}}" onClick="{{r.pickShort}}">Short</button></div></div>
+<label class="mcell">Session<select value="{{r.session}}" onChange="{{r.setSes}}"><option value="Asia">Asia</option><option value="London">London</option><option value="New York">New York</option><option value="Off-hours">Off-hours</option></select></label>
+<label class="mcell">Risk ($)<input inputmode="decimal" value="{{r.risk}}" onInput="{{r.setRisk}}" placeholder="100"></label>
+<div class="mcell" style="grid-column: span 2">Result<div class="mseg"><button type="button" aria-pressed="{{r.win}}" onClick="{{r.pickWin}}">Win</button><button type="button" class="on-red" aria-pressed="{{r.loss}}" onClick="{{r.pickLoss}}">Loss</button><button type="button" class="on-grey" aria-pressed="{{r.be}}" onClick="{{r.pickBe}}">BE</button></div></div>
+<label class="mcell">Amount ($)<input inputmode="decimal" value="{{r.amount}}" onInput="{{r.setAmt}}" placeholder="{{r.amtPh}}"></label>
+<label class="mcell" style="grid-column: span 3">Screenshot (TradingView / MT5 link)<input inputmode="url" value="{{r.link}}" onInput="{{r.setLink}}" placeholder="https://www.tradingview.com/x/…"></label>
+<label class="mcell" style="grid-column: 1 / -1">Notes<input value="{{r.notes}}" onInput="{{r.setNotes}}" placeholder="Why you took it, what happened"></label>
+</div>
+<p class="loss" style="font-size: 13px; margin: 8px 0 0">{{r.err}}</p>
+<div style="display: flex; gap: 8px; margin-top: 10px"><button type="button" class="pri" onClick="{{r.save}}">Save &amp; print</button><button type="button" onClick="{{r.cancel}}">{{r.cancelLabel}}</button></div>
+</div>
+</sc-if>
+<sc-if value="{{r.view}}" hint-placeholder-val="{{ false }}">
+<div class="jc">
+<div class="jr jg" style="cursor: default">
+<span><b style="font-family: Sora, sans-serif">{{r.vDay}}</b><br><span class="sm">{{r.vTime}}</span></span>
+<span><b style="font-family: Sora, sans-serif">{{r.vPair}}</b><br><span class="sm">{{r.vSide}}</span></span>
+<span><span class="ses" style="background: {{r.sBg}}; color: {{r.sFg}}">{{r.vSes}}</span></span>
+<span><b>{{r.vRisk}}</b><br><span class="sm">{{r.vRiskPct}}</span></span>
+<span style="text-align: right"><span class="res" style="background: {{r.rBg}}; color: {{r.rFg}}">{{r.vRes}}</span><br><b style="color: {{r.col}}">{{r.vPnl}}</b></span>
+</div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 0 14px 12px">
+<sc-if value="{{r.hasNotes}}" hint-placeholder-val="{{ false }}"><span class="mut" style="flex: 1 1 200px; font-size: 14px">{{r.notes}}</span></sc-if>
+<sc-if value="{{r.hasLink}}" hint-placeholder-val="{{ false }}"><a href="{{r.link}}" target="_blank" rel="noopener noreferrer" style="font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 9px; border: 1px solid #2962ff66; background: #2962ff22; color: #8fb0ff; text-decoration: none">Open chart ↗</a></sc-if>
+<button type="button" onClick="{{r.edit2}}" style="min-height: 34px; font-size: 13px">Edit</button><button type="button" onClick="{{r.del}}" style="min-height: 34px; font-size: 13px">Delete</button>
+</div>
+</div>
+</sc-if>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{jNotes}}" hint-placeholder-val="{{ false }}">
+<p class="mut" style="font-size: 14px; margin: 0">Your own free journal. Write anything, in any language: how the day went, what you saw in the market, lessons, feelings, ideas.</p>
+<sc-if value="{{noteSample}}" hint-placeholder-val="{{ true }}"><p class="mut" style="font-size: 13px; margin: 0">Sample entries. Write your first entry and they disappear.</p></sc-if>
+<sc-for list="{{notes}}" as="n" hint-placeholder-count="2">
+<article style="background: #0f1623; border: 1px solid #1e2a3d; border-radius: 18px; padding: 18px">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<div style="flex: none; width: 54px; text-align: center; background: #0a1019; border: 1px solid #1e2a3d; border-radius: 12px; padding: 6px 0"><b style="display: block; font: 700 22px/1 Sora, sans-serif">{{n.d}}</b><small style="font-size: 11px">{{n.m}}</small></div>
+<div style="flex: 1"><h3 style="font-size: 19px; margin: 2px 0 4px">{{n.title}}</h3><sc-if value="{{n.hasMood}}" hint-placeholder-val="{{ true }}"><span style="display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 20px; background: #38bdf822; color: #7dd3fc">{{n.mood}}</span></sc-if></div>
+<sc-if value="{{n.canDel}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{n.del}}" aria-label="Delete entry" style="min-height: 36px; padding: 0 10px">×</button></sc-if>
+</div>
+<p style="white-space: pre-wrap; line-height: 1.65; margin: 12px 0 0">{{n.text}}</p>
+</article>
+</sc-for>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{tabPlan}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Trading plan" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap">
+<div><h2 style="font-size: 32px">Trading plan</h2><p class="mut" style="margin: 4px 0 0; font-size: 14px">Your rules on one page. Every trade is checked against it.</p></div>
+<div style="display: flex; gap: 8px; align-items: center"><span class="mut" role="status" style="font-size: 14px">{{planMsg}}</span>
+<sc-if value="{{pView}}" hint-placeholder-val="{{ true }}"><button type="button" class="pri" onClick="{{pStartEdit}}">Edit plan</button></sc-if>
+<sc-if value="{{pEditing}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{pCancel}}">Cancel</button><button type="button" class="pri" onClick="{{savePlan}}">Save plan</button></sc-if>
+</div>
+</div>
+
+<sc-if value="{{pView}}" hint-placeholder-val="{{ true }}">
+<article style="position: relative; border-radius: 26px; padding: 2px; background: linear-gradient(135deg, #14e0b4, #38bdf8 45%, #1e2a3d 70%, #ff4d6d)">
+<div style="border-radius: 24px; background: radial-gradient(700px 300px at 0 0, #14e0b41a, transparent 60%), radial-gradient(600px 300px at 100% 0, #38bdf814, transparent 60%), #0a0f18; padding: 32px; display: flex; flex-direction: column; gap: 28px">
+
+<header style="display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: flex-start; padding-bottom: 24px; border-bottom: 1px solid #1e2a3d">
+<div style="flex: 1 1 340px">
+<div style="font: 700 12px Inter, sans-serif; letter-spacing: .18em; color: #14e0b4">TRADING PLAN · VERSION {{pd.version}}</div>
+<h2 style="font-size: 44px; margin: 10px 0 8px">{{pd.name}}</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{pd.tags}}" as="tg" hint-placeholder-count="4"><span style="font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: #151e2e; border: 1px solid #1e2a3d; color: #c9d3e3"><span class="mut">{{tg.k}}</span> {{tg.v}}</span></sc-for>
+</div>
+</div>
+<div style="flex: 0 1 260px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+<div style="background: #0f1623; border: 1px solid #1e2a3d; border-radius: 16px; padding: 14px"><small>Account</small><b style="font: 700 22px Sora, sans-serif">{{pd.balance}}</b></div>
+<div style="background: #0f1623; border: 1px solid #14e0b444; border-radius: 16px; padding: 14px"><small>Monthly goal</small><b style="font: 700 22px Sora, sans-serif; color: #14e0b4">{{pd.goal}}</b></div>
+<div style="grid-column: 1 / -1; background: linear-gradient(135deg, #14e0b41f, #38bdf814); border: 1px solid #14e0b444; border-radius: 16px; padding: 14px; display: flex; justify-content: space-between; align-items: baseline"><small style="color: #9fe9d6">1R = risk per trade</small><b style="font: 700 26px Sora, sans-serif">{{pd.oneR}}</b></div>
+</div>
+</header>
+
+<div style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: start">
+<span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(135deg, #14e0b4, #38bdf8); color: #03121a"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle></svg></span>
+<div><div style="font: 700 12px Inter, sans-serif; letter-spacing: .14em; color: #8995aa">MY EDGE</div><p style="margin: 6px 0 0; font: 600 20px/1.5 Sora, sans-serif; color: #eef3fa">“{{pd.edge}}”</p></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px">
+<div style="background: #0f1623; border: 1px solid #1e2a3d; border-radius: 20px; padding: 22px">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #22d38a22; color: #22d38a"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></span><h3 style="margin: 0; font-size: 19px">Entry rules</h3><span class="mut" style="margin-left: auto; font-size: 12px">all must be true</span></div>
+<sc-for list="{{pd.entry}}" as="e" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid #172131; align-items: start"><span style="width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 700 13px Sora, sans-serif; background: #14e0b41f; color: #14e0b4; box-shadow: inset 0 0 0 1px #14e0b455">{{e.n}}</span><span style="font-size: 15px; line-height: 1.5; padding-top: 4px">{{e.t}}</span></div></sc-for>
+</div>
+<div style="background: #0f1623; border: 1px solid #1e2a3d; border-radius: 20px; padding: 22px">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #38bdf822; color: #38bdf8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h12M12 6l6 6-6 6M20 4v16"></path></svg></span><h3 style="margin: 0; font-size: 19px">Exit rules</h3></div>
+<sc-for list="{{pd.exit}}" as="e" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid #172131; align-items: start"><span style="width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 700 13px Sora, sans-serif; background: #38bdf81f; color: #38bdf8; box-shadow: inset 0 0 0 1px #38bdf855">{{e.n}}</span><span style="font-size: 15px; line-height: 1.5; padding-top: 4px">{{e.t}}</span></div></sc-for>
+</div>
+</div>
+
+<div>
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #ffb02022; color: #ffb020"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg></span><h3 style="margin: 0; font-size: 19px">Risk management</h3></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px">
+<sc-for list="{{pd.risk}}" as="r" hint-placeholder-count="8"><div style="background: linear-gradient(180deg, #121b2b, #0d1420); border: 1px solid #1e2a3d; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><small>{{r.k}}</small><b style="font: 700 24px Sora, sans-serif; color: {{r.c}}">{{r.v}}</b><span class="mut" style="font-size: 13px">{{r.s}}</span></div></sc-for>
+</div>
+<div style="margin-top: 12px; background: #0f1623; border: 1px solid #1e2a3d; border-radius: 18px; padding: 16px 18px">
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #8995aa; margin-bottom: 8px"><span>Daily loss room</span><span>{{pd.ladderTxt}}</span></div>
+<div style="display: grid; grid-template-columns: repeat({{pd.ladderN}}, minmax(0, 1fr)); gap: 6px"><sc-for list="{{pd.ladder}}" as="l" hint-placeholder-count="3"><div style="height: 34px; border-radius: 10px; display: grid; place-items: center; font: 700 12px Inter, sans-serif; background: {{l.bg}}; color: {{l.fg}}">{{l.t}}</div></sc-for></div>
+</div>
+</div>
+
+<div>
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #ff4d6d22; color: #ff4d6d"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span><h3 style="margin: 0; font-size: 19px">Mistakes I stop</h3></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px">
+<sc-for list="{{pd.mistakes}}" as="mk" hint-placeholder-count="6"><div style="background: radial-gradient(260px 120px at 100% 0, #ff4d6d1a, transparent), #0f1623; border: 1px solid #ff4d6d33; border-radius: 18px; padding: 16px"><div style="display: flex; gap: 8px; align-items: center"><span aria-hidden="true" style="color: #ff4d6d; font-weight: 800">✕</span><b style="font-size: 16px; color: #ffc2ce; text-decoration: line-through; text-decoration-color: #ff4d6d88">{{mk.k}}</b></div><div style="margin-top: 8px; font-size: 14px; line-height: 1.5"><span style="color: #22d38a; font-weight: 700">Instead:</span> {{mk.v}}</div></div></sc-for>
+</div>
+</div>
+
+<div>
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #a78bfa22; color: #a78bfa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><h3 style="margin: 0; font-size: 19px">Daily routine</h3></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px">
+<sc-for list="{{pd.routine}}" as="rt" hint-placeholder-count="3"><div style="background: #0f1623; border: 1px solid #1e2a3d; border-radius: 18px; padding: 18px; border-top: 3px solid {{rt.c}}"><div style="font: 700 12px Inter, sans-serif; letter-spacing: .12em; color: {{rt.c}}">{{rt.k}}</div><sc-for list="{{rt.items}}" as="it" hint-placeholder-count="3"><div style="display: flex; gap: 10px; padding: 8px 0; font-size: 15px; line-height: 1.45"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; margin-top: 7px; background: {{rt.c}}"></span>{{it.t}}</div></sc-for></div></sc-for>
+</div>
+</div>
+
+<footer style="display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: flex-end; padding-top: 24px; border-top: 1px dashed #2a3850">
+<div style="flex: 1 1 360px"><div style="font: 700 12px Inter, sans-serif; letter-spacing: .14em; color: #8995aa">MY COMMITMENT</div><p style="margin: 8px 0 0; font: 600 18px/1.5 Sora, sans-serif">{{pd.commit}}</p></div>
+<div style="flex: 0 1 260px; text-align: right"><div style="font: italic 600 26px Georgia, serif; color: #9fe9d6; border-bottom: 1px solid #2a3850; padding-bottom: 6px">{{pd.trader}}</div><div class="mut" style="font-size: 13px; margin-top: 6px">Signed · {{pd.date}}</div></div>
+</footer>
+</div>
+</article>
+</sc-if>
+
+<sc-if value="{{pEditing}}" hint-placeholder-val="{{ false }}">
+<div class="fl" style="display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{pGroups}}" as="pg" hint-placeholder-count="4">
+<div style="background: #0f1623; border: 1px solid #1e2a3d; border-radius: 20px; padding: 20px">
+<h3>{{pg.title}}</h3><p class="mut" style="margin: -6px 0 12px; font-size: 13px">{{pg.hint}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px">
+<sc-for list="{{pg.inputs}}" as="pf" hint-placeholder-count="3"><label>{{pf.label}}<input inputmode="{{pf.mode}}" value="{{pf.v}}" onInput="{{pf.on}}" placeholder="{{pf.ph}}"></label></sc-for>
+</div>
+<sc-for list="{{pg.areas}}" as="pa" hint-placeholder-count="1"><label style="margin-top: 12px">{{pa.label}}<textarea rows="{{pa.rows}}" value="{{pa.v}}" onInput="{{pa.on}}" placeholder="{{pa.ph}}"></textarea></label></sc-for>
+<sc-if value="{{pg.stop}}" hint-placeholder-val="{{ false }}"><label style="display: flex; gap: 8px; align-items: center; margin-top: 12px; color: #eef3fa; font-size: 15px"><input type="checkbox" checked="{{planStop}}" onChange="{{togStop}}" style="width: 22px; min-height: 22px; margin: 0; accent-color: #14e0b4">Stop loss required on every trade</label></sc-if>
+</div>
+</sc-for>
+<div style="display: flex; gap: 8px; justify-content: flex-end"><button type="button" onClick="{{pCancel}}">Cancel</button><button type="button" class="pri" onClick="{{savePlan}}">Save plan</button></div>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{tabCoach}}" hint-placeholder-val="{{ false }}">
+<section aria-label="AI coach" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center; font-size: 14px; color: #8995aa"><label style="display: flex; gap: 6px; align-items: center">AI language <select value="{{lang}}" onChange="{{onLang}}" style="width: auto; min-height: 38px; padding: 4px 8px"><option value="Somali">Somali</option><option value="English">English</option></select></label></div>
+<div role="log" data-tjlog="1" aria-live="polite" style="display: flex; flex-direction: column; gap: 10px; min-height: 260px; max-height: 60vh; overflow-y: auto; padding: 16px; background: #0f1623; border: 1px solid #1e2a3d; border-radius: 20px">
+<sc-for list="{{chat}}" as="m" hint-placeholder-count="3"><div class="m" style="align-self: {{m.side}}; background: {{m.bg}}; color: {{m.fg}}; border: {{m.bd}}; font-weight: {{m.fw}}">{{m.t}}</div></sc-for>
+</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{sugs}}" as="sg" hint-placeholder-count="4"><button type="button" onClick="{{sg.pick}}" style="min-height: 36px; font-size: 14px; font-weight: 500; border-radius: 20px">{{sg.t}}</button></sc-for></div>
+<div style="display: flex; gap: 8px"><input aria-label="Message" placeholder="Ask your coach…" autocomplete="off" value="{{msg}}" onInput="{{onMsg}}" onKeyDown="{{msgKey}}"><button type="button" class="pri" onClick="{{sendMsg}}">Send</button></div>
+</section>
+</sc-if>
+</div>
+
+<sc-if value="{{addOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; background: #02050acc; display: grid; place-items: center; z-index: 20; padding: 12px">
+<div role="dialog" aria-label="{{fTitle}}" class="fl" style="background: linear-gradient(180deg, #131c2c, #0d1420); border: 1px solid #1e2a3d; border-radius: 22px; padding: 22px; width: 560px; max-width: 100%; max-height: 92vh; overflow-y: auto; box-shadow: 0 30px 80px #000a">
+<h2 style="font-size: 28px">{{fTitle}}</h2>
+<div class="g2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0">
+<sc-for list="{{fFields}}" as="ff" hint-placeholder-count="10"><label>{{ff.label}}<input type="{{ff.type}}" inputmode="{{ff.mode}}" value="{{ff.v}}" onInput="{{ff.on}}" placeholder="{{ff.ph}}"></label></sc-for>
+<label>Direction<select value="{{fSide}}" onChange="{{onSide}}"><option value="Long">Long</option><option value="Short">Short</option></select></label>
+<label>Emotion<select value="{{fEmo}}" onChange="{{onEmo}}"><option value="">—</option><option value="Calm">Calm</option><option value="Confident">Confident</option><option value="Fearful">Fearful</option><option value="Greedy">Greedy</option><option value="Angry">Angry</option><option value="Bored">Bored</option><option value="Tired">Tired</option></select></label>
+<div style="grid-column: 1 / -1"><label>Plan checklist (tick what you followed)</label><div class="chips"><sc-for list="{{fChk}}" as="ck" hint-placeholder-count="3"><button type="button" onClick="{{ck.pick}}" aria-pressed="{{ck.on}}" style="background: {{ck.bg}}; color: {{ck.fg}}; border-color: {{ck.bd}}">{{ck.t}}</button></sc-for></div></div>
+<div style="grid-column: 1 / -1"><label>Mistakes</label><div class="chips"><sc-for list="{{fMis}}" as="ck" hint-placeholder-count="6"><button type="button" onClick="{{ck.pick}}" aria-pressed="{{ck.on}}" style="background: {{ck.bg}}; color: {{ck.fg}}; border-color: {{ck.bd}}">{{ck.t}}</button></sc-for></div></div>
+<label style="grid-column: 1 / -1">Notes<textarea rows="3" placeholder="Why did you take it? What happened?" value="{{fNote}}" onInput="{{onFNote}}"></textarea></label>
+</div>
+<sc-if value="{{fWarn}}" hint-placeholder-val="{{ false }}"><div style="background: #ff4d6d1a; border: 1px solid #ff4d6d77; color: #ffc2ce; border-radius: 12px; padding: 10px 12px; font-size: 15px"><b>This trade breaks your plan:</b><sc-for list="{{fVio}}" as="v" hint-placeholder-count="1"><div>• {{v.k}}: {{v.d}}</div></sc-for></div></sc-if>
+<p class="loss" role="alert" style="font-size: 14px">{{fErr}}</p>
+<div style="display: flex; justify-content: flex-end; gap: 8px"><button type="button" onClick="{{closeAdd}}">Cancel</button><button type="button" class="pri" onClick="{{saveTrade}}">Save trade</button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{noteOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; background: #02050acc; display: grid; place-items: center; z-index: 30; padding: 12px">
+<div role="dialog" aria-label="New journal entry" class="fl" style="background: linear-gradient(180deg, #131c2c, #0d1420); border: 1px solid #1e2a3d; border-radius: 22px; padding: 22px; width: 620px; max-width: 100%; max-height: 92vh; overflow-y: auto">
+<h2 style="font-size: 26px">New journal entry</h2>
+<div class="g2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0">
+<label>Date<input type="date" value="{{nf.date}}" onInput="{{nf.onDate}}"></label>
+<label>Mood<select value="{{nf.mood}}" onChange="{{nf.onMood}}"><option value="">—</option><option value="Great">Great</option><option value="Good">Good</option><option value="Neutral">Neutral</option><option value="Frustrated">Frustrated</option><option value="Stressed">Stressed</option><option value="Tired">Tired</option></select></label>
+<label style="grid-column: 1 / -1">Title<input placeholder="London session review" value="{{nf.title}}" onInput="{{nf.onTitle}}"></label>
+<label style="grid-column: 1 / -1">Write freely<textarea rows="9" placeholder="Maanta waxaan arkay…" value="{{nf.text}}" onInput="{{nf.onText}}"></textarea></label>
+</div>
+<p class="loss" role="alert" style="font-size: 14px">{{nf.err}}</p>
+<div style="display: flex; justify-content: flex-end; gap: 8px"><button type="button" onClick="{{closeNote}}">Cancel</button><button type="button" class="pri" onClick="{{saveNote}}">Save entry</button></div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"embedded":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var g = function (k, d) { try { var v = window.localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+    this.state = { real: g('tjdc_trades', []), notesReal: g('tjdc_notes', []), man: g('tjdc_man', []), manEdit: '', manErr: '', plan: g('tjdc_plan', null), acctSel: g('tjdc_acct', ''), myAccts: g('tjdc_accts', []), m5: g('tjdc_mt5', null), m5St: null, m5Err: '', m5Copied: false, acf: null, lang: g('tjdc_lang', 'Somali'), tab: 'reports', period: g('tjdc_per', 'week'), anchor: this.ds(new Date()), anF: 'all', jMode: 'trades', q: '', fl: 'all', fs: '', openId: '', galAll: false, repKey: '', busy: false, anOn: false, dvOn: false, addOpen: false, f: null, noteOpen: false, nf: null, msg: '', chat: null, planDraft: null, planMsg: '' };
+  }
+  componentDidMount() { var self = this; if (this.state.m5 && this.state.m5.key) this.m5Start(); this._m5t = setInterval(function () { if (self.state.m5) self.forceUpdate(); }, 30000); }
+  componentWillUnmount() { this.m5Stop(); clearInterval(this._m5t); }
+  m5Cloud() { return !!(window.TTCloud && window.TTCloud.ready && window.TT_FIREBASE); }
+  m5Stop() { if (this._m5a) this._m5a(); if (this._m5b) this._m5b(); this._m5a = this._m5b = null; }
+  m5Start() { var self = this, key = this.state.m5 && this.state.m5.key; this.m5Stop(); if (!key || !this.m5Cloud()) return;
+    window.TTCloud.ready.then(function () { if (!self.state.m5 || self.state.m5.key !== key) return; var R = firebase.firestore().collection('mt5').doc(key);
+      self._m5a = R.onSnapshot(function (d) { self.setState({ m5St: d.exists ? d.data() : null, m5Err: '' }); }, function (e) { self.setState({ m5Err: e && e.code === 'permission-denied' ? 'The database does not allow MT5 sync yet. Update the Firestore rules.' : 'Could not reach the database. Check your internet.' }); });
+      self._m5b = R.collection('deals').onSnapshot(function (s) { var ds = []; s.forEach(function (d) { ds.push(d.data()); }); self.m5Merge(ds); }, function () {});
+    }); }
+  m5Merge(ds) { var self = this, pad = this.pad, cur = this.state.real || [], by = {}, ch = false; cur.forEach(function (t) { by[t.id] = t; });
+    ds.forEach(function (d) { if (!d || !d.tk) return; var id = 'mt5_' + d.tk, ct = new Date((+d.ct || 0) * 1000), o = by[id], num = function (v) { var x = +v; return x ? String(x) : ''; };
+      var t = { id: id, src: 'mt5', date: ct.getFullYear() + '-' + pad(ct.getMonth() + 1) + '-' + pad(ct.getDate()), time: pad(ct.getHours()) + ':' + pad(ct.getMinutes()), sym: String(d.sym || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), side: d.side === 'Short' ? 'Short' : 'Long', entry: num(d.op), exit: num(d.cp), stop: num(d.sl), qty: num(d.vol), pnl: Math.round((+d.pnl || 0) * 100) / 100,
+        setup: o ? o.setup : '', risk: o ? o.risk : '', emo: o ? o.emo : '', mistakes: o ? o.mistakes || [] : [], checks: o ? o.checks || [] : [], notes: o ? o.notes : 'From MT5 #' + (d.login || '') };
+      if (!o || o.pnl !== t.pnl || o.exit !== t.exit || o.date !== t.date || o.time !== t.time || o.qty !== t.qty || o.stop !== t.stop) { by[id] = t; ch = true; } });
+    if (!ch) return; var l = Object.keys(by).map(function (k) { return by[k]; }); this.ls('tjdc_trades', l); this._vs = ''; this.setState({ real: l }); }
+  m5Make() { var a = new Uint8Array(24), c = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789', k = ''; try { crypto.getRandomValues(a); } catch (e) { for (var i = 0; i < 24; i++) a[i] = Math.floor(Math.random() * 256); } for (var j = 0; j < 24; j++) k += c[a[j] % c.length];
+    k = 'tt' + k + Date.now().toString(36); var m = { key: k, made: Date.now() }; this.ls('tjdc_mt5', m); var self = this; this.setState({ m5: m, m5St: null, m5Err: '' }, function () { self.m5Start(); }); }
+  m5Off() { this.m5Stop(); try { window.localStorage.removeItem('tjdc_mt5'); } catch (e) {} this.setState({ m5: null, m5St: null, m5Err: '' }); }
+  ls(k, v) { try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  pad(n) { return String(n).padStart(2, '0'); }
+  ds(d) { return d.getFullYear() + '-' + this.pad(d.getMonth() + 1) + '-' + this.pad(d.getDate()); }
+  pd(s) { var a = s.split('-').map(Number); return new Date(a[0], a[1] - 1, a[2]); }
+  money(v) { return (v < 0 ? '−' : v > 0 ? '+' : '') + '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  cc(v) { return v > 0 ? '#22d38a' : v < 0 ? '#ff4d6d' : '#eef3fa'; }
+  key(t) { return t.date + ' ' + (t.time || '00:00'); }
+  sorted(L) { var self = this; return L.slice().sort(function (a, b) { return self.key(a) < self.key(b) ? -1 : 1; }); }
+  sample() {
+    if (this._smp) return this._smp;
+    var s = 7, r = function () { return (s = (s * 16807) % 2147483647) / 2147483647; }, self = this;
+    var P = ['EURUSD', 'GBPUSD', 'XAUUSD', 'BTCUSD', 'ETHUSD', 'USDJPY'], SU = ['Breakout', 'Pullback', 'Support bounce', 'Trend continuation', 'News spike'], E = ['Calm', 'Confident', 'Fearful', 'Greedy', 'Angry', 'Bored'];
+    var out = [], d0 = new Date();
+    for (var i = 75; i >= 0; i--) { var d = new Date(d0); d.setDate(d0.getDate() - i); if (d.getDay() % 6 === 0) continue;
+      var k = Math.floor(r() * 4);
+      for (var j = 0; j < k; j++) { var sym = P[Math.floor(r() * P.length)], setup = SU[Math.floor(r() * SU.length)];
+        var bad = sym === 'XAUUSD' || setup === 'News spike', win = r() < (bad ? .33 : .58), h = 7 + Math.floor(r() * 12), pnl = win ? 20 + r() * 110 : -(15 + r() * 70), mis = [], emo = E[Math.floor(r() * E.length)];
+        if (!win) { if (bad && r() < .6) { mis.push('Revenge trade'); pnl *= 1.8; emo = 'Angry'; } if (r() < .35) mis.push('Moved stop'); if (h > 16 && r() < .5) mis.push('Overtrading'); if (r() < .2) mis.push('FOMO entry'); }
+        var risk = Math.round(win ? 60 + r() * 45 : Math.abs(pnl) * (mis.indexOf('Revenge trade') >= 0 ? 1.1 : 1 + r() * .3));
+        out.push({ id: 's' + out.length, date: self.ds(d), time: self.pad(h) + ':' + self.pad(Math.floor(r() * 60)), sym: sym, side: r() < .5 ? 'Long' : 'Short', pnl: Math.round(pnl * 100) / 100, risk: risk, setup: setup, emo: emo, mistakes: mis, notes: '', entry: '', exit: '', stop: '', sample: true }); } }
+    this._smp = out; return out;
+  }
+  manToTrade(r) { var a = parseFloat(String(r.amount == null ? '' : r.amount).replace(/[^\d.\-]/g, '')); if (isNaN(a)) a = 0; a = Math.abs(a); a = r.result === 'Loss' ? -a : r.result === 'BE' ? 0 : a;
+    return { id: r.id, manual: true, date: r.date, time: r.time || '', sym: String(r.pair || '—').toUpperCase(), side: r.side || '', pnl: Math.round(a * 100) / 100, risk: parseFloat(r.risk) || '', session: r.session || '', setup: '', emo: '', mistakes: [], notes: r.notes || '', entry: '', exit: '', stop: '', link: r.link || '' }; }
+  trades() { var self = this, man = (this.state.man || []).filter(function (r) { return r.saved && r.date; }).map(function (r) { return self.manToTrade(r); });
+    var ln = this.linked(); if (!this.state.real.length && !man.length && !ln.length) return this.state.acctSel && (this.state.myAccts || []).length ? [] : this.sample(); return this.state.real.concat(man, ln); }
+  rdLS(k, d) { try { var v = window.localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  accts() { var A = this.rdLS('tt_accounts_v1', []) || [], C = this.rdLS('tt_closed_v1', []) || [], mine = this.state.myAccts || []; C.forEach(function (t) { if (t.acct && !A.some(function (a) { return a.num === t.acct; })) A.push({ num: t.acct, typeName: t.acctType || 'Account' }); });
+    return mine.map(function (n) { var a = A.filter(function (x) { return x.num === n; })[0] || { num: n, typeName: 'Account' }; var L = C.filter(function (t) { return t.acct === n; }); return { num: n, typeName: a.typeName || 'Account', bal: a.bal, n: L.length, net: L.reduce(function (s2, t) { return s2 + (+t.pnl || 0); }, 0) }; }); }
+  ttHash(n, pw) { var s = 'tt|' + n + '|' + pw; try { if (window.crypto && crypto.subtle && window.TextEncoder) return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); } catch (e) {} var h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); } return Promise.resolve('f' + (h1 >>> 0).toString(16) + (h2 >>> 0).toString(16)); }
+  connectAcct() { var self = this, F = this.state.acf || {}, n = String(F.num || '').replace(/\D/g, ''), pw = String(F.pass || ''), ty = F.type || 'funded';
+    if (n.length < 6 || n.length > 10) { this.setState({ acf: Object.assign({}, F, { err: 'Enter your 6 to 10 digit account number.', ef: 'num' }) }); return; }
+    if (pw.length < 6) { this.setState({ acf: Object.assign({}, F, { err: 'The password must have at least 6 characters.', ef: 'pass' }) }); return; }
+    if ((this.state.myAccts || []).indexOf(n) >= 0) { this.setState({ acf: null, acctSel: n, repKey: '', anOn: false }); this.ls('tjdc_acct', n); return; }
+    this.setState({ acf: Object.assign({}, F, { busy: true, err: '', ef: '' }) });
+    this.ttHash(n, pw).then(function (hx) {
+      var AC = self.rdLS('tt_accounts_v1', []) || [], k = AC.filter(function (x) { return x.num === n; })[0];
+      if (k && k.pwh && k.pwh !== hx) { self.setState({ acf: Object.assign({}, self.state.acf, { busy: false, err: 'Wrong password for account #' + n + '.', ef: 'pass' }) }); return; }
+      var I0 = ({ funded: ['Funded', 100000], normal: ['Normal', 10000], t100: ['100 Trader', 100000] })[ty];
+      if (k) { if (!k.pwh) k.pwh = hx; } else AC.push({ num: n, type: ty, typeName: I0[0], bal: I0[1], pwh: hx });
+      try { window.localStorage.setItem('tt_accounts_v1', JSON.stringify(AC)); } catch (e) {}
+      var mine = (self.state.myAccts || []).concat([n]); self.ls('tjdc_accts', mine); self.ls('tjdc_acct', n); self._lkRaw = null; self._vs = '';
+      self.setState({ myAccts: mine, acctSel: n, acf: null, repKey: '', anOn: false, acMsg: 'Account #' + n + ' is connected.' });
+    }); }
+  dropAcct(n) { var mine = (this.state.myAccts || []).filter(function (x) { return x !== n; }), sel = this.state.acctSel === n || (this.state.acctSel === 'all' && !mine.length) ? (mine[0] || '') : this.state.acctSel; this.ls('tjdc_accts', mine); this.ls('tjdc_acct', sel); this._lkRaw = null; this._vs = ''; this.setState({ myAccts: mine, acctSel: sel, repKey: '', anOn: false, acMsg: 'Account #' + n + ' was disconnected. Its trades stay on the account.' }); }
+  linked() { var sel = this.state.acctSel; if (!sel) return []; var raw = ''; try { raw = window.localStorage.getItem('tt_closed_v1') || ''; } catch (e) {} var key0 = raw + '|' + sel + '|' + (this.state.myAccts || []).join(','); if (this._lkRaw === key0) return this._lk;
+    var C = []; try { C = JSON.parse(raw || '[]') || []; } catch (e) {}
+    var mine = this.state.myAccts || []; var out = C.filter(function (t) { return sel === 'all' ? mine.indexOf(t.acct) >= 0 : t.acct === sel && mine.indexOf(sel) >= 0; }).map(function (t) { return { id: 'c_' + t.id, chart: true, acct: t.acct, date: t.date, time: t.time || '', sym: String(t.sym || '').replace('/', '').toUpperCase(), side: t.side, pnl: +t.pnl || 0, risk: t.risk === '' || t.risk == null ? '' : +t.risk, entry: t.entry, exit: t.exit, stop: t.stop, qty: t.qty, setup: '', emo: '', mistakes: [], notes: 'Chart · account #' + t.acct + (t.acctType ? ' (' + t.acctType + ')' : '') + ' · ' + (t.why || 'Closed') }; });
+    this._lkRaw = key0; this._lk = out; return out; }
+  hasReal() { return !!(this.state.real.length || this.linked().length); }
+  plan() { var D = { name: 'My Trading Plan', trader: 'Trader', style: 'Day trading', markets: 'Forex majors · Gold', timeframes: 'H4 bias · M15 entry', goal: '+4% / month', version: '1.0', since: '',
+      edge: 'I trade pullbacks and breakouts in the direction of the H4 trend, at key levels, during the London and New York sessions. I only take A+ setups and let winners reach 2R.',
+      balance: 10000, riskPct: 1, dailyLoss: 300, weeklyLoss: 800, maxTrades: 3, maxLossStreak: 2, minRR: 2, from: '07:00', to: '17:00', pairs: '', requireStop: true,
+      checklist: ['H4 trend is clear: higher highs or lower lows', 'Price is at a key level: support, resistance or supply/demand', 'A confirmation candle closes on M15 (engulfing, pin bar or break and retest)', 'Reward : risk is at least 1 : 2 to the next level', 'No red-folder news within 15 minutes', 'Stop loss and take profit are set before I enter'],
+      exitRules: ['Stop loss goes behind the structure and is never moved further away', 'Take profit at 2R or at the next key level', 'Move the stop to break-even at +1R', 'Close early only if the setup becomes invalid, never from fear'],
+      mistakes: [['Moving my stop loss', 'Accept the loss. The stop is part of the plan.'], ['Revenge trading after a loss', 'Take a 15-minute break after every loss.'], ['Overtrading', 'Stop after 3 trades or 2 losses in a row.'], ['FOMO entries', 'If I missed the entry, I wait for the next setup.'], ['Trading the news', 'No trades 15 minutes before and after red news.'], ['Oversized positions', 'Risk is always 1% or less per trade.']],
+      before: ['Check the economic calendar for red news', 'Mark H4 trend and key levels', 'Write today’s plan and bias in my journal'], during: ['Only A+ setups that pass every entry rule', 'Screenshot every entry and exit', 'Respect the daily loss limit, no exceptions'], after: ['Journal every trade with notes and emotion', 'Review mistakes and write one lesson', 'Close the platform when the session ends'],
+      commitment: 'I follow this plan on every trade. My job is to execute the plan with discipline, not to predict the market.' };
+    return Object.assign({}, D, this.state.plan || {}); }
+  range(p, a) { var d = this.pd(a), s, e;
+    if (p === 'day') { s = e = d; } else if (p === 'week') { s = new Date(d); s.setDate(d.getDate() - (d.getDay() + 6) % 7); e = new Date(s); e.setDate(s.getDate() + 6); }
+    else if (p === 'month') { s = new Date(d.getFullYear(), d.getMonth(), 1); e = new Date(d.getFullYear(), d.getMonth() + 1, 0); }
+    else { s = new Date(d.getFullYear(), 0, 1); e = new Date(d.getFullYear(), 11, 31); }
+    return [this.ds(s), this.ds(e)]; }
+  inR(L, R) { return L.filter(function (t) { return t.date >= R[0] && t.date <= R[1]; }); }
+  stats(L) { var net = 0, gw = 0, gl = 0, w = 0, l = 0, cum = 0, pk = 0, dd = 0, ls = 0, cur = 0;
+    this.sorted(L).forEach(function (t) { net += t.pnl; if (t.pnl > 0) { w++; gw += t.pnl; cur = 0; } else if (t.pnl < 0) { l++; gl -= t.pnl; cur++; ls = Math.max(ls, cur); } cum += t.pnl; pk = Math.max(pk, cum); dd = Math.max(dd, pk - cum); });
+    var n = L.length; return { n: n, net: net, w: w, l: l, wr: n ? w / n : 0, avgW: w ? gw / w : 0, avgL: l ? gl / l : 0, pf: gl ? gw / gl : (gw ? Infinity : 0), dd: dd, ls: ls }; }
+  pfs(v) { return v === Infinity ? '∞' : v.toFixed(2); }
+  group(L, fn) { var m = {}, o = []; L.forEach(function (t) { [].concat(fn(t)).forEach(function (k) { if (k == null || k === '') return; if (!m[k]) { m[k] = { k: k, net: 0, n: 0, w: 0 }; o.push(m[k]); } m[k].net += t.pnl; m[k].n++; if (t.pnl > 0) m[k].w++; }); }); return o; }
+  bars(rows, opt) { var self = this, mx = Math.max.apply(null, rows.map(function (r) { return Math.abs(r.net); }).concat([1]));
+    return rows.map(function (r) { return { k: r.k, sub: opt ? '· ' + r.n + (opt === 2 ? ' · ' + Math.round(r.w / r.n * 100) + '%' : '') : '', w: Math.max(2, Math.abs(r.net) / mx * 100).toFixed(0), bg: r.net >= 0 ? 'linear-gradient(90deg,#14e0b4,#22d38a)' : 'linear-gradient(90deg,#ff4d6d,#ff8a5c)', c: self.cc(r.net), v: self.money(r.net) }; }); }
+  session(t) { if (!t.time) return '—'; var m = +t.time.slice(0, 2) * 60 + +t.time.slice(3, 5); return m >= 60 && m < 540 ? 'Asia' : m >= 540 && m < 870 ? 'London' : m >= 870 && m < 1260 ? 'New York' : 'Off-hours'; }
+  riskOf(t) { var r = parseFloat(t.risk); if (!isNaN(r)) return r; var e = parseFloat(t.entry), s = parseFloat(t.stop), q = parseFloat(t.qty); return !isNaN(e) && !isNaN(s) && !isNaN(q) ? Math.abs(e - s) * q : null; }
+  violations(t, all) { var self = this, p = this.plan(), v = [], R = p.balance && p.riskPct ? p.balance * p.riskPct / 100 : null, r = this.riskOf(t);
+    if (R && r != null && r > R * 1.001) v.push({ k: 'Risk too big', d: 'risked $' + Math.round(r) + ' (max $' + Math.round(R) + ')' });
+    if (p.requireStop && (t.mistakes || []).indexOf('No stop loss') >= 0) v.push({ k: 'No stop loss', d: 'stop loss is required' });
+    var PA = String(p.pairs || '').toUpperCase().split(/[\s,;]+/).filter(Boolean); if (PA.length && PA.indexOf(t.sym) < 0) v.push({ k: 'Pair not in plan', d: t.sym + ' is not on your list' });
+    if (t.time && p.from && p.to && (t.time < p.from || t.time > p.to)) v.push({ k: 'Outside trading hours', d: t.time + ' (plan ' + p.from + '–' + p.to + ')' });
+    var before = all.filter(function (x) { return x.id !== t.id && x.date === t.date && self.key(x) <= self.key(t); });
+    if (p.maxTrades && before.length >= p.maxTrades) v.push({ k: 'Too many trades', d: 'trade ' + (before.length + 1) + ' of the day (max ' + p.maxTrades + ')' });
+    var dn = before.reduce(function (a, x) { return a + x.pnl; }, 0); if (p.dailyLoss && dn <= -p.dailyLoss) v.push({ k: 'Traded after daily loss limit', d: 'day was already ' + this.money(dn) });
+    var ws = this.range('week', t.date)[0], wn = all.filter(function (x) { return x.id !== t.id && x.date >= ws && self.key(x) <= self.key(t); }).reduce(function (a, x) { return a + x.pnl; }, 0);
+    if (p.weeklyLoss && wn <= -p.weeklyLoss) v.push({ k: 'Traded after weekly loss limit', d: 'week was already ' + this.money(wn) });
+    if (p.maxLossStreak) { var k = 0, bs = this.sorted(before).reverse(); for (var i = 0; i < bs.length; i++) { if (bs[i].pnl < 0) k++; else break; } if (k >= p.maxLossStreak) v.push({ k: 'Traded after loss streak', d: k + ' losses in a row before this trade' }); }
+    if (Array.isArray(t.checks) && p.checklist) p.checklist.forEach(function (c) { if (t.checks.indexOf(c) < 0) v.push({ k: 'Skipped checklist', d: c }); });
+    if ((t.mistakes || []).indexOf('Broke my plan') >= 0) v.push({ k: 'Marked as broke plan', d: 'you tagged it yourself' });
+    return v; }
+  vmap() { var self = this, T = this.trades(), sig = T.length + ':' + JSON.stringify(this.plan()) + ':' + JSON.stringify(this.state.real.map(function (x) { return x.id + x.pnl + x.time; })); if (this._vs === sig) return this._vm; var m = {}; T.forEach(function (t) { m[t.id] = self.violations(t, T); }); this._vs = sig; this._vm = m; return m; }
+  leak(L) { var los = L.filter(function (t) { return t.pnl < 0; }); if (!los.length) return null;
+    var m = this.group(los, function (t) { return t.mistakes && t.mistakes.length ? t.mistakes : []; }).sort(function (a, b) { return a.net - b.net; })[0];
+    if (m) return { title: m.k, txt: m.n + ' losing trade' + (m.n > 1 ? 's' : '') + ' tagged “' + m.k + '” cost you ' + this.money(m.net) + '.' };
+    var p = this.group(L, function (t) { return t.sym; }).sort(function (a, b) { return a.net - b.net; })[0]; return p && p.net < 0 ? { title: p.k, txt: 'Your weakest pair: ' + this.money(p.net) + ' over ' + p.n + ' trades.' } : null; }
+  chart(t, W, H) {
+    var s = 0; for (var i = 0; i < t.id.length; i++) s = (s * 31 + t.id.charCodeAt(i)) % 2147483647; s = s || 7;
+    var r = function () { return (s = (s * 16807) % 2147483647) / 2147483647; };
+    var dir = t.side === 'Short' ? -1 : 1, risk = this.riskOf(t) || Math.abs(t.pnl) || 50, d = 1, entry = 0, tgt = 2 * d * dir, stp = -d * dir, ex = (t.pnl / risk) * d * dir;
+    var hi = Math.max(tgt, stp, ex, 0) + d * 0.4, lo = Math.min(tgt, stp, ex, 0) - d * 0.4, top = H * 0.12, ht = H * 0.8, Y = function (v) { return top + (hi - v) / (hi - lo) * ht; };
+    var N = 34, i0 = 9, i1 = Math.min(30, 16 + Math.round(3 + Math.abs(t.pnl / risk) * 4)), step = (W * 0.86) / N, xs = function (i) { return W * 0.04 + i * step; };
+    var prev = entry - ex * 0.25, upW = '', dnW = '', upB = '', dnB = '', bw = Math.max(2, step * 0.55);
+    for (var k = 0; k < N; k++) { var tg = k < i0 ? entry - ex * 0.25 * (1 - k / i0) + (r() - .5) * .2 : k <= i1 ? entry + (ex - entry) * Math.pow((k - i0) / (i1 - i0), 1.1) : ex + (r() - 0.5) * d * 0.3; var o = prev, c = k === i1 ? ex : tg + (r() - 0.5) * d * 0.35; prev = c;
+      var h = Math.max(o, c) + r() * d * 0.15, l = Math.min(o, c) - r() * d * 0.15, x = xs(k), by = Y(Math.max(o, c)), bh = Math.max(1.2, Math.abs(Y(o) - Y(c)));
+      var w = 'M' + x.toFixed(1) + ' ' + Y(h).toFixed(1) + 'V' + Y(l).toFixed(1), b = 'M' + (x - bw / 2).toFixed(1) + ' ' + by.toFixed(1) + 'h' + bw.toFixed(1) + 'v' + bh.toFixed(1) + 'h-' + bw.toFixed(1) + 'Z';
+      if (c >= o) { upW += w; upB += b; } else { dnW += w; dnB += b; } }
+    var xe = xs(i1), ye = Y(ex), above = ye > H * 0.35, col = t.pnl >= 0 ? '#22d38a' : '#ff4d6d';
+    return { title: t.sym + ' ' + t.side + ' ' + t.date, tY: Y(tgt).toFixed(1), sY: Y(stp).toFixed(1), eY: Y(entry).toFixed(1), upW: upW, dnW: dnW, upB: upB, dnB: dnB, col: col,
+      tri: above ? 'M' + (xe - 5).toFixed(1) + ' ' + (ye - 14).toFixed(1) + 'h10l-5 8Z' : 'M' + (xe - 5).toFixed(1) + ' ' + (ye + 14).toFixed(1) + 'h10l-5 -8Z' }; }
+  fmtD(s) { var D = this.pd(s), MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; return D.getDate() + ' ' + MON[D.getMonth()] + ' ' + D.getFullYear(); }
+  tcard(t, V) { return { name: t.sym + ' ' + (t.side || ''), pnl: this.money(t.pnl), col: this.cc(t.pnl), meta: this.fmtD(t.date) + ' ' + (t.time || '') + (t.setup ? ' · ' + t.setup : ''), st: V.length ? 'Broke: ' + V.map(function (v) { return v.k; }).join(', ') : 'Followed the plan', stc: V.length ? '#ff9db0' : '#8995aa' }; }
+  blocks(text) { var self = this, out = [], T = this.trades(), VM = this.vmap();
+    String(text).split('\n').forEach(function (line) { var l = line.trim(); if (!l) return; var m = l.match(/^\[\[trade:(.+)\]\]$/);
+      if (m) { var t = T.filter(function (x) { return x.id === m[1]; })[0]; if (t) out.push({ isT: true, isH: false, isP: false, ch: self.chart(t, 600, 230), cd: self.tcard(t, VM[t.id] || []) }); return; }
+      var h = /^[^.!?:]{2,48}:?$/.test(l) && !/^\d/.test(l) && l.split(' ').length <= 7; out.push({ isH: h, isP: !h, isT: false, t: l }); }); return out; }
+  demoReport(L, unit) { var self = this, so = this.state.lang === 'Somali', VM = this.vmap(), st = this.stats(L), srt = this.sorted(L), best = srt.reduce(function (a, t) { return t.pnl > a.pnl ? t : a; }), worst = srt.reduce(function (a, t) { return t.pnl < a.pnl ? t : a; }), off = srt.filter(function (t) { return (VM[t.id] || []).length; }), br = off.filter(function (t) { return t.id !== worst.id && t.id !== best.id; })[0] || off[0];
+    var offNet = off.reduce(function (a, t) { return a + t.pnl; }, 0), lk = this.leak(L), nx = { Daily: 'day', Weekly: 'week', Monthly: 'month', Yearly: 'year' }[unit] || 'week', m = function (v) { return self.money(v); };
+    var vs = br ? (VM[br.id] || []).map(function (v) { return v.k + ' (' + v.d + ')'; }).join(', ') : '';
+    if (so) return 'Summary\n' + st.n + ' ganacsi, net ' + m(st.net) + ', guul ' + Math.round(st.wr * 100) + '%, profit factor ' + this.pfs(st.pf) + '. Celceliska guusha ' + m(st.avgW) + ', celceliska khasaaraha ' + m(-st.avgL) + ', drawdown ' + m(-st.dd) + '.\nWhat worked\nGanacsiga ugu fiican wuxuu ahaa ' + best.sym + ' ' + best.side + (best.setup ? ' (' + best.setup + ')' : '') + ': ' + m(best.pnl) + '. Waxaad sugtay heerkaaga, ganacsigana waad u daysay inuu gaaro target-ka.\n[[trade:' + best.id + ']]\nKani waa ganacsiga aad ku celcelinayso: isla setup-ka, isla dulqaadka, isla size-ka.\nWhere the money was lost\nGanacsiga ugu xun wuxuu ahaa ' + worst.sym + ' ' + worst.side + ', ' + m(worst.pnl) + ((worst.mistakes || []).length ? ', khaladka: ' + worst.mistakes.join(' iyo ') : '') + '.' + (lk ? ' ' + lk.txt : '') + '\n[[trade:' + worst.id + ']]\nEeg chart-ka: stop-ka waa la taabtay wax yar kadib markaad gashay. Gelitaanku wuxuu yimid xaqiijin ka hor.\nPlan and risk discipline\n' + (off.length ? off.length + ' ka mid ah ' + st.n + ' ganacsi ayaa plan-kaaga jebiyay, waxayna wadar ahaan keeneen ' + m(offNet) + '.' + (br ? ' Tusaale:' : '') : 'Ganacsi kasta wuxuu raacay plan-kaaga. Taasi waa heerka aad ilaalinayso.') + (br ? '\n[[trade:' + br.id + ']]\nXeerka la jebiyay: ' + vs + '.' : '') + '\nRules for next ' + nx + '\n1. Qaado kaliya setup-yada playbook-kaaga ku jira, stop loss-na dhig ka hor gelitaanka.\n2. Joogso maalinta marka xadka khasaaraha maalinlaha la gaaro.\n3. Ganacsi kasta screenshot ka qaad ka hor iyo kadib.';
+    return 'Summary\n' + st.n + ' trades, net ' + m(st.net) + ', win rate ' + Math.round(st.wr * 100) + '%, profit factor ' + this.pfs(st.pf) + '. Average win ' + m(st.avgW) + ' against average loss ' + m(-st.avgL) + '.\nWhat worked\nYour best trade was ' + best.sym + ' ' + best.side + (best.setup ? ' on the ' + best.setup + ' setup' : '') + ': ' + m(best.pnl) + '. You waited for your level and let the trade reach the target instead of closing early.\n[[trade:' + best.id + ']]\nThis is the trade to copy. Same setup, same patience, same size.\nWhere the money was lost\nThe worst trade was ' + worst.sym + ' ' + worst.side + ', ' + m(worst.pnl) + ((worst.mistakes || []).length ? ', tagged ' + worst.mistakes.join(' and ') : '') + '.' + (lk ? ' ' + lk.txt : '') + '\n[[trade:' + worst.id + ']]\nLook at the chart: the stop was hit soon after entry. The entry came before confirmation.\nPlan and risk discipline\n' + (off.length ? off.length + ' of ' + st.n + ' trades broke your plan and together made ' + m(offNet) + '.' + (br ? ' Example:' : '') : 'Every trade followed your plan. That is the standard to keep.') + (br ? '\n[[trade:' + br.id + ']]\nBroken rule: ' + vs + '.' : '') + '\nRules for next ' + nx + '\n1. Only take setups from your playbook, with a stop loss before entry.\n2. Stop for the day when the daily loss limit is hit.\n3. Screenshot every trade before and after, so the next report can show it.'; }
+  aiCtx() {
+    var self = this, T = this.sorted(this.trades()), p = this.plan(), st = this.stats(T), VM = this.vmap(), today = this.ds(new Date());
+    var rows = T.slice(-400).map(function (t) { var V = VM[t.id] || []; return [t.date, t.time || '', t.sym, t.side || '', t.setup || '', t.emo || '', (Math.round(t.pnl * 100) / 100), t.risk != null ? Math.round(t.risk) : '', (t.mistakes || []).join('/'), V.map(function (v) { return v.t || v.k || v; }).join('/'), String(t.notes || '').replace(/[\n,]/g, ' ').slice(0, 120)].join(','); });
+    var notes = (this.state.notesReal || []).slice(-40).map(function (n) { return (n.date || '') + ': ' + (n.title ? n.title + ' - ' : '') + String(n.text || '').slice(0, 200); });
+    return 'TODAY: ' + today + '\nDATA SOURCE: ' + (this.hasReal() ? 'the trader\'s real journal' + (this.state.acctSel ? ' (includes trades closed on the TradingTest chart, account ' + (this.state.acctSel === 'all' ? 'all accounts' : '#' + this.state.acctSel) + ')' : '') : 'sample trades (the trader has not added real trades yet)') +
+      '\n\nTRADING PLAN (JSON):\n' + JSON.stringify(p) +
+      '\n\nOVERALL STATS: trades ' + T.length + ', net ' + this.money(st.net) + ', win rate ' + Math.round((st.wr || 0) * 100) + '%, profit factor ' + this.pfs(st.pf) + ', avg win ' + this.money(st.avgW) + ', avg loss ' + this.money(-st.avgL) + ', max drawdown ' + this.money(-st.dd) + ', longest losing streak ' + st.ls +
+      '\n\nTRADES (CSV, oldest first' + (T.length > 400 ? ', last 400 of ' + T.length : '') + '):\ndate,time,symbol,side,setup,emotion,pnl_usd,risk_usd,mistakes_tagged,plan_rules_broken,notes\n' + rows.join('\n') +
+      (notes.length ? '\n\nJOURNAL NOTES:\n' + notes.join('\n') : '');
+  }
+  aiSend(txt, base) {
+    var self = this, so = this.state.lang === 'Somali';
+    var local = ''; try { local = this.coach(txt); } catch (e) { local = ''; }
+    var hist = base.concat([{ who: 'u', t: txt }]);
+    var useLocal = function () { self.setState({ chat: hist.concat([{ who: 'a', t: local || (so ? 'Waan ka xumahay, hadda jawaab ma heli karo.' : 'Sorry, I could not answer that right now.') }]), msg: '', tab: 'coach' }); self.typeOut('chN'); };
+    if (!window.claude || !window.claude.use) { useLocal(); return; }
+    clearInterval(this._tchN);
+    this.setState({ chat: hist.concat([{ who: 'a', t: so ? 'Waan akhrinayaa journal-kaaga…' : 'Reading your journal…' }]), chN: 1e9, msg: '', tab: 'coach', aiBusy: true }); this.scrollLog();
+    var sys = 'You are the AI trading coach inside the trader\'s TradingTest trade journal. First understand exactly what the trader is asking, then read the journal data below and answer that question precisely, using only this data. Quote real numbers, dates, pairs and trades from the data; never invent trades. If the data cannot answer it, say so and say what to log. Be direct and practical like a professional coach: give the answer first, then the evidence, then 1-3 concrete actions tied to the trading plan. Keep it short enough to read on a phone. Plain text only: no markdown symbols like ** or #; use short lines and "- " for lists.\n' +
+      'LANGUAGE: reply in ' + (so ? 'Somali (Af-Soomaali), unless the trader writes in English, then reply in English' : 'the language the trader writes in (Somali or English)') + '.\n' +
+      'A local calculator already computed this draft answer from the same data; its numbers are exact, use them, but fix its understanding if it misread the question:\n<<<\n' + local + '\n>>>\n\nJOURNAL DATA:\n' + this.aiCtx();
+    var msgs = [{ role: 'user', content: sys + '\n\nReady?' }, { role: 'assistant', content: so ? 'Haa, waan diyaarahay.' : 'Ready.' }];
+    hist.slice(1).slice(-12).forEach(function (m) { msgs.push({ role: m.who === 'u' ? 'user' : 'assistant', content: String(m.t) }); });
+    if (msgs[msgs.length - 1].role !== 'user') msgs.push({ role: 'user', content: txt });
+    var put = function (t) { var c = (self.state.chat || hist).slice(0, hist.length); self.setState({ chat: c.concat([{ who: 'a', t: t }]), chN: 1e9 }); self.scrollLog(); };
+    window.claude.use('sample').then(function (sample) {
+      if (!sample) { self.setState({ aiBusy: false }); useLocal(); return; }
+      return sample(msgs, { cache: false, modelTier: 'default', onText: function (o) { if (o && o.text) put(o.text); } }).then(function (r) { put(String((r && r.text) || local)); self.setState({ aiBusy: false }); });
+    }).catch(function (e) { self.setState({ aiBusy: false }); put(local || (so ? 'AI-ga hadda lama heli karo.' : 'The AI is not available right now.')); });
+  }
+  scrollLog() {
+    var go = function () { var seen = [], walk = function (root, d) { if (!root || d > 6) return; try { root.querySelectorAll('[data-tjlog]').forEach(function (el) { seen.push(el); }); root.querySelectorAll('*').forEach(function (el) { if (el.shadowRoot) walk(el.shadowRoot, d + 1); }); } catch (e) {} };
+      walk(document, 0); seen.forEach(function (el) { el.scrollTop = el.scrollHeight; }); };
+    if (window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(go); }); else setTimeout(go, 30);
+  }
+  typeOut(key) {
+    var self = this, o = {}, reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    clearInterval(this['_t' + key]);
+    o[key] = reduce ? 1e9 : 0; this.setState(o); if (key === 'chN') this.scrollLog();
+    if (reduce) return;
+    this['_t' + key] = setInterval(function () {
+      var n = (self.state[key] || 0) + 9, tot = self['_tot_' + key] || 0, p = {};
+      if (n >= tot) { clearInterval(self['_t' + key]); p[key] = 1e9; } else p[key] = n;
+      self.setState(p); if (key === 'chN') self.scrollLog();
+    }, 30);
+  }
+  clipText(arr, n) { var out = [], left = (n == null ? Infinity : n); for (var i = 0; i < arr.length && left > 0; i++) { out.push(arr[i].slice(0, left)); left -= arr[i].length; } return out; }
+  ask(text) {
+    var self = this, raw = String(text || ''), q = ' ' + raw.toLowerCase().replace(/[?!.,;:()"\-–—]/g, ' ').replace(/\s+/g, ' ') + ' ', has = function (re) { return re.test(q); };
+    var soW = /( maxaa| maxay| imisa| intee| ugu | ganacsi| khasaar| faa'iido| maanta| shalay| usbuuc| toddobaad| bishan| bishii| sanad| sidee| kee | ma | waa | iga | ii | xeer| khalad| dareen| lacag| guul| jooji| raacay| jebi| tus | sheeg| iibs| iib )/.test(q);
+    var so = this.state.lang === 'Somali' ? (soW || !/[a-z]{3,}/.test(q) || true) && !( !soW && /( what| how| which| show| my | did | is | are | when )/.test(q)) : soW;
+    var T = this.sorted(this.trades()), VM = this.vmap(), p = this.plan(), m = function (v) { return self.money(v); }, today = this.ds(new Date()), MONn = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'], DOWn = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+    var DOWso = { axad: 0, isniin: 1, talaado: 2, arbaco: 3, khamiis: 4, jimce: 5, sabti: 6, sunday: 0, monday: 1, tuesday: 2, wednesday: 3, thursday: 4, friday: 5, saturday: 6 };
+    if (/^ *(hi|hello|hey|salaan|asc|assalaamu|nabad|haye) *$/.test(q)) return so ? 'Salaan! I weydii wax kasta oo journal-kaaga ku saabsan, tusaale: "Imisa ganacsi ayaan sameeyay usbuucan?", "Sidee buu ahaa EURUSD bishan?", "Saacadda ugu xun?", "Plan-ka ma raacay?", "Khaladaadkayga gold".' : 'Hi! Ask me anything about your journal, for example: "How many trades this week?", "How did EURUSD do this month?", "Worst hour?", "Did I follow my plan?", "My mistakes on gold".';
+    if (!T.length) return so ? 'Journal-kaagu wali ma laha ganacsi. Ku dar trade-yo, kadib i weydii.' : 'Your journal has no trades yet. Add trades, then ask me.';
+    // ---- filters
+    var F = [], L = T.slice(), lab = [];
+    var syms = {}; T.forEach(function (t) { syms[t.sym] = 1; });
+    var alias = { gold: 'XAUUSD', dahab: 'XAUUSD', xau: 'XAUUSD', btc: 'BTCUSD', bitcoin: 'BTCUSD', eth: 'ETHUSD', ethereum: 'ETHUSD', eu: 'EURUSD', euro: 'EURUSD', gu: 'GBPUSD', cable: 'GBPUSD', pound: 'GBPUSD', uj: 'USDJPY', yen: 'USDJPY' };
+    var symHit = Object.keys(syms).filter(function (s) { return q.indexOf(s.toLowerCase()) >= 0; }); Object.keys(alias).forEach(function (a) { if (new RegExp(' ' + a + ' ').test(q) && symHit.indexOf(alias[a]) < 0) symHit.push(alias[a]); });
+    if (symHit.length) { L = L.filter(function (t) { return symHit.indexOf(t.sym) >= 0; }); lab.push(symHit.join(', ')); }
+    var setups = {}; T.forEach(function (t) { if (t.setup) setups[t.setup.toLowerCase()] = t.setup; }); var suHit = Object.keys(setups).filter(function (s) { return q.indexOf(s) >= 0 || (s.split(' ')[0].length > 4 && q.indexOf(' ' + s.split(' ')[0]) >= 0); });
+    if (suHit.length) { L = L.filter(function (t) { return t.setup && suHit.indexOf(t.setup.toLowerCase()) >= 0; }); lab.push(suHit.map(function (s) { return setups[s]; }).join(', ')); }
+    if (has(/ (long|buy|iibso|iibsasho) /)) { L = L.filter(function (t) { return t.side === 'Long'; }); lab.push('Long'); } else if (has(/ (short|sell|iibi|iibin) /)) { L = L.filter(function (t) { return t.side === 'Short'; }); lab.push('Short'); }
+    var sesHit = has(/ london /) ? 'London' : has(/ (new york| ny )/) ? 'New York' : has(/ asia /) ? 'Asia' : ''; if (sesHit) { L = L.filter(function (t) { return self.session(t) === sesHit; }); lab.push(sesHit + ' session'); }
+    var emos = ['calm', 'confident', 'fearful', 'greedy', 'angry', 'bored', 'tired'], emHit = emos.filter(function (e) { return q.indexOf(e) >= 0; }); if (emHit.length) { L = L.filter(function (t) { return emHit.indexOf(String(t.emo || '').toLowerCase()) >= 0; }); lab.push(emHit.join(', ')); }
+    var onlyW = !has(/ win ?rate /) && has(/ (wins|winners|guulaha|guulaystay|faa'iidooyin|profitable) /), onlyL = has(/ (loss(es)?|losing|losers|khasaarooyin|khasaaray|lumiyay) /) && !has(/ (why|maxaan|maxaa) /);
+    // period
+    var R = null, plab = '';
+    var setR = function (per, anchor, l) { R = self.range(per, anchor); plab = l; };
+    var shift = function (n) { var d = new Date(); d.setDate(d.getDate() + n); return self.ds(d); };
+    if (has(/ (maanta|today)\S* /)) setR('day', today, so ? 'maanta' : 'today');
+    else if (has(/ (shalay|yesterday)\S* /)) setR('day', shift(-1), so ? 'shalay' : 'yesterday');
+    else if (has(/ (usbuucii hore|toddobaadkii hore|last week|previous week)\S* /)) setR('week', shift(-7), so ? 'usbuucii hore' : 'last week');
+    else if (has(/ (usbuuc|toddobaad|this week|week)\S* /)) setR('week', today, so ? 'usbuucan' : 'this week');
+    else if (has(/ (bishii hore|last month|previous month)\S* /)) { var d1 = new Date(); d1.setDate(1); d1.setMonth(d1.getMonth() - 1); setR('month', this.ds(d1), so ? 'bishii hore' : 'last month'); }
+    else if (has(/ (bishan|bishaan|this month|month)\S* /)) setR('month', today, so ? 'bishan' : 'this month');
+    else if (has(/ (sanad|this year|year)\S* /)) setR('year', today, so ? 'sanadkan' : 'this year');
+    var dm = q.match(/ (\d{1,2}) ?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* /) || q.match(/ (\d{4})-(\d{2})-(\d{2}) /);
+    if (dm) { var ds2 = dm.length === 4 ? dm[1] + '-' + dm[2] + '-' + dm[3] : new Date().getFullYear() + '-' + this.pad(MONn.indexOf(dm[2]) + 1) + '-' + this.pad(+dm[1]); setR('day', ds2, this.fmtD(ds2)); }
+    if (R) L = this.inR(L, R);
+    var dwHit = Object.keys(DOWso).filter(function (k) { return new RegExp(' ' + k + ' ').test(q); })[0]; if (dwHit != null && !dm) { var di = DOWso[dwHit]; L = L.filter(function (t) { return self.pd(t.date).getDay() === di; }); lab.push((so ? 'maalinta ' : '') + dwHit); }
+    var hm = q.match(/ (\d{1,2}):00 /); if (hm) { L = L.filter(function (t) { return t.time && +t.time.slice(0, 2) === +hm[1]; }); lab.push(hm[1] + ':00'); }
+    if (onlyW) { L = L.filter(function (t) { return t.pnl > 0; }); lab.push(so ? 'guulaha' : 'wins'); } else if (onlyL) { L = L.filter(function (t) { return t.pnl < 0; }); lab.push(so ? 'khasaarooyinka' : 'losses'); }
+    if (plab) lab.unshift(plab);
+    var scope = lab.length ? lab.join(' · ') : (so ? 'dhammaan ganacsiyada' : 'all trades');
+    var S = this.stats(L), row = function (t) { var r = self.riskOf(t), v = VM[t.id] || []; return '• ' + self.fmtD(t.date) + ' ' + (t.time || '') + ' · ' + t.sym + ' ' + t.side + ' · ' + m(t.pnl) + (r ? ' (' + (t.pnl / r).toFixed(1) + 'R)' : '') + (t.setup ? ' · ' + t.setup : '') + (v.length ? ' · ' + (so ? 'jebiyay: ' : 'broke: ') + v.map(function (x) { return x.k; }).join(', ') : ''); };
+    var head = (so ? 'Su\'aashaada waxaan u fahmay: ' : 'I understood your question as: ') + scope + '.\n';
+    var sumLine = function () { return so ? S.n + ' ganacsi, net ' + m(S.net) + ', guul ' + Math.round(S.wr * 100) + '% (' + S.w + ' guul / ' + S.l + ' khasaare), profit factor ' + self.pfs(S.pf) + '.' : S.n + ' trades, net ' + m(S.net) + ', win rate ' + Math.round(S.wr * 100) + '% (' + S.w + ' wins / ' + S.l + ' losses), profit factor ' + self.pfs(S.pf) + '.'; };
+    if (!L.length) return head + (so ? 'Journal-kaaga kuma jiro ganacsi u dhigma. Isku day muddo kale ama pair kale.' : 'There are no trades in your journal that match. Try another period or pair.');
+    var srt = function (a, b) { return b.net - a.net; }, gb = function (fn) { return self.group(L, fn).sort(srt); }, fg = function (x) { return x.k + ' ' + m(x.net) + ' (' + x.n + (so ? ' ganacsi, guul ' : ' trades, ') + Math.round(x.w / x.n * 100) + '%' + (so ? '' : ' wins') + ')'; };
+    var dim = has(/ (pair|symbol|instrument|suuq)\S* /) ? ['pair', function (t) { return t.sym; }] : has(/ (setup|strategy|qaab)\S* /) ? ['setup', function (t) { return t.setup || 'No setup'; }] : has(/ (saacad|hour|time|waqti)\S* /) ? ['hour', function (t) { return t.time ? t.time.slice(0, 2) + ':00' : null; }] : has(/ (maalin|day|weekday)\S* /) && !R ? ['day', function (t) { return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][self.pd(t.date).getDay()]; }] : has(/ (session|fadhi)\S* /) ? ['session', function (t) { return self.session(t); }] : has(/ (dareen|emotion|feeling|maskax)\S* /) ? ['emotion', function (t) { return t.emo || null; }] : has(/ (side|dhinac|long or short|long vs short) /) ? ['side', function (t) { return t.side; }] : null;
+    var best = has(/ (ugu fiican|ugu wanaagsan|best|top|most profitable|ugu badan faa)\S* /), worst = has(/ (ugu xun|worst|biggest loss|ugu badan khasaar|weakest|jooji|drop|avoid|ka fogaad)\S* /);
+    // intents
+    if (has(/ (khalad|mistake|error)\S* /)) { var mi = this.group(L.filter(function (t) { return (t.mistakes || []).length; }), function (t) { return t.mistakes; }).sort(function (a, b) { return a.net - b.net; });
+      return head + (mi.length ? (so ? 'Khaladaadka (laga bilaabo kan ugu qaalisan):\n' : 'Mistakes (costliest first):\n') + mi.map(function (x) { return '• ' + x.k + ': ' + x.n + '× · ' + m(x.net); }).join('\n') + '\n' + (so ? 'Talo: ' + mi[0].k + ' ayaa kaaga qaalisan. Ku dar xeer: marka uu dhaco, maalinta jooji.' : 'Tip: ' + mi[0].k + ' costs you the most. Rule: when it happens, stop for the day.') : (so ? 'Ganacsiyadan khalad laguma calaamadin.' : 'No mistakes are tagged on these trades.')); }
+    var askPlan = has(/ (plan|qorshe|xeer|rule|checklist|edge|routine)\S* /) && !has(/ (raac|jebi|follow|broke|broken|break|disciplin|anshax|compliance|ma raacay|did i)\S* /);
+    if (askPlan) { var P = this.plan(), oneR2 = P.balance * P.riskPct / 100, sec = function (h, arr) { return arr && arr.length ? h + '\n' + arr.map(function (x, i) { return '  ' + (i + 1) + '. ' + x; }).join('\n') : ''; };
+      var wantEntry = has(/ (entry|gelitaan|gal |enter|checklist)\S* /), wantExit = has(/ (exit|bixitaan|ka bax|take profit|stop loss)\S* /), wantRisk = has(/ (risk|khatar|limit|xad)\S* /), wantMis = has(/ (khalad|mistake)\S* /), wantRou = has(/ (routine|jadwal|nidaam|session)\S* /), anyPart = wantEntry || wantExit || wantRisk || wantMis || wantRou;
+      var riskL = so ? ['Risk ganacsi kasta: ' + P.riskPct + '% = $' + Math.round(oneR2) + ' (1R)', 'Khasaaraha ugu badan maalintii: $' + P.dailyLoss + ', kadib jooji maalinta', 'Khasaaraha ugu badan usbuucii: $' + P.weeklyLoss, 'Ugu badnaan ' + P.maxTrades + ' ganacsi maalintii', 'Jooji kadib ' + P.maxLossStreak + ' khasaare oo isku xiga', 'R:R ugu yaraan 1:' + P.minRR, 'Saacadaha: ' + P.from + '–' + P.to, 'Stop loss: ' + (P.requireStop ? 'mar walba waa qasab' : 'ikhtiyaari'), P.pairs ? 'Pair-yada la oggol yahay: ' + P.pairs : 'Pair kasta waa la oggol yahay']
+        : ['Risk per trade: ' + P.riskPct + '% = $' + Math.round(oneR2) + ' (1R)', 'Daily max loss: $' + P.dailyLoss + ', then stop for the day', 'Weekly max loss: $' + P.weeklyLoss, 'Max ' + P.maxTrades + ' trades per day', 'Stop after ' + P.maxLossStreak + ' losses in a row', 'Minimum R:R 1:' + P.minRR, 'Hours: ' + P.from + '–' + P.to, 'Stop loss: ' + (P.requireStop ? 'always required' : 'optional'), P.pairs ? 'Allowed pairs: ' + P.pairs : 'Any pair allowed'];
+      var mis2 = (P.mistakes || []).map(function (x) { return x[0] + (x[1] ? ' → ' + (so ? 'beddelkeeda: ' : 'instead: ') + x[1] : ''); });
+      var rou = so ? [['Ka hor session-ka', P.before], ['Inta session-ku socdo', P.during], ['Kadib session-ka', P.after]] : [['Before the session', P.before], ['During the session', P.during], ['After the session', P.after]];
+      var out = [];
+      if (!anyPart) out.push((so ? 'Waa kan trading plan-kaaga: ' : 'Here is your trading plan: ') + P.name + ' (v' + P.version + ')' + (P.trader ? ' · ' + P.trader : ''), (P.style ? P.style : '') + (P.markets ? ' · ' + P.markets : '') + (P.timeframes ? ' · ' + P.timeframes : '') + (P.goal ? ' · ' + (so ? 'Hadafka: ' : 'Goal: ') + P.goal : ''), '', (so ? 'EDGE-KAYGA: ' : 'MY EDGE: ') + P.edge, '');
+      if (!anyPart || wantEntry) out.push(sec(so ? 'XEERARKA GELITAANKA (dhammaan waa inay run noqdaan):' : 'ENTRY RULES (all must be true):', P.checklist), '');
+      if (!anyPart || wantExit) out.push(sec(so ? 'XEERARKA BIXITAANKA:' : 'EXIT RULES:', P.exitRules), '');
+      if (!anyPart || wantRisk) out.push(sec('RISK MANAGEMENT:', riskL), '');
+      if (!anyPart || wantMis) out.push(sec(so ? 'KHALADAADKA AAN JOOJINAYO:' : 'MISTAKES I STOP:', mis2), '');
+      if (!anyPart || wantRou) rou.forEach(function (r) { out.push(sec(r[0].toUpperCase() + ':', r[1])); }), out.push('');
+      if (!anyPart) out.push((so ? 'BALLANQAADKA: ' : 'COMMITMENT: ') + P.commitment, '', so ? 'Plan-ka waxaad ka beddeli kartaa Plan & risk → Edit plan. Si aad u ogaato inaad raacday, i weydii: "Plan-ka ma raacay?"' : 'Edit it in Plan & risk → Edit plan. To check if you followed it, ask: "Did I follow my plan?"');
+      return out.filter(function (x, i, a) { return !(x === '' && a[i - 1] === ''); }).join('\n').trim(); }
+    if (has(/ (plan|xeer|rule|raac|jebi|disciplin|anshax|checklist)\S* /)) { var off = L.filter(function (t) { return (VM[t.id] || []).length; }), offN = off.reduce(function (a, t) { return a + t.pnl; }, 0), rb = {}; off.forEach(function (t) { VM[t.id].forEach(function (v) { rb[v.k] = (rb[v.k] || 0) + 1; }); }); var rl = Object.keys(rb).sort(function (a, b) { return rb[b] - rb[a]; });
+      return head + (so ? 'Plan-ka waxaad raacday ' + (L.length - off.length) + ' ka mid ah ' + L.length + ' ganacsi (' + Math.round((L.length - off.length) / L.length * 100) + '%). Kuwa raacay: ' + m(S.net - offN) + ' · kuwa jebiyay: ' + m(offN) + '.' : 'You followed the plan on ' + (L.length - off.length) + ' of ' + L.length + ' trades (' + Math.round((L.length - off.length) / L.length * 100) + '%). On-plan: ' + m(S.net - offN) + ' · off-plan: ' + m(offN) + '.') + (rl.length ? '\n' + (so ? 'Xeerarka la jebiyay: ' : 'Rules broken: ') + rl.map(function (k) { return k + ' ' + rb[k] + '×'; }).join(', ') + '.\n' + off.slice(-4).reverse().map(row).join('\n') : '\n' + (so ? 'Xeer la jebiyay ma jiro.' : 'No rule broken.')); }
+    if (has(/ (risk|khatar|r:r|rr|reward)\S* /)) { var rs = L.map(function (t) { return self.riskOf(t); }).filter(function (v) { return v != null; }), oneR = p.balance * p.riskPct / 100, Rm = L.map(function (t) { var r = self.riskOf(t); return r ? t.pnl / r : null; }).filter(function (v) { return v != null; }), big = L.filter(function (t) { var r = self.riskOf(t); return r && oneR && r > oneR * 1.001; });
+      return head + (so ? 'Xadka plan-ka: 1R = $' + Math.round(oneR) + ' (' + p.riskPct + '%). Celceliska risk-ga: $' + Math.round(rs.reduce(function (a, b) { return a + b; }, 0) / (rs.length || 1)) + ', ugu badan: $' + Math.round(Math.max.apply(null, rs.concat([0]))) + '. Celceliska natiijada: ' + (Rm.reduce(function (a, b) { return a + b; }, 0) / (Rm.length || 1)).toFixed(2) + 'R. ' + big.length + ' ganacsi ayaa ka badnaa 1R.' : 'Plan limit: 1R = $' + Math.round(oneR) + ' (' + p.riskPct + '%). Average risk $' + Math.round(rs.reduce(function (a, b) { return a + b; }, 0) / (rs.length || 1)) + ', largest $' + Math.round(Math.max.apply(null, rs.concat([0]))) + '. Average result ' + (Rm.reduce(function (a, b) { return a + b; }, 0) / (Rm.length || 1)).toFixed(2) + 'R. ' + big.length + ' trades risked more than 1R.') + (big.length ? '\n' + big.slice(-4).reverse().map(row).join('\n') : ''); }
+    if (has(/ (drawdown|streak|isku xig|taxane)\S* /)) return head + (so ? 'Drawdown-ka ugu weyn: ' + m(-S.dd) + '. Khasaare isku xigay ugu dheer: ' + S.ls + '.' : 'Max drawdown ' + m(-S.dd) + '. Longest losing streak ' + S.ls + '.');
+    if (dim && (best || worst || has(/ (kee|kuma|which|what)\S* /))) { var g = gb(dim[1]); if (!g.length) return head + (so ? 'Xog kuma filna.' : 'Not enough data.');
+      var top = g[0], bot = g[g.length - 1], nm = { pair: 'Pair', setup: 'Setup', hour: so ? 'Saacadda' : 'Hour', day: so ? 'Maalinta' : 'Day', session: 'Session', emotion: so ? 'Dareenka' : 'Emotion', side: so ? 'Dhinaca' : 'Side' }[dim[0]];
+      return head + (worst && !best ? nm + (so ? ' ugu xun: ' : ' worst: ') + fg(bot) : nm + (so ? ' ugu fiican: ' : ' best: ') + fg(top) + (worst ? '\n' + nm + (so ? ' ugu xun: ' : ' worst: ') + fg(bot) : '')) + '\n' + (so ? 'Dhammaan:\n' : 'All:\n') + (worst && !best ? g.slice().reverse() : g).slice(0, 8).map(function (x) { return '• ' + fg(x); }).join('\n'); }
+    if (best || worst) { var bs = L.slice().sort(function (a, b) { return b.pnl - a.pnl; }), neg = bs.filter(function (t) { return t.pnl < 0; }), pos = bs.filter(function (t) { return t.pnl > 0; }), list = worst && !best ? (neg.length ? neg : bs).slice(-3).reverse() : (pos.length ? pos : bs).slice(0, 3);
+      return head + (worst && !best ? (so ? 'Ganacsiyada ugu xun:\n' : 'Worst trades:\n') : (so ? 'Ganacsiyada ugu fiican:\n' : 'Best trades:\n')) + list.map(row).join('\n'); }
+    if (has(/ (imisa|how many|count|tiro)\S* /)) return head + (so ? 'Waxaa jira ' + S.n + ' ganacsi: ' + S.w + ' guul, ' + S.l + ' khasaare.' : 'There are ' + S.n + ' trades: ' + S.w + ' wins, ' + S.l + ' losses.') + (S.n <= 8 ? '\n' + L.slice().reverse().map(row).join('\n') : '');
+    if (has(/ (win ?rate|boqolkiiba|percentage|guul)\S* /)) return head + (so ? 'Win rate-kaagu waa ' + Math.round(S.wr * 100) + '%: ' + S.w + ' guul iyo ' + S.l + ' khasaare ' + S.n + ' ganacsi.' : 'Your win rate is ' + Math.round(S.wr * 100) + '%: ' + S.w + ' wins and ' + S.l + ' losses over ' + S.n + ' trades.');
+    if (has(/ (tus|show|list|liis|ganacsiyada|trades) /)) return head + sumLine() + '\n' + L.slice(-8).reverse().map(row).join('\n') + (L.length > 8 ? '\n' + (so ? '…iyo ' + (L.length - 8) + ' kale.' : '…and ' + (L.length - 8) + ' more.') : '');
+    if (lab.length || has(/ (lacag|profit|faa'iido|net|p&l|pnl|intee|how much|sidee|how did|natiijo|result|samee|went) /)) {
+      var bp = gb(function (t) { return t.sym; }), bsu = gb(function (t) { return t.setup || 'No setup'; });
+      return head + sumLine() + (so ? ' Celceliska guusha ' + m(S.avgW) + ', celceliska khasaaraha ' + m(-S.avgL) + '.' : ' Average win ' + m(S.avgW) + ', average loss ' + m(-S.avgL) + '.') + (bp.length > 1 ? '\n' + (so ? 'Pair-ka ugu fiican: ' : 'Best pair: ') + fg(bp[0]) + (so ? ' · ugu xun: ' : ' · worst: ') + fg(bp[bp.length - 1]) : '') + (bsu.length > 1 ? '\n' + (so ? 'Setup-ka ugu fiican: ' : 'Best setup: ') + fg(bsu[0]) : '') + (S.n <= 6 ? '\n' + L.slice().reverse().map(row).join('\n') : ''); }
+    return null;
+  }
+  coach(text) { var ans0 = this.ask(text); if (ans0) return ans0; var self = this, so = this.state.lang === 'Somali', T = this.trades(), VM = this.vmap(), st = this.stats(T), q = String(text || '').toLowerCase(), m = function (v) { return self.money(v); }, today = this.ds(new Date());
+    var srt = function (a, b) { return a.net - b.net; }, pairs = this.group(T, function (t) { return t.sym; }).sort(srt), setups = this.group(T, function (t) { return t.setup; }).sort(srt), mon = this.inR(T, this.range('month', today)), lk = this.leak(mon.length ? mon : T);
+    var off = T.filter(function (t) { return (VM[t.id] || []).length; }), offN = off.reduce(function (a, t) { return a + t.pnl; }, 0);
+    if (/leak|lumi|why|maxaa/.test(q) && lk) return (so ? 'Bishan waxa ugu badan ee lacagta kaa lumiya waa "' + lk.title + '". ' + lk.txt + ' Xeer cusub: marka tani dhacdo, ha gelin ganacsi kale 15 daqiiqo. Guud ahaan: ' + st.n + ' ganacsi, guul ' + Math.round(st.wr * 100) + '%, profit factor ' + this.pfs(st.pf) + '.' : 'Your biggest leak this month is "' + lk.title + '". ' + lk.txt + ' New rule: when it happens, no new trade for 15 minutes. Overall: ' + st.n + ' trades, ' + Math.round(st.wr * 100) + '% wins, profit factor ' + this.pfs(st.pf) + '.');
+    if (/pair|kee|drop|jooji/.test(q) && pairs.length) { var w = pairs[0], b = pairs[pairs.length - 1]; return so ? 'Pair-ka ugu xun waa ' + w.k + ': ' + m(w.net) + ' ' + w.n + ' ganacsi (guul ' + Math.round(w.w / w.n * 100) + '%). Ka ugu fiican waa ' + b.k + ' (' + m(b.net) + '). Talo: ' + w.k + ' size-ka yaree ama jooji ilaa aad hal setup oo cad u hesho.' : 'Your weakest pair is ' + w.k + ': ' + m(w.net) + ' over ' + w.n + ' trades (' + Math.round(w.w / w.n * 100) + '% wins). Best is ' + b.k + ' (' + m(b.net) + '). Cut size on ' + w.k + ' or pause it until you have one clear setup for it.'; }
+    if (/setup|edge|entry/.test(q) && setups.length) { var bs = setups[setups.length - 1], ws = setups[0]; return so ? 'Setup-kaaga ugu fiican waa ' + bs.k + ' (' + m(bs.net) + ', guul ' + Math.round(bs.w / bs.n * 100) + '%). Ka ugu xun waa ' + ws.k + ' (' + m(ws.net) + '). Badso ' + bs.k + ', yaree ' + ws.k + '.' : 'Your best setup is ' + bs.k + ' (' + m(bs.net) + ', ' + Math.round(bs.w / bs.n * 100) + '% wins). Worst is ' + ws.k + ' (' + m(ws.net) + '). Trade more ' + bs.k + ', less ' + ws.k + '.'; }
+    if (/plan|rule|xeer|disciplin|anshax/.test(q)) return so ? off.length + ' ganacsi ayaad ku jabisay plan-kaaga, waxayna keeneen ' + m(offN) + '. Ganacsiyada plan-ka raacay waxay keeneen ' + m(st.net - offN) + '. Lacagtu waxay ku jirtaa raacitaanka plan-ka.' : 'You broke your plan on ' + off.length + ' trades for ' + m(offN) + '. On-plan trades made ' + m(st.net - offN) + '. Your edge is in following the plan.';
+    if (/week|usbuuc|toddobaad|today|maanta|month|bil/.test(q)) { var per = /today|maanta/.test(q) ? 'day' : /month|bil/.test(q) ? 'month' : 'week', L = this.inR(T, this.range(per, today)), ps = this.stats(L), nm = so ? { day: 'Maanta', week: 'Usbuucan', month: 'Bishan' }[per] : { day: 'Today', week: 'This week', month: 'This month' }[per];
+      return so ? nm + ': ' + ps.n + ' ganacsi, ' + m(ps.net) + ', guul ' + Math.round(ps.wr * 100) + '%, profit factor ' + this.pfs(ps.pf) + '.' + (ps.net < 0 ? ' Joogso oo dib u eeg ganacsiyada khasaaray ka hor intaadan mid kale gelin.' : ' Si fiican ayaad u socotaa, risk-ga ha beddelin.') : nm + ': ' + ps.n + ' trades, ' + m(ps.net) + ', ' + Math.round(ps.wr * 100) + '% wins, profit factor ' + this.pfs(ps.pf) + '.' + (ps.net < 0 ? ' Stop and review the losers before the next trade.' : ' Good work, keep risk steady.'); }
+    if (lk) return so ? 'Bishan waxa ugu badan ee lacagta kaa lumiya waa "' + lk.title + '". ' + lk.txt + ' Xeer cusub: marka tani dhacdo, ha gelin ganacsi kale 15 daqiiqo. Guud ahaan: ' + st.n + ' ganacsi, guul ' + Math.round(st.wr * 100) + '%, profit factor ' + this.pfs(st.pf) + '.' : 'Your biggest leak this month is "' + lk.title + '". ' + lk.txt + ' New rule: when it happens, no new trade for 15 minutes. Overall: ' + st.n + ' trades, ' + Math.round(st.wr * 100) + '% wins, profit factor ' + this.pfs(st.pf) + '.';
+    return so ? 'Wali xog ku filan ma jirto. Ku dar ganacsiyo, waan kuu falanqeyn doonaa.' : 'Not enough data yet. Add trades and I will analyse them.'; }
+  renderVals() {
+    if (this._lt !== undefined && this._lt !== this.state.tab && (this.state.repKey || this.state.anOn)) { clearInterval(this._typeT); clearInterval(this._tanN); this.state = Object.assign({}, this.state, { repKey: '', repN: 0, busy: false, anOn: false, anN: 0 }); }
+    this._lt = this.state.tab;
+    var self = this, st = this.state, T = this.trades(), VM = this.vmap(), vio = function (t) { return VM[t.id] || []; }, p = this.plan(), today = this.ds(new Date()), m = function (v) { return self.money(v); };
+    var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], so = st.lang === 'Somali';
+    var D = this.inR(T, [today, today]), W = this.inR(T, this.range('week', today)), dn = D.reduce(function (a, x) { return a + x.pnl; }, 0), wn = W.reduce(function (a, x) { return a + x.pnl; }, 0), dv = D.reduce(function (a, x) { return a + vio(x).length; }, 0), bad = [], warn = [];
+    if (p.dailyLoss && dn <= -p.dailyLoss) bad.push('Daily loss limit broken: ' + m(dn) + ' (limit −$' + p.dailyLoss + '). Stop trading today.'); else if (p.dailyLoss && dn <= -.75 * p.dailyLoss) warn.push('Close to daily loss limit: ' + m(dn) + ' of −$' + p.dailyLoss + '.');
+    if (p.weeklyLoss && wn <= -p.weeklyLoss) bad.push('Weekly loss limit broken: ' + m(wn) + ' (limit −$' + p.weeklyLoss + '). Stop until next week.'); else if (p.weeklyLoss && wn <= -.75 * p.weeklyLoss) warn.push('Close to weekly loss limit: ' + m(wn) + ' of −$' + p.weeklyLoss + '.');
+    if (p.maxTrades && D.length > p.maxTrades) bad.push('Too many trades today: ' + D.length + ' (max ' + p.maxTrades + ').'); else if (p.maxTrades && D.length === p.maxTrades) warn.push('Max trades reached today (' + D.length + '/' + p.maxTrades + '). No more trades.');
+    if (dv) bad.push(dv + ' plan rule' + (dv > 1 ? 's' : '') + ' broken in today’s trades.');
+    var al = bad.length ? { c: '#ff9db0', bg: '#ff4d6d1a', bd: '#ff4d6d77', title: 'You broke your plan', text: '' } : warn.length ? { c: '#ffd27a', bg: '#ffb02012', bd: '#ffb02055', title: 'Careful', text: '' } : { c: '#7ff0bd', bg: '#22d38a12', bd: '#22d38a40', title: 'On plan today.', text: (p.dailyLoss ? '$' + (p.dailyLoss + Math.min(0, dn)).toLocaleString('en-US', { minimumFractionDigits: 2 }) + ' of daily loss room left' : '') + (p.maxTrades ? ' · ' + Math.max(0, p.maxTrades - D.length) + ' trades left' : '') };
+    al.items = bad.concat(warn).map(function (x) { return { t: x }; });
+    var tdn = this.stats(D).net, M = this.inR(T, this.range('month', today)), ms = this.stats(M), lk = this.leak(M);
+    var hero = { today: m(tdn), col: this.cc(tdn), tiles: [['This week', 'week'], ['This month', 'month'], ['This year', 'year']].map(function (x) { var v = self.stats(self.inR(T, self.range(x[1], today))).net; return { k: x[0], v: m(v), c: self.cc(v) }; }),
+      leak: lk ? lk.title : 'No losses yet', leakTxt: lk ? lk.txt : 'Nothing is leaking this month.', kp: [{ k: 'Win rate', v: ms.n ? Math.round(ms.wr * 100) + '%' : '—' }, { k: 'Profit factor', v: ms.n ? this.pfs(ms.pf) : '—' }, { k: 'Trades', v: String(ms.n) }] };
+    var c0 = 0, pts = [0].concat(this.sorted(T).map(function (t) { return c0 += t.pnl; })), mn = Math.min.apply(null, pts), mx = Math.max.apply(null, pts), sp = (mx - mn) || 1, X = function (i) { return i / (pts.length - 1 || 1) * 598 + 1; }, Yq = function (v) { return 196 - (v - mn) / sp * 176; };
+    var line = pts.map(function (v, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Yq(v).toFixed(1); }).join(''), up = pts[pts.length - 1] >= 0;
+    var eq = { line: line, area: line + 'L' + X(pts.length - 1).toFixed(1) + ',210L1,210Z', y0: Yq(0).toFixed(1), c1: up ? '#14e0b4' : '#ff4d6d', c2: up ? '#38bdf8' : '#ff8a5c' };
+    var TABS = [['reports', 'Reports', 'M4 20V10M10 20V4M16 20v-7M22 20H2'], ['analysis', 'Analysis', 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.5-4.5'], ['trades', 'Journal', 'M4 6h16M4 12h16M4 18h10'], ['plan', 'Plan & risk', 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4'], ['coach', 'AI coach', 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z']];
+    var per = st.period, R = this.range(per, st.anchor), L = this.inR(T, R), rs = this.stats(L), S1 = this.pd(R[0]), E1 = this.pd(R[1]);
+    var perLabel = per === 'day' ? DOW[S1.getDay()] + ' ' + S1.getDate() + ' ' + MON[S1.getMonth()] + ' ' + S1.getFullYear() : per === 'week' ? S1.getDate() + ' ' + MON[S1.getMonth()] + ' – ' + E1.getDate() + ' ' + MON[E1.getMonth()] : per === 'month' ? MON[S1.getMonth()] + ' ' + S1.getFullYear() : String(S1.getFullYear());
+    var unit = { day: 'Daily', week: 'Weekly', month: 'Monthly', year: 'Yearly' }[per], rk = per + R[0], offL = L.filter(function (t) { return vio(t).length; });
+    var sub, tt; if (per === 'day') { tt = 'Each trade'; sub = this.sorted(L).map(function (t) { return { k: (t.time || '') + ' ' + t.sym, net: t.pnl, n: 1, w: t.pnl > 0 ? 1 : 0 }; }); }
+    else if (per === 'year') { tt = 'By month'; sub = MON.map(function (mo, i) { var x = L.filter(function (t) { return +t.date.slice(5, 7) === i + 1; }); return { k: mo, net: x.reduce(function (a, t) { return a + t.pnl; }, 0), n: x.length, w: 0 }; }).filter(function (r) { return r.n; }); }
+    else { tt = 'By day'; sub = []; for (var d = this.pd(R[0]); this.ds(d) <= R[1]; d.setDate(d.getDate() + 1)) { var dd = this.ds(d), x = L.filter(function (t) { return t.date === dd; }); if (x.length) sub.push({ k: (per === 'week' ? DOW[d.getDay()] + ' ' : '') + d.getDate() + ' ' + MON[d.getMonth()], net: x.reduce(function (a, t) { return a + t.pnl; }, 0), n: x.length, w: 0 }); } }
+    var G = this.sorted(L).reverse(), lim = st.galAll ? G.length : 12, srtD = function (a, b) { return b.net - a.net; };
+    var A = st.anF === 'w' ? T.filter(function (t) { return t.pnl > 0; }) : st.anF === 'l' ? T.filter(function (t) { return t.pnl < 0; }) : T, as = this.stats(A);
+    var won = A.filter(function (t) { return t.pnl > 0; }).reduce(function (a, t) { return a + t.pnl; }, 0), lost = A.filter(function (t) { return t.pnl < 0; }).reduce(function (a, t) { return a + t.pnl; }, 0);
+    var Rs = A.map(function (t) { var r = self.riskOf(t); return r ? t.pnl / r : null; }).filter(function (v) { return v != null; }), avgR = Rs.length ? Rs.reduce(function (a, b) { return a + b; }, 0) / Rs.length : null, onp = A.filter(function (t) { return !vio(t).length; }).length;
+    var entry = function (t) { var D2 = self.pd(t.date); return { sym: t.sym, side: t.side, when: D2.getDate() + ' ' + MON[D2.getMonth()] + ' ' + (t.time || ''), setup: t.setup || '—', pnl: m(t.pnl), col: self.cc(t.pnl) }; };
+    var dwG = this.group(A, function (t) { return DOW[self.pd(t.date).getDay()]; }), part = function (title, rows, mt) { return { title: title, rows: self.bars(rows, 2), mt: mt }; };
+    var anBlocks = [];
+    if (st.anOn && T.length) { var bsU = this.group(T, function (t) { return t.setup || 'No setup'; }).sort(srtD), pr = this.group(T, function (t) { return t.sym; }).sort(srtD), hr = this.group(T.filter(function (t) { return t.time; }), function (t) { return t.time.slice(0, 2) + ':00'; }).sort(srtD), em = this.group(T, function (t) { return t.emo; }).sort(srtD), mi = this.group(T.filter(function (t) { return t.pnl < 0; }), function (t) { return t.mistakes && t.mistakes.length ? t.mistakes : []; }).sort(function (a, b) { return a.net - b.net; }), f = function (x) { return x ? x.k + ' (' + m(x.net) + ', ' + x.n + ' · ' + Math.round(x.w / x.n * 100) + '%)' : '—'; };
+      var lastS = bsU[bsU.length - 1], lastP = pr[pr.length - 1];
+      var txt = so ? ['Summary', 'Wadar ' + as.n + ' entry, net ' + m(as.net) + ', guul ' + Math.round(as.wr * 100) + '%, profit factor ' + this.pfs(as.pf) + (avgR != null ? ', celceliska ' + avgR.toFixed(2) + 'R.' : '.'), 'Where the money comes from', 'Setup: ' + f(bsU[0]) + '. Pair: ' + f(pr[0]) + '. Saacad: ' + f(hr[0]) + '. Dareen: ' + f(em[0]) + '.', 'Where it leaks', 'Setup: ' + f(lastS) + '. Pair: ' + f(lastP) + '. Saacad: ' + f(hr[hr.length - 1]) + '.' + (mi[0] ? ' Khaladka ugu qaalisan: ' + f(mi[0]) + '.' : ''), 'Entry quality', 'Celceliska guusha ' + m(as.avgW) + ', celceliska khasaaraha ' + m(-as.avgL) + '. Ganacsiga ugu fiican: ' + (function (x) { return x ? x.sym + ' ' + (x.side || '') + ' ' + m(x.pnl) : '—'; })(T.slice().sort(function (a, b) { return b.pnl - a.pnl; })[0]) + '. Kan ugu xun: ' + (function (x) { return x ? x.sym + ' ' + (x.side || '') + ' ' + m(x.pnl) : '—'; })(T.slice().sort(function (a, b) { return a.pnl - b.pnl; })[0]) + '. Drawdown-ka ugu weyn: ' + m(-as.dd) + ', khasaare isku xigay ugu dheer: ' + as.ls + '.', 'What to change', '1. Badso ' + bsU[0].k + ', gaar ahaan ' + pr[0].k + '. 2. Yaree ama jooji ' + lastS.k + ' iyo ' + lastP.k + '. 3. ' + (mi[0] ? 'Xeer: "' + mi[0].k + '" mar dambe ha dhicin; haddii uu dhaco, maalinta jooji.' : 'Sii wad raacitaanka plan-ka.')]
+        : ['Summary', 'All time ' + as.n + ' entries, net ' + m(as.net) + ', ' + Math.round(as.wr * 100) + '% wins, profit factor ' + this.pfs(as.pf) + (avgR != null ? ', average ' + avgR.toFixed(2) + 'R.' : '.'), 'Where the money comes from', 'Setup: ' + f(bsU[0]) + '. Pair: ' + f(pr[0]) + '. Hour: ' + f(hr[0]) + '. Emotion: ' + f(em[0]) + '.', 'Where it leaks', 'Setup: ' + f(lastS) + '. Pair: ' + f(lastP) + '. Hour: ' + f(hr[hr.length - 1]) + '.' + (mi[0] ? ' Costliest mistake: ' + f(mi[0]) + '.' : ''), 'Entry quality', 'Average win ' + m(as.avgW) + ' against average loss ' + m(-as.avgL) + '. Best trade: ' + (function (x) { return x ? x.sym + ' ' + (x.side || '') + ' ' + m(x.pnl) : '—'; })(T.slice().sort(function (a, b) { return b.pnl - a.pnl; })[0]) + '. Worst: ' + (function (x) { return x ? x.sym + ' ' + (x.side || '') + ' ' + m(x.pnl) : '—'; })(T.slice().sort(function (a, b) { return a.pnl - b.pnl; })[0]) + '. Max drawdown ' + m(-as.dd) + ', longest losing streak ' + as.ls + '.', 'What to change', '1. Trade more ' + bsU[0].k + ', especially on ' + pr[0].k + '. 2. Pause or cut size on ' + lastS.k + ' and ' + lastP.k + '. 3. ' + (mi[0] ? 'New rule: no more "' + mi[0].k + '"; if it happens, stop for the day.' : 'Keep following the plan.')];
+      this._tot_anN = txt.join('').length; txt = this.clipText(txt, st.anN);
+      anBlocks = txt.map(function (t, i) { return { isH: i % 2 === 0, isP: i % 2 === 1, t: t }; }); }
+    var q = st.q.trim().toLowerCase(), JL = this.sorted(T).reverse();
+    if (st.fl === 'w') JL = JL.filter(function (t) { return t.pnl > 0; }); if (st.fl === 'l') JL = JL.filter(function (t) { return t.pnl < 0; }); if (st.fs) JL = JL.filter(function (t) { return self.session(t) === st.fs; });
+    if (q) JL = JL.filter(function (t) { return [t.sym, t.setup, t.notes, t.emo, self.session(t)].concat(t.mistakes || []).join(' ').toLowerCase().indexOf(q) >= 0; });
+    var SC = { Asia: ['#8995aa22', '#b9c3d4'], London: ['#38bdf822', '#7dd3fc'], 'New York': ['#22d38a22', '#7ff0bd'], 'Off-hours': ['#ffb02022', '#ffd27a'], '—': ['transparent', '#8995aa'] };
+    var rows = JL.slice(0, 200).map(function (t) { var D2 = self.pd(t.date), V = vio(t), r = self.riskOf(t), ss = self.session(t), open = st.openId === t.id, res = t.pnl > 0 ? ['Win', '#22d38a22', '#7ff0bd'] : t.pnl < 0 ? ['Loss', '#ff4d6d22', '#ff9db0'] : ['BE', '#8995aa22', '#b9c3d4'];
+      var lines = []; if (t.entry || t.exit) lines.push({ t: 'Entry ' + (t.entry || '—') + ' → Exit ' + (t.exit || '—') + (t.stop ? ' · Stop ' + t.stop : '') }); if (r != null) lines.push({ t: 'Risk $' + r.toFixed(2) + (r ? ' · Result ' + (t.pnl / r).toFixed(2) + 'R' : '') }); if (t.emo) lines.push({ t: 'Emotion: ' + t.emo }); if (t.setup) lines.push({ t: 'Setup: ' + t.setup });
+      return { day: D2.getDate() + ' ' + MON[D2.getMonth()], time: t.time || '—', sym: t.sym, side: t.side || '', setup: t.setup ? ' · ' + t.setup : '', ses: ss === 'New York' ? 'NY' : ss === 'Off-hours' ? 'Off' : ss, sBg: SC[ss][0], sFg: SC[ss][1], risk: r != null ? '$' + Math.round(r) : '—', riskPct: r != null && p.balance ? (r / p.balance * 100).toFixed(1) + '%' : '', res: res[0], rBg: res[1], rFg: res[2], pnl: m(t.pnl), col: self.cc(t.pnl), broke: V.length > 0, ok: !V.length, vio: V, exp: open ? 'true' : 'false', open: open, lines: lines, mis: (t.mistakes || []).map(function (k) { return { k: k }; }), hasNote: !!t.notes, note: t.notes || '', canDel: !t.sample && !t.chart,
+        toggle: function () { self.setState({ openId: self.state.openId === t.id ? '' : t.id }); }, edit: function () { self.openForm(t); }, del: function () { var l = self.state.real.filter(function (x) { return x.id !== t.id; }); self.ls('tjdc_trades', l); self.setState({ real: l, openId: '' }); } }; });
+    var dn0 = function (n) { var x = new Date(); x.setDate(x.getDate() - n); return self.ds(x); };
+    var NS = st.notesReal.length ? st.notesReal : [{ id: '_n1', date: dn0(0), mood: 'Good', title: 'London session review', text: 'Waxaan sugay retest-ka Asia high-ka. Hal ganacsi oo keliya ayaan qaatay, plan-kana waan raacay.' }, { id: '_n2', date: dn0(2), mood: 'Frustrated', title: 'News spike lesson', text: 'Gold-ka ayaan galay wararka ka hor. Cashar: 15 daqiiqo sug wararka kadib.' }];
+    var notes = NS.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).map(function (n) { var D2 = self.pd(n.date); return { d: D2.getDate(), m: MON[D2.getMonth()], title: n.title || 'Journal entry', mood: n.mood, hasMood: !!n.mood, text: n.text, canDel: !!st.notesReal.length, del: function () { var l = self.state.notesReal.filter(function (x) { return x.id !== n.id; }); self.ls('tjdc_notes', l); self.setState({ notesReal: l }); } }; });
+    var gauge = function (l, used, max, txt) { var pc = max ? Math.min(100, used / max * 100) : 0, over = max && used >= max; return { l: l, v: txt, w: pc.toFixed(0), c: over ? '#ff4d6d' : pc > 75 ? '#ffb020' : '#14e0b4', bd: over ? '#ff4d6d88' : '#1e2a3d', bg: over ? 'radial-gradient(300px 120px at 100% 0,#ff4d6d2a,transparent),#140f1a' : 'linear-gradient(180deg,#121b2b,#0d1420)' }; };
+    var Rmax = p.balance && p.riskPct ? p.balance * p.riskPct / 100 : 0, lastR = D.length ? this.riskOf(D[D.length - 1]) || 0 : 0;
+    var comp = [['Today', 'day'], ['This week', 'week'], ['This month', 'month'], ['All time', null]].map(function (x) { var LL = x[1] ? self.inR(T, self.range(x[1], today)) : T, on = LL.filter(function (y) { return !vio(y).length; }), a = on.reduce(function (s, y) { return s + y.pnl; }, 0), b = LL.filter(function (y) { return vio(y).length; }).reduce(function (s, y) { return s + y.pnl; }, 0); return { l: x[0], on: LL.length ? Math.round(on.length / LL.length * 100) + '%' : '—', a: m(a), ac: self.cc(a), b: m(b), bc: self.cc(b) }; });
+    var days = this.group(T, function (t) { return t.date; }), weeks = this.group(T, function (t) { return self.range('week', t.date)[0]; });
+    var limH = (p.weeklyLoss ? weeks.filter(function (r) { return r.net <= -p.weeklyLoss; }).sort(function (a, b) { return a.k < b.k ? 1 : -1; }).slice(0, 5).map(function (r) { return { k: 'Weekly limit', when: 'week of ' + self.fmtD(r.k), v: m(r.net) }; }) : []).concat(p.dailyLoss ? days.filter(function (r) { return r.net <= -p.dailyLoss; }).sort(function (a, b) { return a.k < b.k ? 1 : -1; }).slice(0, 8).map(function (r) { return { k: 'Daily limit', when: self.fmtD(r.k), v: m(r.net) }; }) : []);
+    var rb = {}, rbo = [], brk = []; this.sorted(T).reverse().forEach(function (x) { vio(x).forEach(function (v) { if (!rb[v.k]) { rb[v.k] = { k: v.k, n: 0, net: 0 }; rbo.push(rb[v.k]); } rb[v.k].n++; rb[v.k].net += x.pnl; if (brk.length < 8) brk.push({ sym: x.sym, when: self.fmtD(x.date) + ' ' + (x.time || ''), pnl: m(x.pnl), col: self.cc(x.pnl), what: v.k + ': ' + v.d }); }); });
+    var rbMax = Math.max.apply(null, rbo.map(function (r) { return r.n; }).concat([1]));
+    var dvBlocks = []; if (st.dvOn) { var offAll = T.filter(function (t) { return vio(t).length; }), offN = offAll.reduce(function (a, t) { return a + t.pnl; }, 0), topR = rbo.slice().sort(function (a, b) { return b.n - a.n; })[0], onPct = Math.round((T.length - offAll.length) / (T.length || 1) * 100), onNet = this.stats(T).net - offN;
+      var dt = so ? ['Summary', (T.length - offAll.length) + ' ka mid ah ' + T.length + ' ganacsi ayaa plan-ka raacay (' + onPct + '%). Ganacsiyada plan-ka jebiyay waxay keeneen ' + m(offN) + ', kuwa raacayna ' + m(onNet) + '.', 'Where discipline slips', topR ? 'Xeerka ugu badan ee la jebiyo waa "' + topR.k + '": ' + topR.n + ' jeer, ' + m(topR.net) + '.' : 'Xeer la jebiyay ma jiro.', 'Fix', '1. Ka hor ganacsi kasta, akhri checklist-ka. 2. Marka xadka maalinlaha la gaaro, xir platform-ka. 3. Ganacsi kasta oo plan-ka jebiya, sabab ku qor notes-ka.']
+        : ['Summary', (T.length - offAll.length) + ' of ' + T.length + ' trades followed the plan (' + onPct + '%). Off-plan trades made ' + m(offN) + ', on-plan trades ' + m(onNet) + '.', 'Where discipline slips', topR ? 'Most broken rule: "' + topR.k + '", ' + topR.n + ' times, ' + m(topR.net) + '.' : 'No rule broken.', 'Fix', '1. Read the checklist before every trade. 2. Close the platform when the daily limit is hit. 3. Write why in the notes whenever a trade breaks the plan.'];
+      this._tot_dvN = dt.join('').length; dt = this.clipText(dt, st.dvN);
+      dvBlocks = dt.map(function (t, i) { return { isH: i % 2 === 0, isP: i % 2 === 1, t: t }; }); }
+    var lines = function (a) { return (a || []).join('\n'); }, PD = st.planDraft || { name: p.name, trader: p.trader, style: p.style, markets: p.markets, timeframes: p.timeframes, goal: p.goal, version: p.version, edge: p.edge, balance: String(p.balance), riskPct: String(p.riskPct), dailyLoss: String(p.dailyLoss), weeklyLoss: String(p.weeklyLoss), maxTrades: String(p.maxTrades), maxLossStreak: String(p.maxLossStreak || ''), minRR: String(p.minRR || ''), from: p.from || '', to: p.to || '', pairs: p.pairs || '', requireStop: !!p.requireStop, checklist: lines(p.checklist), exitRules: lines(p.exitRules), mistakes: (p.mistakes || []).map(function (x) { return x[0] + ' | ' + x[1]; }).join('\n'), before: lines(p.before), during: lines(p.during), after: lines(p.after), commitment: p.commitment };
+    var setPD = function (k, v) { var o = Object.assign({}, PD); o[k] = v; self.setState({ planDraft: o, planMsg: '' }); };
+    var inp = function (k, label, mode, ph) { return { label: label, mode: mode, ph: ph, v: PD[k], on: function (e) { setPD(k, e.target.value); } }; }, ta = function (k, label, rows, ph) { return { label: label, rows: rows, ph: ph, v: PD[k], on: function (e) { setPD(k, e.target.value); } }; };
+    var pGroups = [
+      { title: 'About this plan', hint: 'Who you are and how you trade.', stop: false, inputs: [inp('name', 'Plan name', 'text', 'My Trading Plan'), inp('trader', 'Trader name (signature)', 'text', 'Your name'), inp('style', 'Trading style', 'text', 'Day trading'), inp('markets', 'Markets', 'text', 'Forex majors · Gold'), inp('timeframes', 'Timeframes', 'text', 'H4 bias · M15 entry'), inp('goal', 'Monthly goal', 'text', '+4% / month'), inp('version', 'Version', 'text', '1.0')], areas: [ta('edge', 'My edge (one or two sentences)', 3, 'I trade…')] },
+      { title: 'Entry and exit rules', hint: 'One rule per line. Entry rules are the checklist ticked on every trade.', stop: false, inputs: [], areas: [ta('checklist', 'Entry rules', 6, 'H4 trend is clear…'), ta('exitRules', 'Exit rules', 4, 'Stop loss goes behind the structure…')] },
+      { title: 'Risk management', hint: 'Your limits. Every trade is checked against these numbers.', stop: true, inputs: [inp('balance', 'Account balance ($)', 'decimal', '10000'), inp('riskPct', 'Risk per trade (%)', 'decimal', '1'), inp('dailyLoss', 'Daily max loss ($)', 'decimal', '300'), inp('weeklyLoss', 'Weekly max loss ($)', 'decimal', '800'), inp('maxTrades', 'Max trades per day', 'numeric', '3'), inp('maxLossStreak', 'Stop after losses in a row', 'numeric', '2'), inp('minRR', 'Minimum reward : risk (1 : x)', 'decimal', '2'), inp('from', 'Trade from (HH:MM)', 'text', '07:00'), inp('to', 'Trade until (HH:MM)', 'text', '17:00'), inp('pairs', 'Allowed pairs (blank = any)', 'text', 'EURUSD, GBPUSD, XAUUSD')], areas: [] },
+      { title: 'Mistakes and routine', hint: 'Mistakes: one per line as “mistake | what I do instead”.', stop: false, inputs: [], areas: [ta('mistakes', 'Mistakes I stop', 6, 'Moving my stop loss | Accept the loss'), ta('before', 'Before the session', 3, ''), ta('during', 'During the session', 3, ''), ta('after', 'After the session', 3, ''), ta('commitment', 'My commitment', 2, 'I follow this plan on every trade.')] }
+    ];
+    var oneR = p.balance * p.riskPct / 100, ladN = oneR ? Math.max(1, Math.min(10, Math.round(p.dailyLoss / oneR))) : 3, ladUsed = oneR ? Math.min(ladN, Math.ceil(Math.max(0, -dn) / oneR)) : 0, ladder = [];
+    for (var li = 0; li < ladN; li++) ladder.push({ t: (li + 1) + 'R', bg: li < ladUsed ? 'linear-gradient(135deg,#ff4d6d,#ff8a5c)' : 'linear-gradient(135deg,#14e0b42a,#38bdf81f)', fg: li < ladUsed ? '#fff' : '#9fe9d6' });
+    var usd = function (v) { return '$' + Number(v || 0).toLocaleString('en-US'); };
+    var pd = { name: p.name, version: p.version, trader: p.trader, goal: p.goal, edge: p.edge, commit: p.commitment, balance: usd(p.balance), oneR: usd(Math.round(oneR)), date: p.since ? this.fmtD(p.since) : this.fmtD(today),
+      tags: [['Style', p.style], ['Markets', p.markets], ['Timeframes', p.timeframes]].filter(function (x) { return x[1]; }).map(function (x) { return { k: x[0], v: x[1] }; }),
+      entry: (p.checklist || []).map(function (t, i) { return { n: i + 1, t: t }; }), exit: (p.exitRules || []).map(function (t, i) { return { n: i + 1, t: t }; }),
+      risk: [['Risk per trade', p.riskPct + '%', usd(Math.round(oneR)) + ' max loss per trade', '#14e0b4'], ['Daily max loss', usd(p.dailyLoss), 'then I stop for the day', '#ff8a9e'], ['Weekly max loss', usd(p.weeklyLoss), 'then I stop until Monday', '#ff8a9e'], ['Max trades per day', String(p.maxTrades), 'quality over quantity', '#eef3fa'], ['Stop after', p.maxLossStreak + ' losses', 'in a row, no revenge', '#ffd27a'], ['Minimum R:R', '1 : ' + p.minRR, 'or I skip the trade', '#38bdf8'], ['Trading hours', (p.from || '—') + '–' + (p.to || '—'), 'London and New York', '#eef3fa'], ['Stop loss', p.requireStop ? 'Always' : 'Optional', p.pairs ? 'Pairs: ' + p.pairs : 'on every single trade', p.requireStop ? '#22d38a' : '#ffd27a']].map(function (x) { return { k: x[0], v: x[1], s: x[2], c: x[3] }; }),
+      ladder: ladder, ladderN: ladN, ladderTxt: ladUsed ? ladUsed + 'R of ' + ladN + 'R used today' : ladN + ' losing trades of 1R before the daily stop',
+      mistakes: (p.mistakes || []).map(function (x) { return { k: x[0], v: x[1] || '' }; }),
+      routine: [['BEFORE THE SESSION', p.before, '#38bdf8'], ['DURING THE SESSION', p.during, '#14e0b4'], ['AFTER THE SESSION', p.after, '#a78bfa']].map(function (x) { return { k: x[0], c: x[2], items: (x[1] || []).map(function (t) { return { t: t }; }) }; }) };
+    var chat = st.chat || [{ who: 'a', t: 'I can see all your trades. Ask me anything: why you lose, which pair to drop, how this week went. Waxaad ii qori kartaa Af-Soomaali.' }];
+    var send = function (txt) { txt = String(txt || '').trim(); if (!txt) return; self.aiSend(txt, self.state.chat || chat); };
+    var F = st.f || {}, MIS = ['No stop loss', 'Moved stop', 'Overtrading', 'Revenge trade', 'FOMO entry', 'Early exit', 'Oversized', 'Against trend', 'Traded news', 'Broke my plan'];
+    var setF = function (k, v) { var o = Object.assign({}, self.state.f); o[k] = v; o.err = ''; self.setState({ f: o }); };
+    var draftT = st.addOpen ? { id: F.id || '_draft', date: F.date || today, time: F.time || '', sym: String(F.sym || '').toUpperCase().trim(), side: F.side, pnl: parseFloat(F.pnl) || 0, risk: F.risk, entry: F.entry, stop: F.stop, qty: F.qty, mistakes: F.mis || [], checks: F.chk || [] } : null;
+    var fVio = draftT && draftT.sym ? this.violations(draftT, st.real) : [];
+    var FF = [['date', 'Date', 'date', 'text', ''], ['time', 'Time (HH:MM)', 'text', 'text', '09:30'], ['sym', 'Pair / symbol', 'text', 'text', 'EURUSD'], ['setup', 'Setup', 'text', 'text', 'Breakout'], ['entry', 'Entry price', 'text', 'decimal', ''], ['exit', 'Exit price', 'text', 'decimal', ''], ['stop', 'Stop loss price', 'text', 'decimal', ''], ['qty', 'Size (units)', 'text', 'decimal', 'e.g. 10000'], ['risk', 'Risk ($)', 'text', 'decimal', 'blank = from stop'], ['pnl', 'Profit / loss ($)', 'text', 'decimal', 'e.g. 120 or -60']];
+    var chip = function (on, red) { return { bg: on ? (red ? '#ff4d6d22' : '#14e0b422') : '#151e2e', fg: on ? (red ? '#ff9db0' : '#7ff0d6') : '#eef3fa', bd: on ? (red ? '#ff4d6d88' : '#14e0b488') : '#1e2a3d' }; };
+    var NF = st.nf || {}, setN = function (k, v) { var o = Object.assign({}, self.state.nf); o[k] = v; o.err = ''; self.setState({ nf: o }); };
+    return {
+      minH: this.props.embedded ? 'calc(100vh - 72px)' : '100vh', al: al, isSample: !!(T[0] && T[0].sample), hero: hero, eq: eq,
+      acctList: (function () { var A = self.accts(), sel = st.acctSel || ''; var all = A.length > 1 ? [{ k: 'all', title: 'All accounts', sub: A.length + ' accounts · ' + (function (t) { return t + (t === 1 ? ' trade' : ' trades'); })(A.reduce(function (s2, a) { return s2 + a.n; }, 0)), on: sel === 'all', canDrop: false }] : [];
+        return all.concat(A.map(function (a) { return { k: a.num, title: '#' + a.num, sub: a.typeName + (a.bal != null ? ' · $' + Number(a.bal).toLocaleString('en-US') : '') + ' · ' + a.n + (a.n === 1 ? ' trade' : ' trades'), on: sel === a.num, canDrop: true }; })).map(function (x) { return Object.assign(x, { cur: x.on ? 'true' : 'false', bd: x.on ? '#14e0b4' : '#1e2a3d', bg: x.on ? 'linear-gradient(135deg,#14e0b41f,#38bdf814)' : '#151e2e', pick: function () { var v = x.on ? '' : x.k; self.ls('tjdc_acct', v); self._lkRaw = null; self._vs = ''; self.setState({ acctSel: v, repKey: '', anOn: false, acMsg: '' }); }, drop: function () { self.dropAcct(x.k); }, dropLbl: 'Disconnect account ' + x.title }); }); })(),
+      hasAccts: (st.myAccts || []).length > 0, noAccts: !(st.myAccts || []).length,
+      m5None: !st.m5, m5Has: !!st.m5, m5Key: st.m5 ? st.m5.key : '', m5Make: function () { self.m5Make(); }, m5Off: function () { if (window.confirm('Turn off MT5 sync? MetaTrader will stop sending trades until you set it up again. Trades already in the journal stay.')) self.m5Off(); },
+      m5Copy: function () { var k = self.state.m5 && self.state.m5.key; if (!k) return; var done = function () { self.setState({ m5Copied: true }); setTimeout(function () { self.setState({ m5Copied: false }); }, 1800); }; if (navigator.clipboard) navigator.clipboard.writeText(k).then(done, function () { window.prompt('Copy your sync key', k); }); else window.prompt('Copy your sync key', k); },
+      m5CopyLbl: st.m5Copied ? 'Copied ✓' : 'Copy key',
+      m5Pill: (function () { var S = st.m5St; if (!st.m5) return 'Off'; if (!S) return 'Waiting for MT5'; return S.state === 'online' && Date.now() / 1000 - (+S.t || 0) < 180 ? 'MT5 online' : 'MT5 offline'; })(),
+      m5PillC: (function () { var S = st.m5St; return S && S.state === 'online' && Date.now() / 1000 - (+S.t || 0) < 180 ? '#14e0b4' : st.m5 && S ? '#8995aa' : '#f5b14c'; })(),
+      m5Info: (function () { if (!self.m5Cloud()) return 'MT5 sync works on the online TradingTest website.'; if (st.m5Err) return st.m5Err; var S = st.m5St, n = (st.real || []).filter(function (t) { return t.src === 'mt5'; }).length; if (!st.m5) return 'Send your MetaTrader 5 trades here by themselves. Every win or loss comes in when the trade closes.'; if (!S) return 'Put the TradingTest Sync robot on a chart in MT5 and paste this key into it.'; var when = new Date((+S.t || 0) * 1000); return 'Account #' + (S.login || '?') + (S.server ? ' · ' + S.server : '') + ' · balance ' + (S.cur || '') + ' ' + (+S.bal || 0).toFixed(2) + ' · ' + n + ' trades synced · last seen ' + when.toLocaleString(); })(),
+      acctInfo: st.acMsg ? st.acMsg : !(st.myAccts || []).length ? 'Connect your TradingTest account with its number and password. Trades you close on the Chart then come into this journal.' : !st.acctSel ? 'No account picked. The journal shows only the trades you added here.' : (function () { var n = self.linked().length, who = st.acctSel === 'all' ? 'all your accounts' : 'account #' + st.acctSel; return n ? 'Showing ' + n + (n > 1 ? ' trades' : ' trade') + ' from ' + who + ' with your journal trades.' : 'No closed trades on ' + who + ' yet. Close a trade on the Chart and it shows here.'; })(),
+      acfOpen: !!st.acf, acfClosed: !st.acf, openAcf: function () { self.setState({ acf: { num: '', pass: '', type: 'funded', show: false }, acMsg: '' }); }, closeAcf: function () { self.setState({ acf: null }); },
+      acfNum: (st.acf || {}).num || '', acfPass: (st.acf || {}).pass || '', acfErr: (st.acf || {}).err || '', acfHasErr: !!(st.acf || {}).err, acfBusy: !!(st.acf || {}).busy, acfBtn: (st.acf || {}).busy ? 'Connecting…' : 'Connect account',
+      acfPwType: (st.acf || {}).show ? 'text' : 'password', acfShowTxt: (st.acf || {}).show ? 'Hide' : 'Show', acfToggle: function () { self.setState({ acf: Object.assign({}, self.state.acf, { show: !(self.state.acf || {}).show }) }); },
+      acfNumInv: (st.acf || {}).ef === 'num' ? 'true' : 'false', acfPassInv: (st.acf || {}).ef === 'pass' ? 'true' : 'false', acfNumBd: (st.acf || {}).ef === 'num' ? '#ff4d6d' : '#2a3850', acfPassBd: (st.acf || {}).ef === 'pass' ? '#ff4d6d' : '#2a3850',
+      setAcfNum: function (e) { self.setState({ acf: Object.assign({}, self.state.acf, { num: e.target.value.replace(/\D/g, '').slice(0, 10), err: '', ef: '' }) }); },
+      setAcfPass: function (e) { self.setState({ acf: Object.assign({}, self.state.acf, { pass: e.target.value, err: '', ef: '' }) }); },
+      acfTypes: [['funded', 'Funded'], ['normal', 'Normal'], ['t100', '100 Trader']].map(function (x) { var on = ((st.acf || {}).type || 'funded') === x[0]; return { name: x[1], on: on ? 'true' : 'false', bg: on ? '#14e0b422' : '#151e2e', fg: on ? '#7ff0d6' : '#eef3fa', bd: on ? '#14e0b488' : '#2a3850', pick: function () { self.setState({ acf: Object.assign({}, self.state.acf, { type: x[0] }) }); } }; }),
+      submitAcf: function (e) { try { e.preventDefault(); } catch (x) {} self.connectAcct(); },
+      acctBd: st.acctSel ? '#14e0b455' : '#1e2a3d',
+      openAdd: function () { self.openForm(null); }, askLeak: function () { send(so ? 'Maxaa ugu badan ee lacagta iga lumiya bishan, sideese u joojiyaa?' : 'What is my biggest leak this month and how do I stop it?'); },
+      tabs: TABS.map(function (x) { var on = st.tab === x[0]; return { name: x[1], d: x[2], cur: on ? 'page' : 'false', fg: on ? '#eef3fa' : '#8995aa', ic: on ? '#14e0b4' : 'currentColor', bg: on ? 'linear-gradient(135deg,#14e0b42a,#38bdf81f)' : 'transparent', sh: on ? 'inset 0 0 0 1px #14e0b455' : 'none', pick: function () { self.setState({ tab: x[0] }); } }; }),
+      tabReports: st.tab === 'reports', tabAnalysis: st.tab === 'analysis', tabTrades: st.tab === 'trades', tabPlan: st.tab === 'plan', tabCoach: st.tab === 'coach',
+      periods: [['day', 'Daily'], ['week', 'Weekly'], ['month', 'Monthly'], ['year', 'Yearly']].map(function (x) { return { name: x[1], on: per === x[0] ? 'true' : 'false', pick: function () { self.ls('tjdc_per', x[0]); self.setState({ period: x[0], galAll: false, repKey: '' }); } }; }),
+      prev: function () { self.shift(-1); }, next: function () { self.shift(1); }, perLabel: perLabel,
+      repTitle: unit + ' AI report', repBtn: st.busy ? 'Writing…' : 'Write report', repBusy: st.busy ? 'true' : 'false', repOp: st.busy ? '.45' : '1',
+      genRep: function () {
+        if (self.state.busy) return;
+        var key = rk, anc = self.state.anchor;
+        if (!L.length) { var last = self.sorted(T).filter(function (t) { return t.date <= R[1]; }).pop() || self.sorted(T).pop(); if (!last) return; anc = last.date; key = per + self.range(per, anc)[0]; }
+        clearInterval(self._typeT); clearTimeout(self._repT);
+        var LL = self.inR(T, self.range(per, anc)), full = self.demoReport(LL, unit), reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        if (reduce) { self.setState({ busy: false, repKey: key, repN: 1e9, anchor: anc }); return; }
+        self.setState({ busy: true, repKey: key, repN: 0, anchor: anc });
+        self._typeT = setInterval(function () {
+          var n = (self.state.repN || 0) + 6;
+          if (n >= full.length || self.state.repKey !== key) { clearInterval(self._typeT); self.setState({ repN: 1e9, busy: false }); }
+          else self.setState({ repN: n });
+        }, 30);
+      },
+      repShow: st.repKey === rk && L.length > 0, repHide: !(st.repKey === rk && L.length > 0), repHint: st.busy ? 'The coach is writing…' : !L.length ? 'No trades in this period. Press “Write report” to open the latest period with trades.' : 'Press “Write report” for the coach’s ' + unit.toLowerCase() + ' review.',
+      repBlocks: st.repKey === rk && L.length ? this.blocks((function (t, n) { if (n == null || n >= t.length) return t; var s = t.slice(0, n), k = s.lastIndexOf('[['); if (k >= 0 && s.indexOf(']]', k) < 0) s = s.slice(0, k); return s; })(this.demoReport(L, unit), st.repN)) : [],
+      galN: G.length ? G.length + ' trade' + (G.length > 1 ? 's' : '') + (st.real.length ? '' : ' · demo charts') : '',
+      gal: G.slice(0, lim).map(function (t) { var V = vio(t), r = self.riskOf(t); return { ch: self.chart(t, 320, 180), sym: t.sym, side: t.side || '', pnl: m(t.pnl), col: self.cc(t.pnl), meta: self.fmtD(t.date) + ' ' + (t.time || '') + (t.setup ? ' · ' + t.setup : '') + (r ? ' · ' + (t.pnl / r).toFixed(1) + 'R' : ''), vio: V, ok: !V.length, mis: (t.mistakes || []).map(function (k) { return { k: k }; }), hasNote: !!t.notes, note: String(t.notes || '').slice(0, 140) }; }),
+      galMore: G.length > lim, galMoreTxt: 'Show all ' + G.length + ' trades', showAll: function () { self.setState({ galAll: true }); }, galEmpty: !G.length,
+      rStats: [['Net P&L', m(rs.net), this.cc(rs.net)], ['Trades', String(rs.n), '#eef3fa'], ['Win rate', rs.n ? Math.round(rs.wr * 100) + '%' : '—', '#eef3fa'], ['Profit factor', rs.n ? this.pfs(rs.pf) : '—', '#eef3fa'], ['Avg win', m(rs.avgW), '#22d38a'], ['Avg loss', m(-rs.avgL), '#ff4d6d'], ['Max drawdown', m(-rs.dd), '#ff4d6d'], ['Losing streak', String(rs.ls), '#eef3fa'], ['Plan followed', L.length ? Math.round((L.length - offL.length) / L.length * 100) + '%' : '—', '#eef3fa'], ['Off-plan P&L', m(offL.reduce(function (a, t) { return a + t.pnl; }, 0)), '#ff4d6d']].map(function (x) { return { l: x[0], v: x[1], c: x[2] }; }),
+      subTitle: tt, rSub: this.bars(sub, per !== 'day' ? 1 : 0), rPair: this.bars(this.group(L, function (t) { return t.sym; }).sort(srtD), 1), rSetup: this.bars(this.group(L, function (t) { return t.setup; }).sort(srtD), 1),
+      anSeg: [['all', 'All entries'], ['w', 'Wins'], ['l', 'Losses']].map(function (x) { return { name: x[1], on: st.anF === x[0] ? 'true' : 'false', pick: function () { self.setState({ anF: x[0] }); } }; }),
+      genAn: function () { self.setState({ anOn: true }); self.typeOut('anN'); }, anShow: !!st.anOn && T.length > 0, anHide: !(st.anOn && T.length), anBlocks: anBlocks,
+      lStats: [['Entries', String(as.n), '#eef3fa'], ['Net P&L', m(as.net), this.cc(as.net)], ['Win rate', as.n ? Math.round(as.wr * 100) + '%' : '—', '#eef3fa'], ['Average R', avgR == null ? '—' : avgR.toFixed(2) + 'R', this.cc(avgR || 0)], ['Total won', m(won), '#22d38a'], ['Total lost', m(lost), '#ff4d6d'], ['Profit factor', as.n ? this.pfs(as.pf) : '—', '#eef3fa'], ['Followed plan', as.n ? Math.round(onp / as.n * 100) + '%' : '—', '#eef3fa']].map(function (x) { return { l: x[0], v: x[1], c: x[2] }; }),
+      anBest: A.filter(function (t) { return t.pnl > 0; }).sort(function (a, b) { return b.pnl - a.pnl; }).slice(0, 4).map(entry), anWorst: A.filter(function (t) { return t.pnl < 0; }).sort(function (a, b) { return a.pnl - b.pnl; }).slice(0, 4).map(entry),
+      anGroups: [{ parts: [part('By setup', this.group(A, function (t) { return t.setup || 'No setup'; }).sort(srtD), '0'), part('By pair', this.group(A, function (t) { return t.sym; }).sort(srtD), '18px'), part('Long vs short', this.group(A, function (t) { return t.side; }).sort(srtD), '18px')] },
+        { parts: [part('By weekday', ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(function (k) { return dwG.filter(function (r) { return r.k === k; })[0]; }).filter(Boolean), '0'), part('By hour', this.group(A.filter(function (t) { return t.time; }), function (t) { return t.time.slice(0, 2) + ':00'; }).sort(function (a, b) { return a.k < b.k ? -1 : 1; }), '18px')] },
+        { parts: [part('By emotion', this.group(A, function (t) { return t.emo || 'Not logged'; }).sort(srtD), '0'), part('By mistake', this.group(A, function (t) { return (t.mistakes || []).length ? t.mistakes : ['No mistake']; }).sort(srtD), '18px'), part('Plan followed vs broken', this.group(A, function (t) { return vio(t).length ? 'Broke the plan' : 'Followed the plan'; }).sort(srtD), '18px')] }],
+      jSeg: [['trades', 'Auto journal'], ['man', 'Manual journal'], ['notes', 'Notes']].map(function (x) { return { name: x[1], on: st.jMode === x[0] ? 'true' : 'false', pick: function () { self.setState({ jMode: x[0] }); } }; }),
+      jTrades: st.jMode === 'trades', jNotes: st.jMode === 'notes', jMan: st.jMode === 'man',
+      manAdd: function () { var n = new Date(), mm = n.getHours() * 60 + n.getMinutes(), id = 'm' + Date.now().toString(36);
+        var r = { id: id, date: self.ds(n), time: self.pad(n.getHours()) + ':' + self.pad(n.getMinutes()), pair: '', side: '', session: mm >= 60 && mm < 540 ? 'Asia' : mm >= 540 && mm < 870 ? 'London' : mm >= 870 && mm < 1320 ? 'New York' : 'Off-hours', link: '', risk: '', result: '', amount: '', notes: '', saved: false };
+        var l = (self.state.man || []).concat([r]); self.ls('tjdc_man', l); self.setState({ man: l, manEdit: id, manErr: '' }); },
+      manEmpty: !(st.man || []).length,
+      manSum: (function () { var R = (st.man || []).filter(function (r) { return r.saved; }), w = R.filter(function (r) { return r.result === 'Win'; }).length, l = R.filter(function (r) { return r.result === 'Loss'; }).length, net = R.reduce(function (a, r) { return a + self.manToTrade(r).pnl; }, 0);
+        return R.length + ' rows · ' + w + ' wins · ' + l + ' losses · ' + (w + l ? Math.round(w / (w + l) * 100) + '% win rate' : '— win rate') + ' · ' + self.money(net) + ' net'; })(),
+      manRows: (st.man || []).slice().sort(function (a, b) { return (b.date + b.time) > (a.date + a.time) ? 1 : -1; }).map(function (r) {
+        var upd = function (k, v) { var l = (self.state.man || []).map(function (x) { if (x.id !== r.id) return x; var y = Object.assign({}, x); y[k] = v; if (k === 'result' && v === 'BE') y.amount = '0'; return y; }); self.ls('tjdc_man', l); self.setState({ man: l }); };
+        var ed = st.manEdit === r.id || !r.saved, t = self.manToTrade(r), D = r.date ? new Date(r.date + 'T00:00') : null, M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        var sc = { Asia: ['#8995aa22', '#b9c3d4'], London: ['#38bdf822', '#7dd3fc'], 'New York': ['#22d38a22', '#7ff0bd'], 'Off-hours': ['#ffb02022', '#ffd27a'] }[r.session] || ['#1e2a3d', '#8995aa'];
+        var risk = parseFloat(r.risk), bal = (self.state.plan && self.state.plan.balance) || 10000;
+        return { edit: ed, view: !ed, id: r.id, cls: r.result === 'Win' ? 'w' : r.result === 'Loss' ? 'l' : '',
+          date: r.date, time: r.time, pair: r.pair, risk: r.risk, link: r.link, amount: r.amount === '' || r.amount == null ? '' : String(Math.abs(parseFloat(r.amount) || 0)), notes: r.notes, session: r.session,
+          amtPh: r.result === 'Loss' ? 'Amount lost $' : r.result === 'Win' ? 'Amount won $' : 'Amount $',
+          long: r.side === 'Long' ? 'true' : 'false', short: r.side === 'Short' ? 'true' : 'false', win: r.result === 'Win' ? 'true' : 'false', loss: r.result === 'Loss' ? 'true' : 'false', be: r.result === 'BE' ? 'true' : 'false',
+          setDate: function (e) { upd('date', e.target.value); }, setTime: function (e) { upd('time', e.target.value); }, setPair: function (e) { upd('pair', e.target.value.toUpperCase()); },
+          setSes: function (e) { upd('session', e.target.value); }, setLink: function (e) { upd('link', e.target.value); }, setRisk: function (e) { upd('risk', e.target.value); },
+          setAmt: function (e) { upd('amount', e.target.value); }, setNotes: function (e) { upd('notes', e.target.value); },
+          pickLong: function () { upd('side', 'Long'); }, pickShort: function () { upd('side', 'Short'); }, pickWin: function () { upd('result', 'Win'); }, pickLoss: function () { upd('result', 'Loss'); }, pickBe: function () { upd('result', 'BE'); },
+          save: function () { var x = (self.state.man || []).filter(function (y) { return y.id === r.id; })[0] || r, miss = [];
+            if (!x.date) miss.push('date'); if (!String(x.pair || '').trim()) miss.push('pair'); if (!x.result) miss.push('Win / Loss / BE'); if (x.result !== 'BE' && isNaN(parseFloat(x.amount))) miss.push('amount');
+            if (miss.length) { self.setState({ manErr: 'Please fill in: ' + miss.join(', ') + '.' }); return; }
+            var l = (self.state.man || []).map(function (y) { return y.id === r.id ? Object.assign({}, y, { saved: true }) : y; }); self.ls('tjdc_man', l); self._vs = ''; self.setState({ man: l, manEdit: '', manErr: '' }); },
+          cancel: function () { if (!r.saved) { var l = (self.state.man || []).filter(function (y) { return y.id !== r.id; }); self.ls('tjdc_man', l); self.setState({ man: l, manEdit: '', manErr: '' }); } else self.setState({ manEdit: '', manErr: '' }); },
+          cancelLabel: r.saved ? 'Cancel' : 'Discard',
+          edit2: function () { self.setState({ manEdit: r.id, manErr: '' }); },
+          del: function () { var l = (self.state.man || []).filter(function (y) { return y.id !== r.id; }); self.ls('tjdc_man', l); self._vs = ''; self.setState({ man: l }); },
+          err: st.manEdit === r.id || !r.saved ? st.manErr : '',
+          vDay: D ? D.getDate() + ' ' + M[D.getMonth()] : '—', vTime: r.time || '—', vPair: r.pair || '—', vSide: (r.side || '') + ' · Manual',
+          sBg: sc[0], sFg: sc[1], vSes: r.session === 'New York' ? 'NY' : r.session === 'Off-hours' ? 'Off' : (r.session || '—'),
+          vRisk: isNaN(risk) ? '—' : '$' + Math.round(risk), vRiskPct: isNaN(risk) ? '' : (risk / bal * 100).toFixed(1) + '%',
+          vRes: r.result || '—', rBg: r.result === 'Win' ? '#22d38a22' : r.result === 'Loss' ? '#ff4d6d22' : '#8995aa22', rFg: r.result === 'Win' ? '#7ff0bd' : r.result === 'Loss' ? '#ff9db0' : '#b9c3d4',
+          vPnl: self.money(t.pnl), col: t.pnl > 0 ? '#22d38a' : t.pnl < 0 ? '#ff4d6d' : '#eef3fa', hasLink: !!/^https:\/\//.test(r.link || ''), noLink: !/^https:\/\//.test(r.link || ''), hasNotes: !!r.notes };
+      }), q: st.q, onQ: function (e) { self.setState({ q: e.target.value }); }, fl: st.fl, onFl: function (e) { self.setState({ fl: e.target.value }); }, fs: st.fs, onFs: function (e) { self.setState({ fs: e.target.value }); },
+      rows: rows, noRows: !rows.length, rowsMore: JL.length > 200, rowsMoreTxt: 'Showing the latest 200 of ' + JL.length + '.',
+      notes: notes, noteSample: !st.notesReal.length, openNote: function () { self.setState({ noteOpen: true, nf: { date: today, mood: '', title: '', text: '' } }); }, closeNote: function () { self.setState({ noteOpen: false }); }, noteOpen: !!st.noteOpen,
+      nf: { date: NF.date || '', mood: NF.mood || '', title: NF.title || '', text: NF.text || '', err: NF.err || '', onDate: function (e) { setN('date', e.target.value); }, onMood: function (e) { setN('mood', e.target.value); }, onTitle: function (e) { setN('title', e.target.value); }, onText: function (e) { setN('text', e.target.value); } },
+      saveNote: function (e) { if (e && e.preventDefault) e.preventDefault(); var n = self.state.nf || {}; if (!String(n.text || '').trim()) { setN('err', 'Write something first.'); return; } var l = self.state.notesReal.concat([{ id: 'n' + Date.now().toString(36), date: n.date || today, mood: n.mood, title: String(n.title || '').trim(), text: String(n.text).trim().slice(0, 6000) }]); self.ls('tjdc_notes', l); self.setState({ notesReal: l, noteOpen: false }); },
+      planStarter: !st.plan, gauges: [gauge('Daily loss used', Math.max(0, -dn), p.dailyLoss, m(Math.min(0, dn)) + ' / −$' + (p.dailyLoss || 0)), gauge('Weekly loss used', Math.max(0, -wn), p.weeklyLoss, m(Math.min(0, wn)) + ' / −$' + (p.weeklyLoss || 0)), gauge('Trades today', D.length, p.maxTrades, D.length + ' / ' + (p.maxTrades || '—')), gauge('Risk on last trade (max)', lastR, Rmax, '$' + Math.round(lastR) + ' / $' + Math.round(Rmax))],
+      comp: comp, limH: limH, noLim: !limH.length, ruleBars: rbo.slice().sort(function (a, b) { return b.n - a.n; }).map(function (r) { return { k: r.k, sub: '· ' + r.n + '×', w: (r.n / rbMax * 100).toFixed(0), c: self.cc(r.net), v: m(r.net) }; }), brkList: brk,
+      genPlan: function () { self.setState({ dvOn: true }); self.typeOut('dvN'); }, dvShow: !!st.dvOn, dvHide: !st.dvOn, dvBlocks: dvBlocks,
+      pd: pd, pGroups: pGroups, pView: !st.pEdit, pEditing: !!st.pEdit, pStartEdit: function () { self.setState({ pEdit: true, planDraft: null, planMsg: '' }); }, pCancel: function () { self.setState({ pEdit: false, planDraft: null }); },
+      planStop: !!PD.requireStop, togStop: function () { setPD('requireStop', !PD.requireStop); }, planMsg: st.planMsg,
+      savePlan: function (e) { if (e && e.preventDefault) e.preventDefault(); var n = function (v) { var x = parseFloat(v); return isNaN(x) ? 0 : x; }, L2 = function (v) { return String(v || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 15); }, tx = function (v, d) { return String(v || '').trim().slice(0, 600) || d; };
+        var np = { name: tx(PD.name, 'My Trading Plan'), trader: tx(PD.trader, 'Trader'), style: tx(PD.style, ''), markets: tx(PD.markets, ''), timeframes: tx(PD.timeframes, ''), goal: tx(PD.goal, ''), version: tx(PD.version, '1.0'), since: today, edge: tx(PD.edge, ''), balance: n(PD.balance), riskPct: n(PD.riskPct), dailyLoss: n(PD.dailyLoss), weeklyLoss: n(PD.weeklyLoss), maxTrades: Math.round(n(PD.maxTrades)), maxLossStreak: Math.round(n(PD.maxLossStreak)), minRR: n(PD.minRR), from: String(PD.from || '').trim(), to: String(PD.to || '').trim(), pairs: String(PD.pairs || '').toUpperCase(), requireStop: !!PD.requireStop,
+          checklist: L2(PD.checklist), exitRules: L2(PD.exitRules), mistakes: L2(PD.mistakes).map(function (x) { var q = x.split('|'); return [q[0].trim(), (q.slice(1).join('|') || '').trim()]; }), before: L2(PD.before), during: L2(PD.during), after: L2(PD.after), commitment: tx(PD.commitment, '') };
+        self.ls('tjdc_plan', np); self._vs = ''; self.setState({ plan: np, planDraft: null, pEdit: false, planMsg: 'Plan saved.' }); },
+      lang: st.lang, onLang: function (e) { self.ls('tjdc_lang', e.target.value); self.setState({ lang: e.target.value }); },
+      chat: chat.map(function (x, i) { if (i === chat.length - 1 && x.who === 'a' && st.chat) { self._tot_chN = x.t.length; x = { who: 'a', t: x.t.slice(0, st.chN == null ? Infinity : st.chN) }; } var u = x.who === 'u'; return { t: x.t, side: u ? 'flex-end' : 'flex-start', bg: u ? 'linear-gradient(135deg,#14e0b4,#38bdf8)' : '#151e2e', fg: u ? '#03121a' : '#eef3fa', bd: u ? '0' : '1px solid #1e2a3d', fw: u ? '500' : '400' }; }),
+      sugs: (so ? ['Maxaan u lumiyaa?', 'Pair-kee joojiyaa?', 'Setup-kayga ugu fiican?', 'Usbuucan sidee buu ahaa?', 'Plan-ka ma raacay?'] : ['Why am I losing?', 'Which pair should I drop?', 'What is my best setup?', 'How did this week go?', 'Did I follow my plan?']).map(function (t) { return { t: t, pick: function () { send(t); } }; }),
+      msg: st.msg, onMsg: function (e) { self.setState({ msg: e.target.value }); }, sendMsg: function (e) { if (e && e.preventDefault) e.preventDefault(); send(self.state.msg); }, msgKey: function (e) { if (e && e.key === 'Enter') { e.preventDefault(); send(e.target.value || self.state.msg); } },
+      addOpen: !!st.addOpen, fTitle: F.id ? 'Edit trade' : 'Add trade', closeAdd: function () { self.setState({ addOpen: false }); },
+      fFields: FF.map(function (x) { return { label: x[1], type: x[2], mode: x[3], ph: x[4], v: F[x[0]] == null ? '' : String(F[x[0]]), on: function (e) { setF(x[0], e.target.value); } }; }),
+      fSide: F.side || 'Long', onSide: function (e) { setF('side', e.target.value); }, fEmo: F.emo || '', onEmo: function (e) { setF('emo', e.target.value); },
+      fChk: (p.checklist || []).map(function (c2) { var on = (F.chk || []).indexOf(c2) >= 0, k = chip(on, false); return { t: c2, on: on ? 'true' : 'false', bg: k.bg, fg: k.fg, bd: k.bd, pick: function () { var a = (self.state.f.chk || []).slice(), i = a.indexOf(c2); if (i >= 0) a.splice(i, 1); else a.push(c2); setF('chk', a); } }; }),
+      fMis: MIS.map(function (c2) { var on = (F.mis || []).indexOf(c2) >= 0, k = chip(on, true); return { t: c2, on: on ? 'true' : 'false', bg: k.bg, fg: k.fg, bd: k.bd, pick: function () { var a = (self.state.f.mis || []).slice(), i = a.indexOf(c2); if (i >= 0) a.splice(i, 1); else a.push(c2); setF('mis', a); } }; }),
+      fNote: F.notes || '', onFNote: function (e) { setF('notes', e.target.value); }, fWarn: fVio.length > 0, fVio: fVio, fErr: F.err || '',
+      saveTrade: function (e) { if (e && e.preventDefault) e.preventDefault(); var f = self.state.f || {}, sym = String(f.sym || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), date = f.date || today;
+        if (!sym) { setF('err', 'Enter the pair, for example EURUSD.'); return; } if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { setF('err', 'Pick a date.'); return; } if (f.time && !/^\d{2}:\d{2}$/.test(f.time)) { setF('err', 'Write the time as HH:MM, for example 09:30.'); return; }
+        var pnl = parseFloat(String(f.pnl || '').replace(/[^0-9.\-]/g, '')), e1 = parseFloat(f.entry), x1 = parseFloat(f.exit), q1 = parseFloat(f.qty);
+        if (isNaN(pnl) && !isNaN(e1) && !isNaN(x1) && !isNaN(q1)) pnl = Math.round((x1 - e1) * q1 * ((f.side || 'Long') === 'Short' ? -1 : 1) * 100) / 100;
+        if (isNaN(pnl)) { setF('err', 'Enter the profit or loss in $, or entry, exit and size.'); return; }
+        var t = { id: f.id || 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), date: date, time: f.time || '', sym: sym, side: f.side || 'Long', setup: String(f.setup || '').trim(), entry: f.entry || '', exit: f.exit || '', stop: f.stop || '', qty: f.qty || '', risk: f.risk === '' || f.risk == null ? '' : parseFloat(f.risk), pnl: pnl, emo: f.emo || '', mistakes: f.mis || [], checks: f.chk || [], notes: String(f.notes || '').slice(0, 4000) };
+        var l = self.state.real.filter(function (x) { return x.id !== t.id; }).concat([t]); self.ls('tjdc_trades', l); self._vs = ''; self.setState({ real: l, addOpen: false, tab: 'trades', jMode: 'trades', openId: t.id }); }
+    };
+  }
+  openForm(t) { var n = new Date(); this.setState({ addOpen: true, f: t ? { id: t.id, date: t.date, time: t.time, sym: t.sym, side: t.side, setup: t.setup, entry: t.entry, exit: t.exit, stop: t.stop, qty: t.qty, risk: t.risk, pnl: String(t.pnl), emo: t.emo, mis: (t.mistakes || []).slice(), chk: (t.checks || []).slice(), notes: t.notes } : { date: this.ds(n), time: this.pad(n.getHours()) + ':' + this.pad(n.getMinutes()), side: 'Long', mis: [], chk: [] } }); }
+  shift(dir) { var d = this.pd(this.state.anchor), p = this.state.period; if (p === 'day') d.setDate(d.getDate() + dir); else if (p === 'week') d.setDate(d.getDate() + 7 * dir); else if (p === 'month') { d.setDate(1); d.setMonth(d.getMonth() + dir); } else d.setFullYear(d.getFullYear() + dir); this.setState({ anchor: this.ds(d), galAll: false, repKey: '' }); }
+}
+</script>
+</body>
+</html>
