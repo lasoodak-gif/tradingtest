@@ -342,8 +342,31 @@
   function current() { var k = (location.hash || '').replace(/^#/, '').toLowerCase(), n = PAGES[k] || 'Main'; return narrow() && MOB[n] ? MOB[n] : n; }
   function App(p) { R.Component.call(this, p); this.state = { page: current(), n: 0 }; }
   App.prototype = Object.create(R.Component.prototype); App.prototype.constructor = App;
-  App.prototype.componentDidMount = function () { var self = this; DC.onLoad(function () { self.setState(function (s) { return { n: s.n + 1 }; }); }); var re = function () { var p = current(); if (p !== self.state.page) self.setState({ page: p }); }; window.addEventListener('resize', re); window.addEventListener('hashchange', function () { var p = current(); if (p !== self.state.page) { self.setState({ page: p }); try { window.scrollTo(0, 0); } catch (e) {} } }); };
-  App.prototype.render = function () { var C = DC.get(this.state.page); if (!C) { DC.load(this.state.page); return h('div', { className: 'dc-wait' }, 'Loading…'); } return h(C, { key: this.state.page }); };
+  App.prototype.componentDidMount = function () { var self = this; DC.onLoad(function () { self.setState(function (s) { return { n: s.n + 1 }; }); }); var re = function () { var p = current(); if (p !== self.state.page) self.setState({ page: p }); }; window.addEventListener('resize', re); setInterval(function () { var li = loggedIn(), p = self.state.page; if (GATED[p]) { if (li !== self._li) self.forceUpdate(); } else if (li && /^Auth/.test(p)) { var b = ''; try { b = window.sessionStorage.getItem('tt_back') || ''; } catch (e) {} if (b) { try { window.sessionStorage.removeItem('tt_back'); } catch (e) {} setTimeout(function () { location.hash = b; }, 1200); } } self._li = li; }, 1500); window.addEventListener('hashchange', function () { var p = current(); if (p !== self.state.page) { self.setState({ page: p }); try { window.scrollTo(0, 0); } catch (e) {} } }); };
+  // ---------- members only: Journal and Meeting need a TradingTest account ----------
+  var GATED = { Journal: 'the Journal', JournalMobile: 'the Journal', Meeting: 'Meeting', MeetingMobile: 'Meeting' };
+  function loggedIn() {
+    try {
+      var C = window.TTCloud; if (C && C.enabled && !C.failed) return !!C.user;
+      var se = JSON.parse(window.localStorage.getItem('tradingtest_session') || 'null'); if (se && se.username && (!se.expires || se.expires > Date.now())) return true;
+      var tb = JSON.parse(window.sessionStorage.getItem('tradingtest_tab') || 'null'); return !!(tb && tb.username);
+    } catch (e) { return false; }
+  }
+  window.TTLoggedIn = loggedIn;
+  function Gate(props) {
+    try { window.sessionStorage.setItem('tt_back', location.hash || ''); } catch (e) {}
+    var btn = 'display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:12px;font:600 15px Inter,sans-serif;text-decoration:none;';
+    return h('main', { style: { minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', background: '#0A0D12', color: '#E8ECF2', fontFamily: 'Inter, sans-serif' } },
+      h('section', { 'aria-labelledby': 'gate-h', style: { maxWidth: '440px', width: '100%', textAlign: 'center', padding: '32px 24px', borderRadius: '20px', background: '#0f1623', border: '1px solid #1e2a3d' } },
+        h('div', { 'aria-hidden': 'true', style: { fontSize: '40px', marginBottom: '8px' } }, '🔒'),
+        h('h1', { id: 'gate-h', style: { margin: '0 0 8px', font: '700 22px Sora, Inter, sans-serif' } }, 'Members only'),
+        h('p', { style: { margin: '0 0 22px', color: '#a9b3c4', fontSize: '15px', lineHeight: '1.5' } }, 'Log in or create a free TradingTest account to open ' + props.what + '. You come back here after you log in.'),
+        h('div', { style: { display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' } },
+          h('a', { href: '#auth', style: cssObj(btn + 'background:#14e0b4;color:#03121a') }, 'Log in or register'),
+          h('a', { href: '#main', style: cssObj(btn + 'background:#151e2e;color:#E8ECF2;border:1px solid #2a3850') }, 'Home'))));
+  }
+  function cssObj(str) { var o = {}; str.split(';').forEach(function (d) { var i = d.indexOf(':'); if (i < 1) return; var k = d.slice(0, i).trim().replace(/-([a-z])/g, function (m, c) { return c.toUpperCase(); }); o[k] = d.slice(i + 1).trim(); }); return o; }
+  App.prototype.render = function () { if (GATED[this.state.page] && !loggedIn()) return h(Gate, { what: GATED[this.state.page] }); var C = DC.get(this.state.page); if (!C) { DC.load(this.state.page); return h('div', { className: 'dc-wait' }, 'Loading…'); } return h(C, { key: this.state.page }); };
 
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-dc-link]'); if (!a) return; e.preventDefault(); var name = a.getAttribute('href'); if (location.hash !== name) location.hash = name; else try { window.scrollTo(0, 0); } catch (x) {} });
 
