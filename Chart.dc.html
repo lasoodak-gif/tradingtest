@@ -901,6 +901,7 @@ class Component extends DCLogic {
       'BTC/USD': ['binance', 'BTCUSDT', 'Binance'], 'ETH/USD': ['binance', 'ETHUSDT', 'Binance'], 'SOL/USD': ['binance', 'SOLUSDT', 'Binance'] };
     var m = M[sym], C = window.TT_DATA || null;
     if (!m || !C || C.off) return null;
+    if (m[0] === 'oanda' && C.oanda && C.label) m = [m[0], m[1], C.label];
     if (m[0] === 'oanda' && !C.oanda) {
       // No OANDA server yet: use Binance's own EUR/USDT and PAX Gold (PAXG/USDT) markets, free and live
       var BX = { 'EUR/USD': ['binance', 'EURUSDT', 'Binance EUR/USDT'], 'XAU/USD': ['binance', 'PAXGUSDT', 'Binance PAXG/USDT'] };
@@ -948,7 +949,8 @@ class Component extends DCLogic {
     if (!cfg || this._real[sym]) return;
     var R = this._real[sym] = { ready: false, cfg: cfg };
     var big = cfg.src === 'oanda' ? 5000 : 8000;
-    Promise.all([this.realFetch(cfg, 60, big), this.realFetch(cfg, 5, cfg.src === 'oanda' ? 5000 : 5000), this.realFetch(cfg, 1, cfg.src === 'oanda' ? 5000 : 5000), this.realFetch(cfg, 1440, 1000).catch(function () { return []; })]).then(function (L) {
+    var lite = cfg.src === 'oanda' && !!(window.TT_DATA || {}).label;
+    Promise.all([this.realFetch(cfg, 60, big), lite ? Promise.resolve([]) : this.realFetch(cfg, 5, 5000), this.realFetch(cfg, 1, cfg.src === 'oanda' ? 5000 : 5000), this.realFetch(cfg, 1440, 1000).catch(function () { return []; })]).then(function (L) {
       me.realBuild(sym, R, L[0], L[1], L[2], L[3]);
       if (!R.bars.length) throw new Error('no data');
       R.ready = true; me._full = {}; me._rs = null; if (me._base) delete me._base[sym];
@@ -961,6 +963,7 @@ class Component extends DCLogic {
   }
   realBuild(sym, R, H, F, M, D) {
     D = D || [];
+    if (R.cfg.src !== 'binance') { var live = function (b) { return !(b[1] === b[2] && b[2] === b[3] && b[3] === b[4]); }; H = H.filter(live); F = F.filter(live); M = M.filter(live); D = D.filter(live); }
     var MIN = 60000, crypto = R.cfg.src === 'binance', src = D.length ? D : H.length ? H : (F.length ? F : M), res = D.length ? 1440 : H.length ? 60 : (F.length ? 5 : 1);
     if (!src.length) { R.bars = { length: 0 }; return; }
     var lastT = Math.max(src[src.length - 1][0], F.length ? F[F.length - 1][0] : 0, M.length ? M[M.length - 1][0] : 0);
@@ -978,14 +981,14 @@ class Component extends DCLogic {
     }
     if (lastT + MIN > cur) { n += (lastT + MIN - cur) / MIN; cur = lastT + MIN; }
     var cap = n + 1440 * 3;
-    var B = { o: new Float32Array(cap), h: new Float32Array(cap), l: new Float32Array(cap), c: new Float32Array(cap), v: new Float32Array(cap), length: n };
+    var B = { o: new Float32Array(cap), h: new Float32Array(cap), l: new Float32Array(cap), c: new Float32Array(cap), v: new Float32Array(cap), d: new Uint8Array(cap), length: n };
     B.c.fill(NaN);
     R.segs = segs; R.bars = B; R.lastT = lastT; R.building = true;
     var me = this, put = function (list, k) { list.forEach(function (b) { if (b[0] >= segs[0].t0) me.realPut(sym, R, b, k); }); };
     put(src, res); if (res > 60) put(H, 60); if (res > 5) put(F, 5); if (res > 1) put(M, 1);
     R.building = false;
     var pc = NaN; for (var i = 0; i < n; i++) { if (!isNaN(B.c[i])) { pc = B.c[i]; break; } }
-    for (var j = 0; j < n; j++) { if (isNaN(B.c[j])) { B.o[j] = B.h[j] = B.l[j] = B.c[j] = pc; B.v[j] = 0; } else pc = B.c[j]; }
+    for (var j = 0; j < n; j++) { if (isNaN(B.c[j])) { B.o[j] = B.h[j] = B.l[j] = B.c[j] = pc; B.v[j] = 0; B.d[j] = 1; } else pc = B.c[j]; }
   }
   realPut(sym, R, b, k) {
     var B = R.bars, t = b[0], o = b[1], h = b[2], l = b[3], c = b[4], v = b[5] || 0, i0 = this.invT(sym, t);
@@ -1013,16 +1016,16 @@ class Component extends DCLogic {
           : me.realGet((C.binance || 'https://data-api.binance.vision') + '/api/v3/klines?symbol=' + cfg.id + '&interval=1d&limit=2').then(function (a) { return a.map(function (x) { return +x[4]; }); });
         return pr.then(function (cl) { if (cl.length) me._quotes[n] = { c: cl[cl.length - 1], p: cl.length > 1 ? cl[0] : cl[cl.length - 1] }; }).catch(function () {});
       });
-      Promise.all(jobs).then(function () { if (!me._dead) { me.setState({ realTick: (me.state.realTick || 0) + 1 }); me._qT = setTimeout(run, 30000); } });
+      Promise.all(jobs).then(function () { if (!me._dead) { me.setState({ realTick: (me.state.realTick || 0) + 1 }); me._qT = setTimeout(run, (window.TT_DATA || {}).quotePoll || 30000); } });
     };
-    this._qT = setTimeout(run, 800);
+    this._qT = setTimeout(run, (window.TT_DATA || {}).label ? 65000 : 800);
   }
   realLive(sym) {
     var me = this, R = this.realOf(sym); if (!R || R.timer) return;
     var pull = function () {
       if (me._dead) return;
       if (me.state.sym !== sym) { R.timer = null; return; }
-      me.realFetch(R.cfg, 1, 3).then(function (L) { me.realAppend(sym, L); }).catch(function () {}).then(function () { if (!me._dead && me.state.sym === sym) R.timer = setTimeout(pull, R.cfg.src === 'oanda' ? 2500 : 2000); else R.timer = null; });
+      me.realFetch(R.cfg, 1, 3).then(function (L) { me.realAppend(sym, L); }).catch(function () {}).then(function () { if (!me._dead && me.state.sym === sym) R.timer = setTimeout(pull, R.cfg.src === 'oanda' ? ((window.TT_DATA || {}).poll || 2500) : 2000); else R.timer = null; });
     };
     R.timer = setTimeout(pull, 1500);
   }
@@ -1031,15 +1034,16 @@ class Component extends DCLogic {
     var B = R.bars, follow = this.state.sym === sym && this.state.cursor >= B.length - 2 && !this._timer, changed = false;
     for (var q = 0; q < L.length; q++) {
       var b = L[q], t = b[0];
+      if (R.cfg.src !== 'binance' && b[1] === b[2] && b[2] === b[3] && b[3] === b[4]) continue;
       while (t > R.lastT) {
         var nt = R.lastT + 60000;
         if (B.length >= B.c.length) return;
         var gap = (t - R.lastT) / 60000;
         if (gap > 360) { R.segs.push({ i0: B.length, t0: t }); nt = t; }
-        var i = B.length, pc = B.c[i - 1]; B.o[i] = B.h[i] = B.l[i] = B.c[i] = pc; B.v[i] = 0; B.length = i + 1; R.lastT = nt; changed = true;
+        var i = B.length, pc = B.c[i - 1]; B.o[i] = B.h[i] = B.l[i] = B.c[i] = pc; B.v[i] = 0; if (B.d) B.d[i] = 1; B.length = i + 1; R.lastT = nt; changed = true;
       }
       var j = this.invT(sym, t);
-      if (this.tAt(sym, j) === t) { B.o[j] = b[1]; B.h[j] = b[2]; B.l[j] = b[3]; B.c[j] = b[4]; B.v[j] = b[5] || 0; changed = true; }
+      if (this.tAt(sym, j) === t) { B.o[j] = b[1]; B.h[j] = b[2]; B.l[j] = b[3]; B.c[j] = b[4]; B.v[j] = b[5] || 0; if (B.d) B.d[j] = 0; changed = true; }
     }
     if (!changed) return;
     var me = this; Object.keys(this._full || {}).forEach(function (key) { if (key.indexOf(sym + '|') === 0) delete me._full[key]; }); this._rs = null;
@@ -1059,7 +1063,8 @@ class Component extends DCLogic {
   agg(b, a, z, j) {
     var o = b.o[a], c = b.c[z], h = -Infinity, l = Infinity, v = 0, H = b.h, L = b.l, V = b.v;
     for (var i = a; i <= z; i++) { if (H[i] > h) h = H[i]; if (L[i] < l) l = L[i]; v += V[i]; }
-    return { o: o, h: h, l: l, c: c, v: v, j: j };
+    var dead = false; if (b.d) { dead = true; for (var q = a; q <= z; q++) if (!b.d[q]) { dead = false; break; } }
+    return { o: o, h: h, l: l, c: c, v: v, j: j, dead: dead };
   }
   rangeSeries(sym, tf, cursor) {
     var S = this.syms()[sym], n = parseInt(tf, 10), size = n * Math.pow(10, -S.dp), b = this.base(sym);
@@ -1110,6 +1115,7 @@ class Component extends DCLogic {
       var idx = cursor + 1, mm = Math.floor(idx / k), pb = this.liveBar(this.bar(bs, idx), sub / 3000, idx), pc = pb;
       if (idx > mm * k) { var g = this.agg(bs, mm * k, idx - 1, mm); pc = { o: g.o, h: Math.max(g.h, pb.h), l: Math.min(g.l, pb.l), c: pb.c, v: g.v + pb.v, j: mm }; }
       else pc = { o: pb.o, h: pb.h, l: pb.l, c: pb.c, v: pb.v, j: mm };
+      if (bs.d && bs.d[idx] && (idx === mm * k || (g && g.dead))) pc.dead = true;
       return { total: mm + 1, get: function (j) { return j < mm ? full.get(j) : pc; }, k: k };
     }
     var m = Math.floor((cursor + 1) / k), rem = (cursor + 1) % k;
@@ -1382,11 +1388,11 @@ class Component extends DCLogic {
       data = []; var po = raw[0].o, pc = raw[0].c;
       raw.forEach(function (b) {
         var c = (b.o + b.h + b.l + b.c) / 4, o = (po + pc) / 2;
-        data.push({ o: o, h: Math.max(b.h, o, c), l: Math.min(b.l, o, c), c: c, v: b.v, j: b.j });
+        data.push({ o: o, h: Math.max(b.h, o, c), l: Math.min(b.l, o, c), c: c, v: b.v, j: b.j, dead: b.dead });
         po = o; pc = c;
       });
     }
-    var shown = data.filter(function (b) { return b.j >= startIdx; });
+    var shown = data.filter(function (b) { return b.j >= startIdx && !b.dead; });
     var closes = data.map(function (b) { return b.c; });
     var sma = function (n) { return closes.map(function (_, i) { if (i < n - 1) return null; var s0 = 0; for (var q = i - n + 1; q <= i; q++) s0 += closes[q]; return s0 / n; }); };
     var ema = function (n) { var a = 2 / (n + 1), out = [], prev = null; closes.forEach(function (c) { prev = prev === null ? c : c * a + prev * (1 - a); out.push(prev); }); return out; };
