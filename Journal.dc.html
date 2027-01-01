@@ -82,6 +82,14 @@ body{margin:0}
 <div class="tj" style="min-height: {{minH}}; color: #eef3fa; font: 16px/1.55 Inter, system-ui, sans-serif; background: radial-gradient(900px 480px at 0% -10%, #0e4a4155, transparent 70%), radial-gradient(800px 420px at 100% -5%, #1b2f6a55, transparent 70%), #060a11">
 <div style="max-width: 1240px; margin: 0 auto; padding: 20px 16px 70px; display: flex; flex-direction: column; gap: 14px">
 
+<sc-if value="{{showNav}}"><nav aria-label="TradingTest" style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap; padding: 6px; border-radius: 14px; background: #0f1623; border: 1px solid #1e2a3d">
+<a href="#main" data-dc-link="" style="display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 10px; color: #a9b3c4; text-decoration: none; font: 500 14px Inter, sans-serif; color: #eef3fa; font-weight: 600">← Home</a>
+<a href="#chart" data-dc-link="" style="display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 10px; color: #a9b3c4; text-decoration: none; font: 500 14px Inter, sans-serif">Chart</a>
+<a href="#dashboard" data-dc-link="" style="display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 10px; color: #a9b3c4; text-decoration: none; font: 500 14px Inter, sans-serif">Dashboard</a>
+<a href="#journal" data-dc-link="" aria-current="page" style="display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 10px; color: #a9b3c4; text-decoration: none; font: 500 14px Inter, sans-serif; background: #14e0b422; color: #7ff0d6">Journal</a>
+<a href="#meeting" data-dc-link="" style="display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 10px; color: #a9b3c4; text-decoration: none; font: 500 14px Inter, sans-serif">Meeting</a>
+<a href="#live" data-dc-link="" style="display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 10px; color: #a9b3c4; text-decoration: none; font: 500 14px Inter, sans-serif">Live</a>
+</nav></sc-if>
 <header style="display: flex; align-items: center; gap: 12px">
 <span aria-hidden="true" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #14e0b4, #38bdf8); display: grid; place-items: center; flex: none; box-shadow: 0 6px 24px #14e0b444"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#03121a" stroke-width="2.4" stroke-linecap="round"><path d="M6 4v16M12 2v20M18 6v12"></path><rect x="4" y="8" width="4" height="7" rx="1" fill="#03121a"></rect><rect x="10" y="5" width="4" height="10" rx="1" fill="#03121a"></rect><rect x="16" y="9" width="4" height="6" rx="1" fill="#03121a"></rect></svg></span>
 <h1 style="flex: 1; font-size: 32px">Trade journal<span style="display: block; font: 500 13px Inter, sans-serif; color: #8995aa; letter-spacing: 0; margin-top: 2px">Plan · Risk · AI coach</span></h1>
@@ -888,6 +896,7 @@ class Component extends DCLogic {
       m5Done: !!st.m5 && self.m5Accts().length > 0 && !st.m5Guide, m5Steps: !!st.m5 && (!self.m5Accts().length || !!st.m5Guide), m5Guide: function () { self.setState({ m5Guide: !self.state.m5Guide }); }, m5GuideLbl: st.m5Guide ? 'Hide steps' : 'Add another MT5 account',
       m5Wait: self.m5On() ? '✓ Connected. You can close these steps.' : self.m5Accts().length ? 'Waiting for the new MT5 account… finish the 4 steps in MT5.' : 'Waiting for MT5… when you finish step 4 this turns green by itself.', m5WaitC: self.m5On() && !self.m5Accts().length ? '#14e0b4' : '#f5b14c',
       m5UrlLbl: st.m5UrlC ? 'Copied ✓' : 'Copy', m5CopyUrl: function () { var u = 'https://firestore.googleapis.com', done = function () { self.setState({ m5UrlC: true }); setTimeout(function () { self.setState({ m5UrlC: false }); }, 1800); }; if (navigator.clipboard) navigator.clipboard.writeText(u).then(done, function () { window.prompt('Copy this address', u); }); else window.prompt('Copy this address', u); },
+      showNav: !self.props.embedded,
       m5CopyLbl: st.m5Copied ? 'Copied ✓' : 'Copy key',
       m5Pill: (function () { var S = st.m5St; if (!st.m5) return 'Off'; if (!S) return 'Waiting for MT5'; return self.m5Accts().some(function (x) { return x.on; }) ? 'MT5 online' : 'MT5 offline'; })(),
       m5PillC: (function () { var S = st.m5St; return S && self.m5Accts().some(function (x) { return x.on; }) ? '#14e0b4' : st.m5 && S ? '#8995aa' : '#f5b14c'; })(),

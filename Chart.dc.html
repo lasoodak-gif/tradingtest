@@ -961,9 +961,18 @@ class Component extends DCLogic {
       if (me.state.sym === sym) me.flash('Real data is not reachable — showing practice data', 0);
     });
   }
+  // forex and gold are closed from Friday 22:00 to Sunday 21:00 UTC, and on 25 December and 1 January
+  mktOpen(t) {
+    var d = new Date(t), wd = d.getUTCDay(), hr = d.getUTCHours(), md = (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
+    if (md === 1225 || md === 101) return false;
+    if (wd === 6) return false;
+    if (wd === 5 && hr >= 22) return false;
+    if (wd === 0 && hr < 21) return false;
+    return true;
+  }
   realBuild(sym, R, H, F, M, D) {
     D = D || [];
-    if (R.cfg.src !== 'binance') { var live = function (b) { return !(b[1] === b[2] && b[2] === b[3] && b[3] === b[4]); }; H = H.filter(live); F = F.filter(live); M = M.filter(live); D = D.filter(live); }
+    if (R.cfg.src !== 'binance') { var me0 = this, live = function (b) { return !(b[1] === b[2] && b[2] === b[3] && b[3] === b[4]) && me0.mktOpen(b[0]); }; H = H.filter(live); F = F.filter(live); M = M.filter(live); D = D.filter(live); }
     var MIN = 60000, crypto = R.cfg.src === 'binance', src = D.length ? D : H.length ? H : (F.length ? F : M), res = D.length ? 1440 : H.length ? 60 : (F.length ? 5 : 1);
     if (!src.length) { R.bars = { length: 0 }; return; }
     var lastT = Math.max(src[src.length - 1][0], F.length ? F[F.length - 1][0] : 0, M.length ? M[M.length - 1][0] : 0);
@@ -1034,7 +1043,7 @@ class Component extends DCLogic {
     var B = R.bars, follow = this.state.sym === sym && this.state.cursor >= B.length - 2 && !this._timer, changed = false;
     for (var q = 0; q < L.length; q++) {
       var b = L[q], t = b[0];
-      if (R.cfg.src !== 'binance' && b[1] === b[2] && b[2] === b[3] && b[3] === b[4]) continue;
+      if (R.cfg.src !== 'binance' && ((b[1] === b[2] && b[2] === b[3] && b[3] === b[4]) || !this.mktOpen(t))) continue;
       while (t > R.lastT) {
         var nt = R.lastT + 60000;
         if (B.length >= B.c.length) return;
