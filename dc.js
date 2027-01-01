@@ -318,7 +318,7 @@
   }
 
   var reg = {}, loading = {}, waiters = [], BOOT = Date.now().toString(36);
-  if (!window.TT_ROOT_PAGES && /github\.io$/.test(location.hostname)) window.TT_ROOT_PAGES = ['Meeting', 'Live', 'Journal'];
+  if (!window.TT_ROOT_PAGES && /github\.io$/.test(location.hostname)) window.TT_ROOT_PAGES = ['Meeting', 'Live', 'Journal', 'Chart'];
   var DC = window.DC = {
     get: function (n) { return reg[n]; },
     load: function (n) {
